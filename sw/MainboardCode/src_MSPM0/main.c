@@ -24,6 +24,7 @@
 #include "../inc/ST7735_SDC.h"
 #include "../inc/Timer.h"
 #include "../inc/UART.h"
+#include "ScreenDriver.h"
 
 int main(void){
   __disable_irq(); 
@@ -33,8 +34,8 @@ int main(void){
   
   __enable_irq(); 
 
-  while(1){               // interrupts every 1ms
-   
+  while(1){             
+    
   }
 
 }

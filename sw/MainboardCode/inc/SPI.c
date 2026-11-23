@@ -52,7 +52,6 @@
 #include "../inc/SPI.h"
 #include "../inc/Clock.h"
 #include "../inc/Timer.h"
-#include "../inc/LaunchPad.h"
 
  //---------SPI1_Reset------------
  // Reset LCD
