@@ -1,0 +1,313 @@
+******************************************************************************
+            TI ARM Clang Linker Unix v5.1.1                    
+******************************************************************************
+>> Linked Sun Nov 22 19:53:22 2026
+
+OUTPUT FILE NAME:   <MainboardCode.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00000421
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  00000540  0001fac0  R  X
+  SRAM                  20200000   00008000  00000204  00007dfc  RW X
+  BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00000540   00000540    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    00000468   00000468    r-x .text
+  00000528    00000528    00000018   00000018    r-- .cinit
+20200000    20200000    00000004   00000000    rw-
+  20200000    20200000    00000004   00000000    rw- .data
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
+
+.text      0    000000c0    00000468     
+                  000000c0    000001f4     Clock.o (.text.Clock_Init_HFXT_40_80MHz)
+                  000002b4    0000007c     LaunchPad.o (.text.LaunchPad_Init)
+                  00000330    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  000003ac    0000003c            : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  000003e8    00000038     LaunchPad.o (.text.ActivatePortA_B)
+                  00000420    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00000448    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  00000464    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  00000480    0000001c     main.o (.text.main)
+                  0000049c    00000014     main.o (.text.TIMG0_IRQHandler)
+                  000004b0    00000014     main.o (.text.TIMG12_IRQHandler)
+                  000004c4    00000014     main.o (.text.TIMG7_IRQHandler)
+                  000004d8    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
+                  000004ea    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  000004fc    00000010     LaunchPad.o (.text.Delay)
+                  0000050c    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  00000514    00000006     libc.a : exit.c.obj (.text:abort)
+                  0000051a    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  0000051e    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  00000522    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00000526    00000002     --HOLE-- [fill = 0]
+
+.cinit     0    00000528    00000018     
+                  00000528    00000008     (.cinit..data.load) [load image, compression = lzss]
+                  00000530    00000008     (__TI_handler_table)
+                  00000538    00000008     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.data      0    20200000    00000004     UNINITIALIZED
+                  20200000    00000004     Clock.o (.data.BusFreq)
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code   ro data   rw data
+       ------                         ----   -------   -------
+    ./
+       Clock.o                        500    0         4      
+       LaunchPad.o                    196    0         0      
+       main.o                         88     0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         784    0         4      
+                                                              
+    ./ticlang/
+       startup_mspm0g3507_ticlang.o   60     192       0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         60     192       0      
+                                                              
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/c/libc.a
+       copy_decompress_lzss.c.obj     124    0         0      
+       autoinit.c.obj                 60     0         0      
+       boot_cortex_m.c.obj            40     0         0      
+       copy_decompress_none.c.obj     18     0         0      
+       memcpy16.S.obj                 18     0         0      
+       exit.c.obj                     6      0         0      
+       pre_init.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         270    0         0      
+                                                              
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/c/libsysbm.a
+       hostexit.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         4      0         0      
+                                                              
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/libclang_rt.builtins.a
+       aeabi_memcpy.S.obj             8      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         8      0         0      
+                                                              
+       Stack:                         0      0         512    
+       Linker Generated:              0      24        0      
+    +--+------------------------------+------+---------+---------+
+       Grand Total:                   1126   216       516    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00000538 records: 1, size/record: 8, table size: 8
+	.data: load addr=00000528, load size=00000008 bytes, run addr=20200000, run size=00000004 bytes, compression=lzss
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00000530 records: 2, size/record: 4, table size: 8
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00000449  ADC0_IRQHandler               
+00000449  ADC1_IRQHandler               
+00000449  AES_IRQHandler                
+000003e9  ActivatePortA_B               
+20200000  BusFreq                       
+0000051a  C$$EXIT                       
+00000449  CANFD0_IRQHandler             
+000000c1  Clock_Init_HFXT_40_80MHz      
+00000449  DAC0_IRQHandler               
+00000449  DMA_IRQHandler                
+00000449  Default_Handler               
+000004fd  Delay                         
+00000449  GROUP0_IRQHandler             
+00000449  GROUP1_IRQHandler             
+0000051b  HOSTexit                      
+00000465  HardFault_Handler             
+00000449  I2C0_IRQHandler               
+00000449  I2C1_IRQHandler               
+000002b5  LaunchPad_Init                
+00000449  NMI_Handler                   
+00000449  PendSV_Handler                
+00000449  RTC_IRQHandler                
+0000051f  Reset_Handler                 
+00000449  SPI0_IRQHandler               
+00000449  SPI1_IRQHandler               
+00000449  SVC_Handler                   
+00000449  SysTick_Handler               
+00000449  TIMA0_IRQHandler              
+00000449  TIMA1_IRQHandler              
+0000049d  TIMG0_IRQHandler              
+000004b1  TIMG12_IRQHandler             
+00000449  TIMG6_IRQHandler              
+000004c5  TIMG7_IRQHandler              
+00000449  TIMG8_IRQHandler              
+000004d9  TI_memcpy_small               
+00000449  UART0_IRQHandler              
+00000449  UART1_IRQHandler              
+00000449  UART2_IRQHandler              
+00000449  UART3_IRQHandler              
+20208000  __STACK_END                   
+00000200  __STACK_SIZE                  
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000538  __TI_CINIT_Base               
+00000540  __TI_CINIT_Limit              
+00000540  __TI_CINIT_Warm               
+00000530  __TI_Handler_Table_Base       
+00000538  __TI_Handler_Table_Limit      
+000003ad  __TI_auto_init_nobinit_nopinit
+00000331  __TI_decompress_lzss          
+000004eb  __TI_decompress_none          
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+0000050d  __aeabi_memcpy                
+0000050d  __aeabi_memcpy4               
+0000050d  __aeabi_memcpy8               
+ffffffff  __binit__                     
+UNDEFED   __mpu_init                    
+20207e00  __stack                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+00000421  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+00000523  _system_pre_init              
+00000515  abort                         
+ffffffff  binit                         
+00000000  interruptVectors              
+00000481  main                          
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000000  interruptVectors              
+000000c1  Clock_Init_HFXT_40_80MHz      
+00000200  __STACK_SIZE                  
+000002b5  LaunchPad_Init                
+00000331  __TI_decompress_lzss          
+000003ad  __TI_auto_init_nobinit_nopinit
+000003e9  ActivatePortA_B               
+00000421  _c_int00_noargs               
+00000449  ADC0_IRQHandler               
+00000449  ADC1_IRQHandler               
+00000449  AES_IRQHandler                
+00000449  CANFD0_IRQHandler             
+00000449  DAC0_IRQHandler               
+00000449  DMA_IRQHandler                
+00000449  Default_Handler               
+00000449  GROUP0_IRQHandler             
+00000449  GROUP1_IRQHandler             
+00000449  I2C0_IRQHandler               
+00000449  I2C1_IRQHandler               
+00000449  NMI_Handler                   
+00000449  PendSV_Handler                
+00000449  RTC_IRQHandler                
+00000449  SPI0_IRQHandler               
+00000449  SPI1_IRQHandler               
+00000449  SVC_Handler                   
+00000449  SysTick_Handler               
+00000449  TIMA0_IRQHandler              
+00000449  TIMA1_IRQHandler              
+00000449  TIMG6_IRQHandler              
+00000449  TIMG8_IRQHandler              
+00000449  UART0_IRQHandler              
+00000449  UART1_IRQHandler              
+00000449  UART2_IRQHandler              
+00000449  UART3_IRQHandler              
+00000465  HardFault_Handler             
+00000481  main                          
+0000049d  TIMG0_IRQHandler              
+000004b1  TIMG12_IRQHandler             
+000004c5  TIMG7_IRQHandler              
+000004d9  TI_memcpy_small               
+000004eb  __TI_decompress_none          
+000004fd  Delay                         
+0000050d  __aeabi_memcpy                
+0000050d  __aeabi_memcpy4               
+0000050d  __aeabi_memcpy8               
+00000515  abort                         
+0000051a  C$$EXIT                       
+0000051b  HOSTexit                      
+0000051f  Reset_Handler                 
+00000523  _system_pre_init              
+00000530  __TI_Handler_Table_Base       
+00000538  __TI_CINIT_Base               
+00000538  __TI_Handler_Table_Limit      
+00000540  __TI_CINIT_Limit              
+00000540  __TI_CINIT_Warm               
+20200000  BusFreq                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+20207e00  __stack                       
+20208000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[79 symbols]

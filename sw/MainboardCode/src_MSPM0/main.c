@@ -1,0 +1,60 @@
+// Lab4Fmain.c
+// Runs on MSPM0
+// Uses ST7735.c to display the clock
+// patterns to the LCD.
+//    16-bit color, 128 wide by 160 high LCD
+// Mark McDermott, Daniel Valvano and Jonathan Valvano
+// June 27, 2026
+
+// Specify your hardware connections, feel free to change
+// PB4 is squarewave output to speaker
+// PA18 is mode select (on Launchpad)
+// PA27 is left
+// PA15 is right
+// PA28 is up
+// PA16 is down
+// if alarm is sounding, any button will quiet the alarm
+
+#include <ti/devices/msp/msp.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "../inc/LaunchPad.h"
+#include "../inc/Clock.h"
+#include "../inc/SPI.h"
+#include "../inc/ST7735_SDC.h"
+#include "../inc/Timer.h"
+#include "../inc/UART.h"
+
+int main(void){
+  __disable_irq(); 
+
+  LaunchPad_Init();
+  Clock_Init_HFXT_40_80MHz(0);  // 0.005% accurate running off external crystal oscillator
+  
+  __enable_irq(); 
+
+  while(1){               // interrupts every 1ms
+   
+  }
+
+}
+
+void TIMG0_IRQHandler(void){// runs every 1ms
+  if((TIMG0->CPU_INT.IIDX) == 1){ // this will acknowledge
+    
+    
+  }
+}
+
+void TIMG12_IRQHandler(void){
+  if(TIMG12->CPU_INT.IIDX == 1){ // reading IIDX acknowledges the zero event
+
+  }
+}
+
+void TIMG7_IRQHandler(void){
+  if(TIMG7->CPU_INT.IIDX == 1){
+
+    
+  }
+}
