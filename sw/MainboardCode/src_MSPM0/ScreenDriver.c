@@ -14,6 +14,18 @@
 #define CS_PIN 9 // PA2
 #define SCLK_PIN 13 // PA6
 
+#define color_brown   0x40c0
+#define color_black   0x0000
+#define color_white   0xffff
+#define color_red     0xf800
+#define color_green   0x07e0
+#define color_blue    0x001f
+#define color_yellow  color_red|color_green
+#define color_cyan    color_green|color_blue
+#define color_purple  color_red|color_blue
+
+volatile uint8_t lastStatus;
+
 void SPI0_Init(){
       // assumes GPIOA and GPIOB are reset and powered previously
   SPI0->GPRCM.RSTCTL = 0xB1000003;
@@ -21,14 +33,14 @@ void SPI0_Init(){
   // Configure pins for SPI0
   IOMUX->SECCFG.PINCM[PB18INDEX] = 0x00000083;  // SPI0 SCLK 8
   IOMUX->SECCFG.PINCM[PA8INDEX]  = 0x00000083;  // SPI0 CS0 5
-  IOMUX->SECCFG.PINCM[PB17INDEX] = 0x00000083;  // SPI0 PICO 7
-  IOMUX->SECCFG.PINCM[PA13INDEX] = 0x00040083;  // SPI0 POCI 6
+  IOMUX->SECCFG.PINCM[PB17INDEX] = 0x00000083;  // SPI0 PICO 7 MOSI
+  IOMUX->SECCFG.PINCM[PA13INDEX] = 0x00040083;  // SPI0 POCI 6 MISO
   Clock_Delay(24); // time for gpio to power up
   SPI0->CLKSEL = 8; // SYSCLK
   SPI0->CLKDIV = 0; // divide by 1
 // SCR is in bits 2-0 (0 to 7), divide by SCR+1
-  SPI0->CLKCTL = 99; // 8 MHz = 80MHz/((4 + 1) * 2)
-  SPI0->CTL0 = 0x032F;
+  SPI0->CLKCTL = 399; // 8 MHz = 80MHz/((4 + 1) * 2)
+  SPI0->CTL0 = 0x002F;
 // bit 14 CSCLR=0 not cleared
 // bits 13-12 CSSEL=0 CS0
 // bit 9 SPH = 0
@@ -61,6 +73,9 @@ void SPI0_Out(uint16_t data){
   SPI0_OutIn(data);
 }
 
+void SPI0_Flush(void){
+    while((SPI0->STAT & 0x04) == 0){ (void)SPI0->RXDATA; }   // 0x04 set = RX FIFO empty
+}
 
 void LCD_CmdWrite(uint16_t cmd)
 {	
@@ -75,6 +90,12 @@ void LCD_DataWrite(uint16_t data)
 uint16_t LCD_DataRead(void)
 {
     return SPI0_OutIn(0x4000);
+}
+
+uint8_t LCD_readReg(uint8_t reg){
+    SPI0_Flush();
+    LCD_CmdWrite(reg);                 
+    return LCD_DataRead() & 0xFF;     
 }
 
 uint16_t LCD_StatusRead(void)
@@ -98,9 +119,74 @@ void PLL_ini(void)
     Clock_Delay1ms(1);    
 }
 
+uint16_t Chk_Busy(void)
+{
+	uint32_t n = 0;
+    do {
+        lastStatus = LCD_StatusRead();
+        if(!(lastStatus & 0x80)) return 0;
+        Clock_Delay1ms(1);
+    } while(++n < 200);
+    return -1;	   
+}
+
+void Text_Background_Color1(uint16_t b_color)
+{
+	LCD_CmdWrite(0x60);//BGCR0
+	LCD_DataWrite((uint16_t)(b_color>>11));
+	
+	LCD_CmdWrite(0x61);//BGCR0
+	LCD_DataWrite((uint16_t)(b_color>>5));
+	
+	LCD_CmdWrite(0x62);//BGCR0
+	LCD_DataWrite((uint16_t)(b_color));
+} 
+
+
+void Test(void)
+{	///display red
+	Text_Background_Color1(color_red);//Background color setting
+	Write_Dir(0X8E,0X80);//Began to clear the screen (display window)
+}
+
+void Active_Window(uint16_t XL,uint16_t XR ,uint16_t YT ,uint16_t YB)
+{
+	uint16_t temp;
+    //setting active window X
+	temp=XL;   
+    LCD_CmdWrite(0x30);//HSAW0
+	LCD_DataWrite(temp);
+	temp=XL>>8;   
+    LCD_CmdWrite(0x31);//HSAW1	   
+	LCD_DataWrite(temp);
+
+	temp=XR;   
+    LCD_CmdWrite(0x34);//HEAW0
+	LCD_DataWrite(temp);
+	temp=XR>>8;   
+    LCD_CmdWrite(0x35);//HEAW1	   
+	LCD_DataWrite(temp);
+
+    //setting active window Y
+	temp=YT;   
+    LCD_CmdWrite(0x32);//VSAW0
+	LCD_DataWrite(temp);
+	temp=YT>>8;   
+    LCD_CmdWrite(0x33);//VSAW1	   
+	LCD_DataWrite(temp);
+
+	temp=YB;   
+    LCD_CmdWrite(0x36);//VEAW0
+	LCD_DataWrite(temp);
+	temp=YB>>8;   
+    LCD_CmdWrite(0x37);//VEAW1	   
+	LCD_DataWrite(temp);
+}
+
 void LCD_Initial(void)
 { 	
     PLL_ini();
+    Chk_Busy();
 	LCD_CmdWrite(0x10);	 //SYSR   bit[4:3]=00 256 color  bit[2:1]=  00 8bit MPU interface
 	LCD_DataWrite(0x0C);   //                 1x 64k color             1x	16bit 						 
 	
@@ -146,8 +232,15 @@ void LCD_Initial(void)
 
 void screenDriverInit(){
     SPI0_Init();
-    Clock_Delay1ms(100);    
+    Clock_Delay1ms(400);   
+
+    uint32_t t = 0;           
+    while((LCD_StatusRead() == 0xFF) && (t++ < 100)){ 
+        Clock_Delay1ms(10); 
+    }
+
     LCD_Initial();
-    Write_Dir(0x01,0x80); // Display on
-    
+    Active_Window(0, 479, 0, 271);
+    Write_Dir(0x01,0x80);
+    Write_Dir(0x8E, 0x80);                
 }
