@@ -53,6 +53,8 @@
 #include "../inc/Clock.h"
 #include "../inc/Timer.h"
 
+/*
+
  //---------SPI1_Reset------------
  // Reset LCD
  // Input: none
@@ -174,6 +176,8 @@ void CS_Init(void){
   SDC_CS->DOE31_0 |= SDC_CS_PIN;
   SDC_CS_HIGH(); // PA12=1
 }
+
+*/
 
 /* STAT register
  * 4 BUSY 0h = SPI is in idle mode. 1h = SPI is currently transmitting and/or receiving data, or transmit FIFO is not empty.

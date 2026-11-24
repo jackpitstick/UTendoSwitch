@@ -1,16 +1,23 @@
 {
-  // Use IntelliSense to learn about possible attributes.
-  // Hover to view descriptions of existing attributes.
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "ECE445L_Lab4F",
-      "type": "ccs-debug",
-      "request": "launch",
-      "projectInfo": {
-        "name": "ECE445L_Lab4F",
-        "resourceId": "/ECE445L_Lab4F"
-      }
-    }
-  ]
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ECE445L_Lab4F",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "ECE445L_Lab4F",
+                "resourceId": "/ECE445L_Lab4F"
+            }
+        },
+        {
+            "name": "MainboardCode",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "MainboardCode",
+                "resourceId": "/MainboardCode"
+            }
+        }
+    ]
 }

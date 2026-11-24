@@ -31,11 +31,16 @@ int main(void){
 
   LaunchPad_Init();
   Clock_Init_HFXT_40_80MHz(0);  // 0.005% accurate running off external crystal oscillator
-  
+  screenDriverInit();
   __enable_irq(); 
 
-  while(1){             
-    
+  uint16_t id;
+
+  while(1){     
+    /*        
+    id = LCD_StatusRead();
+    Clock_Delay1ms(10);
+    */
   }
 
 }

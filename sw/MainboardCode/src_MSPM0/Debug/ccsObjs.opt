@@ -3,6 +3,7 @@
 "./LaunchPad.o"
 "./SPI.o"
 "./ST7735_SDC.o"
+"./ScreenDriver.o"
 "./Timer.o"
 "./UART.o"
 "./UARTbusywait.o"
