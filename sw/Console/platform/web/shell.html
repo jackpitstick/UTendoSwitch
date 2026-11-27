@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTendo Switch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a game console, loud and warm, one arcade night
+   IDEA   the UTendo Switch itself: orange and blue Joy-Cons clipped to a dark console around the screen
+   PICTURE the live console (boot, home screen, games), large, in its bezel; Joy-Cons and system keys work
+   COLOUR ground #120d0f, ink #f4ece4, burnt orange #bf5700 (player 1), blue #2f6fd6 (player 2), gold #ffd34d
+   TYPE   Pixelify Sans for the name and button caps + Rubik for text
+   LAYOUT laptop: Joy-Con | screen | Joy-Con, help below in two columns; phone: screen, then both Joy-Cons side by side */
+:root{color-scheme:dark;--bg:#120d0f;--ink:#f4ece4;--dim:#b8aaa0;--org:#bf5700;--org2:#8e4100;--blu:#2f6fd6;--blu2:#1f4f9e;--gold:#ffd34d;--body:#2a2427;--edge:#3b3337}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:16px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Pixelify Sans",Rubik,sans-serif;margin:0;letter-spacing:-.01em;color:var(--ink)}
+h1 span{color:var(--org)}
+header p{margin:0;color:var(--dim);max-width:60ch}
+.console{display:grid;grid-template-columns:minmax(96px,128px) minmax(0,1fr) minmax(96px,128px);align-items:stretch;background:var(--body);border:1px solid var(--edge);border-radius:28px;box-shadow:0 18px 0 -6px #0006}
+.joy{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:18px;padding:22px 10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.joy.p1{background:linear-gradient(160deg,var(--org),var(--org2));border-radius:28px 6px 6px 28px}
+.joy.p2{background:linear-gradient(200deg,var(--blu),var(--blu2));border-radius:6px 28px 28px 6px}
+.tag{font:700 13px/1 "Pixelify Sans",sans-serif;color:#fff;opacity:.85}
+.stick{position:relative;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3437,#141113 70%);box-shadow:inset 0 -3px 0 #0008,0 2px 0 #fff3;touch-action:none;cursor:grab}
+.knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#6a6266,#2b2528 75%);box-shadow:0 3px 0 #0009;transition:transform .06s}
+.pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:0}
+.pad button{width:44px;height:44px;border-radius:50%;border:0;background:#1b1719;color:#fff;font:700 13px/1 "Pixelify Sans",sans-serif;box-shadow:0 3px 0 #000a;cursor:pointer;touch-action:none;padding:0}
+.pad button.on{transform:translateY(2px);box-shadow:0 1px 0 #000a;background:#000}
+.pad button:focus-visible,.bar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pad .up{grid-area:1/2}.pad .lt{grid-area:2/1}.pad .rt{grid-area:2/3}.pad .dn{grid-area:3/2}
+.pad .up{background:#7a1414}
+.bezel{padding:clamp(10px,1.6vw,18px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.screen{position:relative;background:#000;border-radius:10px;overflow:hidden;border:2px solid #000;box-shadow:0 0 0 6px #19151a}
+canvas{display:block;width:100%;height:auto;aspect-ratio:480/272;image-rendering:pixelated;image-rendering:crisp-edges}
+.tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0008;border:0;color:var(--gold);font:700 clamp(18px,3vw,26px)/1.2 "Pixelify Sans",sans-serif;cursor:pointer;width:100%}
+.tap[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--dim);font-size:14px}
+.bar b{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600}
+.bar button{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--edge);background:#1b1719;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
+.bar .sp{flex:1}
+.bar .sys.on{background:#000;transform:translateY(1px)}
+.bar .home{border-color:var(--org);color:#ffd2b0}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:24px}
+.help .sysk h2{color:var(--gold)}
+@media(max-width:960px){.help{grid-template-columns:repeat(2,minmax(0,1fr))}.help .sysk{grid-column:1/-1}}
+.help h2{font:700 20px/1.2 "Pixelify Sans",sans-serif;margin:0 0 8px}
+.help .p1 h2{color:var(--org)}.help .p2 h2{color:#6ea0ff}
+.keys{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}
+.keys dt{white-space:nowrap}
+.keys dd{margin:0;color:var(--dim)}
+kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:5px;border:1px solid #57494f;border-bottom-width:3px;background:#1e191c;font:500 13px/1.5 Rubik,sans-serif;text-align:center;color:var(--ink)}
+.notes{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge);color:var(--dim);font-size:15px;max-width:75ch}
+.notes p{margin:0 0 8px}
+@media(max-width:760px){
+.console{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px}
+.bezel{grid-column:1/-1;grid-row:1}
+.joy.p1{border-radius:6px 6px 6px 22px;flex-direction:row;justify-content:space-evenly;padding:14px 6px}
+.joy.p2{border-radius:6px 6px 22px 6px;flex-direction:row;justify-content:space-evenly;padding:14px 6px}
+.joy .tag{position:absolute;top:6px;left:10px}
+}
+@media(max-width:600px){
+.help{grid-template-columns:minmax(0,1fr)}
+.stick{width:72px;height:72px}
+.pad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}
+.pad button{width:40px;height:40px}
+}
+@media(max-width:420px){.joy{flex-direction:column!important;gap:10px}}
+@media(prefers-reduced-motion:reduce){.knob{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>UTendo</span> Switch</h1>
+    <p>The console's boot screen, home screen and three apps: Demon Tower, Pong and Controller Test. This page runs the same C code as the MSPM0 build, compiled to WebAssembly.</p>
+  </header>
+
+  <div class="console">
+    <div class="joy p1" id="joy0" aria-label="Player 1 Joy-Con">
+      <span class="tag">P1</span>
+      <div class="stick" data-p="0"><div class="knob"></div></div>
+      <div class="pad">
+        <button class="up" data-p="0" data-b="1" aria-label="Player 1 fire">FIRE</button>
+        <button class="lt" data-p="0" data-b="4" aria-label="Player 1 strafe left">&lt;</button>
+        <button class="rt" data-p="0" data-b="8" aria-label="Player 1 strafe right">&gt;</button>
+        <button class="dn" data-p="0" data-b="2" aria-label="Player 1 use">USE</button>
+      </div>
+    </div>
+
+    <div class="bezel">
+      <div class="screen">
+        <canvas id="cv" width="480" height="272"></canvas>
+        <button class="tap" id="tap">Click or tap to turn on</button>
+      </div>
+      <div class="bar">
+        <span>RA8875 draw calls this frame <b id="dc">0</b></span>
+        <span>average <b id="da">0</b></span>
+        <span class="sp"></span>
+        <button class="sys" type="button" data-s="128" aria-label="Volume down">VOL &minus;</button>
+        <button class="sys" type="button" data-s="64" aria-label="Volume up">VOL +</button>
+        <button class="sys home" type="button" data-s="32">HOME</button>
+        <button id="rst" type="button" aria-label="Restart the console">Power</button>
+      </div>
+    </div>
+
+    <div class="joy p2" id="joy1" aria-label="Player 2 Joy-Con">
+      <span class="tag">P2</span>
+      <div class="stick" data-p="1"><div class="knob"></div></div>
+      <div class="pad">
+        <button class="up" data-p="1" data-b="1" aria-label="Player 2 fire">FIRE</button>
+        <button class="lt" data-p="1" data-b="4" aria-label="Player 2 strafe left">&lt;</button>
+        <button class="rt" data-p="1" data-b="8" aria-label="Player 2 strafe right">&gt;</button>
+        <button class="dn" data-p="1" data-b="2" aria-label="Player 2 use">USE</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="help">
+    <div class="sysk">
+      <h2>Console</h2>
+      <dl class="keys">
+        <dt><kbd>Esc</kbd> or <kbd>H</kbd></dt><dd>HOME: pause the game and go to the home screen (press again to return)</dd>
+        <dt><kbd>&minus;</kbd> <kbd>=</kbd></dt><dd>Volume down and up</dd>
+        <dt>Stick or <kbd>Q</kbd> <kbd>E</kbd></dt><dd>Choose a tile; FIRE starts it</dd>
+      </dl>
+    </div>
+    <div class="p1">
+      <h2>Player 1 (orange)</h2>
+      <dl class="keys">
+        <dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Walk forward and back</dd>
+        <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Turn</dd>
+        <dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Strafe</dd>
+        <dt><kbd>Space</kbd></dt><dd>Fire (hold for auto)</dd>
+        <dt><kbd>F</kbd></dt><dd>Open doors, press the exit switch</dd>
+        <dt><kbd>Left Shift</kbd></dt><dd>Run</dd>
+      </dl>
+    </div>
+    <div class="p2">
+      <h2>Player 2 (blue)</h2>
+      <dl class="keys">
+        <dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>Walk forward and back</dd>
+        <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Turn</dd>
+        <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Strafe</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Fire</dd>
+        <dt><kbd>/</kbd></dt><dd>Open doors</dd>
+        <dt><kbd>Right Shift</kbd></dt><dd>Run</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="notes">
+    <p>On the board, HOME is the MODE button and the volume keys are VOL+ and VOL&minus; on the main board. In Demon Tower's single player either set of keys works; find the red switch panel and press USE on it to escape. In Pong the computer plays the right paddle until player 2 presses FIRE.</p>
+    <p>The draw-call counter is the number of filled rectangles the RA8875 would draw for that frame. On the screens the browser keeps two display layers, like the RA8875: the game draws into the hidden one and then shows it.</p>
+  </div>
+</div>
+
+<script>
+{
+const WASM_B64 = "/*WASM_B64*/";
+const W = 480, H = 272;
+const cv = document.getElementById('cv');
+const g2 = cv.getContext('2d');
+const layers = [new ImageData(W, H), new ImageData(W, H)];
+const px = layers.map(l => new Uint32Array(l.data.buffer));
+let show = 0, draw = 1, calls = 0, avg = 0;
+
+/* ---------- sound (synthesised, no files) ---------- */
+let ac = null, master = null, noiseBuf = null, volume = 6;
+function audioStart() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = volume * 0.07; master.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch (e) { ac = null; }
+}
+function tone(type, f0, f1, dur, vol, at = 0) {
+  const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(dur, vol, f0, f1, kind = 'lowpass') {
+  const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noiseBuf; f.type = kind; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+}
+const SFX = [null,
+  () => { noise(0.35, 0.9, 4000, 300); tone('sine', 120, 40, 0.2, 0.6); },          /* shotgun */
+  () => noise(0.08, 0.6, 1200, 200),                                                 /* punch */
+  () => { tone('sawtooth', 70, 55, 0.5, 0.12); noise(0.5, 0.15, 500, 200); },        /* door */
+  () => { tone('sawtooth', 140, 70, 0.45, 0.22); tone('square', 150, 90, 0.45, 0.07); }, /* sight */
+  () => noise(0.35, 0.4, 800, 3000, 'bandpass'),                                     /* fireball */
+  () => { noise(0.8, 1.0, 2500, 80); tone('sine', 80, 30, 0.6, 0.7); },              /* explode */
+  () => tone('square', 320, 140, 0.22, 0.16),                                        /* player pain */
+  () => tone('sawtooth', 220, 110, 0.18, 0.16),                                      /* monster pain */
+  () => { tone('sawtooth', 260, 40, 0.6, 0.22); noise(0.4, 0.2, 1000, 100); },       /* monster die */
+  () => { tone('square', 660, 660, 0.06, 0.14); tone('square', 990, 990, 0.08, 0.14, 0.06); }, /* pickup */
+  () => { noise(0.05, 0.4, 3000, 1000); tone('square', 880, 880, 0.12, 0.1); },      /* switch */
+  () => { noise(0.12, 0.5, 1500, 300); tone('sawtooth', 110, 60, 0.15, 0.3); },      /* bite */
+  () => tone('sawtooth', 300, 45, 0.9, 0.28),                                        /* player die */
+  () => tone('square', 520, 520, 0.05, 0.08),                                        /* menu */
+  () => tone('square', 440, 440, 0.05, 0.14),                                        /* blip */
+  () => tone('square', 220, 220, 0.06, 0.14),                                        /* boop */
+  () => tone('square', 330, 160, 0.3, 0.14),                                         /* score */
+  () => [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.3, 0.2, i * 0.11)), /* boot */
+  () => tone('triangle', 660, 440, 0.12, 0.16),                                      /* home */
+  () => tone('triangle', 440, 880, 0.14, 0.16),                                      /* launch */
+];
+
+/* ---------- the two functions the C code imports ---------- */
+const env = {
+  hal_fill_rect(x, y, w, h, c) {
+    calls++;
+    const r = ((c >> 11) & 31) * 255 / 31 | 0, g = ((c >> 5) & 63) * 255 / 63 | 0, b = (c & 31) * 255 / 31 | 0;
+    const v = (0xFF000000 | (b << 16) | (g << 8) | r) >>> 0;
+    const buf = px[draw];
+    const x0 = Math.max(0, x), x1 = Math.min(W, x + w), y1 = Math.min(H, y + h);
+    for (let yy = Math.max(0, y); yy < y1; yy++) buf.fill(v, yy * W + x0, yy * W + x1);
+  },
+  hal_sound(id) { if (ac && volume > 0 && SFX[id]) try { SFX[id](); } catch (e) {} },
+  hal_set_volume(v) { volume = v; if (master) master.gain.value = v * 0.07; },
+};
+
+/* ---------- input: keyboard, touch Joy-Cons, gamepads ---------- */
+const keys = new Set(), tapped = new Set();   /* tapped: pressed since the last tick, so quick taps are never missed */
+const KEYMAP = [
+  { up: 'KeyW', dn: 'KeyS', lt: 'KeyA', rt: 'KeyD', sl: 'KeyQ', sr: 'KeyE', fire: 'Space', use: 'KeyF', run: 'ShiftLeft' },
+  { up: 'ArrowUp', dn: 'ArrowDown', lt: 'ArrowLeft', rt: 'ArrowRight', sl: 'Comma', sr: 'Period', fire: 'Enter', use: 'Slash', run: 'ShiftRight' },
+];
+const SYS_KEYS = { Escape: 32, KeyH: 32, Equal: 64, NumpadAdd: 64, Minus: 128, NumpadSubtract: 128 };
+const GAME_KEYS = new Set(KEYMAP.flatMap(m => Object.values(m)).concat(Object.keys(SYS_KEYS)));
+let sysTouch = 0;
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button') && (e.code === 'Space' || e.code === 'Enter')) return;
+  if (GAME_KEYS.has(e.code)) { e.preventDefault(); keys.add(e.code); tapped.add(e.code); begin(); }
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+
+const touch = [{ x: 0, y: 0, b: 0, tap: 0 }, { x: 0, y: 0, b: 0, tap: 0 }];
+let sysTap = 0;
+document.querySelectorAll('.stick').forEach(st => {
+  const p = +st.dataset.p, knob = st.querySelector('.knob');
+  let id = null;
+  const move = e => {
+    const r = st.getBoundingClientRect(), R = r.width / 2;
+    let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
+    const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+    touch[p].x = Math.round(dx * 127); touch[p].y = Math.round(-dy * 127);
+    touch[p].run = m > 0.92;
+    knob.style.transform = `translate(${dx * R * 0.55}px,${dy * R * 0.55}px)`;
+  };
+  const end = () => { id = null; touch[p].x = touch[p].y = 0; touch[p].run = false; knob.style.transform = ''; };
+  st.addEventListener('pointerdown', e => { id = e.pointerId; st.setPointerCapture(id); begin(); move(e); });
+  st.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+});
+document.querySelectorAll('.pad button').forEach(bt => {
+  const p = +bt.dataset.p, bit = +bt.dataset.b;
+  const on = e => { e.preventDefault(); begin(); touch[p].b |= bit; touch[p].tap |= bit; bt.classList.add('on'); };
+  const off = () => { touch[p].b &= ~bit; bt.classList.remove('on'); };
+  bt.addEventListener('pointerdown', on); bt.addEventListener('pointerup', off);
+  bt.addEventListener('pointerleave', off); bt.addEventListener('pointercancel', off);
+  bt.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+function readPad(i) {
+  const m = KEYMAP[i], t = touch[i];
+  const has = k => keys.has(k) || tapped.has(k);
+  let x = t.x, y = t.y, b = t.b | t.tap | (t.run ? 16 : 0);
+  t.tap = 0;
+  if (has(m.up)) y = 127; if (has(m.dn)) y = -127;
+  if (has(m.lt)) x = -127; if (has(m.rt)) x = 127;
+  if (has(m.fire)) b |= 1; if (has(m.use)) b |= 2;
+  if (has(m.sl)) b |= 4; if (has(m.sr)) b |= 8; if (has(m.run)) b |= 16;
+  if (i === 0) { for (const k in SYS_KEYS) if (has(k)) b |= SYS_KEYS[k]; b |= sysTouch | sysTap; sysTap = 0; }
+  const gp = navigator.getGamepads ? navigator.getGamepads()[i] : null;
+  if (gp && gp.connected) {
+    const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, bp = n => gp.buttons[n] && gp.buttons[n].pressed;
+    if (Math.abs(ax) > 0.15) x = Math.round(ax * 127);
+    if (Math.abs(ay) > 0.15) y = Math.round(-ay * 127);
+    if (bp(0) || bp(7)) b |= 1; if (bp(1) || bp(2)) b |= 2;
+    if (bp(4) || bp(14)) b |= 4; if (bp(5) || bp(15)) b |= 8; if (bp(10) || bp(6)) b |= 16;
+    if (bp(12)) y = 127; if (bp(13)) y = -127;
+    if (bp(16) || bp(9) || bp(8)) b |= 32;
+  }
+  return { x, y, b };
+}
+
+/* ---------- boot the WebAssembly game ---------- */
+let ex = null, started = false;
+const tap = document.getElementById('tap');
+function begin() { audioStart(); if (!started) { started = true; tap.hidden = true; cv.focus && cv.focus(); } }
+tap.addEventListener('click', () => begin());
+document.querySelectorAll('.bar .sys').forEach(bt => {
+  const bit = +bt.dataset.s;
+  const on = e => { e.preventDefault(); begin(); sysTouch |= bit; sysTap |= bit; bt.classList.add('on'); };
+  const off = () => { sysTouch &= ~bit; bt.classList.remove('on'); };
+  bt.addEventListener('pointerdown', on); bt.addEventListener('pointerup', off);
+  bt.addEventListener('pointerleave', off); bt.addEventListener('pointercancel', off);
+  bt.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') on(e); });
+  bt.addEventListener('keyup', off);
+});
+document.getElementById('rst').addEventListener('click', () => { if (ex) ex.web_init((Math.random() * 4e9) >>> 0); begin(); });
+const dc = document.getElementById('dc'), da = document.getElementById('da');
+
+function step() {
+  const a = readPad(0), b = readPad(1);
+  tapped.clear();
+  ex.web_tick(a.x, a.y, a.b, b.x, b.y, b.b);
+  draw = 1 - show; calls = 0;
+  ex.web_render();
+  show = draw;
+  g2.putImageData(layers[show], 0, 0);
+  avg = avg ? avg * 0.97 + calls * 0.03 : calls;
+}
+let acc = 0, last = 0, frame = 0;
+function loop(now) {
+  if (!last) last = now;
+  acc += Math.min(now - last, 200); last = now;
+  const dt = 1000 / 30;
+  while (acc >= dt) { acc -= dt; if (started) step(); }
+  if (++frame % 8 === 0) { dc.textContent = calls; da.textContent = Math.round(avg); }
+  requestAnimationFrame(loop);
+}
+
+const bytes = Uint8Array.from(atob(WASM_B64), ch => ch.charCodeAt(0));
+WebAssembly.instantiate(bytes, { env }).then(({ instance }) => {
+  ex = instance.exports;
+  ex.web_init((Math.random() * 4e9) >>> 0);
+  draw = 1 - show; ex.web_render(); show = draw; g2.putImageData(layers[show], 0, 0);
+  requestAnimationFrame(loop);
+}).catch(err => { tap.textContent = 'Could not start: ' + err.message; });
+}
+</script>
+</body>
+</html>
