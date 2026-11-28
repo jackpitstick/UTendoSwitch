@@ -18,26 +18,25 @@
 #include <ti/devices/msp/msp.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "../inc/LaunchPad.h"
+//#include "../inc/LaunchPad.h"
 #include "../inc/Clock.h"
-#include "../inc/SPI.h"
-#include "../inc/ST7735_SDC.h"
+/*
 #include "../inc/Timer.h"
 #include "../inc/UART.h"
+*/
 #include "ScreenDriver.h"
 
 int main(void){
   __disable_irq(); 
 
-  LaunchPad_Init();
-  Clock_Init_HFXT_40_80MHz(0);  // 0.005% accurate running off external crystal oscillator
+  //LaunchPad_Init();
+  Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
   __enable_irq(); 
-  verifyRegs();
   Test();
   
   while(1){     
-    
+    //SPI0_Out(0xFF);
   }
 
 }

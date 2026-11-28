@@ -1,18 +1,18 @@
 ******************************************************************************
             TI ARM Clang Linker Unix v5.1.1                    
 ******************************************************************************
->> Linked Tue Nov 24 16:02:49 2026
+>> Linked Sat Nov 28 15:27:05 2026
 
 OUTPUT FILE NAME:   <MainboardCode.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 000008dd
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000065d
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00020000  00000b08  0001f4f8  R  X
-  SRAM                  20200000   00008000  00000215  00007deb  RW X
+  FLASH                 00000000   00020000  00000830  0001f7d0  R  X
+  SRAM                  20200000   00008000  00000205  00007dfb  RW X
   BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
   BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
 
@@ -21,14 +21,13 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00000b08   00000b08    r-x
+00000000    00000000    00000830   00000830    r-x
   00000000    00000000    000000c0   000000c0    r-- .intvecs
-  000000c0    000000c0    00000a00   00000a00    r-x .text
-  00000ac0    00000ac0    00000018   00000018    r-- .rodata
-  00000ad8    00000ad8    00000030   00000030    r-- .cinit
-20200000    20200000    00000018   00000000    rw-
-  20200000    20200000    00000011   00000000    rw- .bss
-  20200014    20200014    00000004   00000000    rw- .data
+  000000c0    000000c0    00000740   00000740    r-x .text
+  00000800    00000800    00000030   00000030    r-- .cinit
+20200000    20200000    00000005   00000000    rw-
+  20200000    20200000    00000004   00000000    rw- .data
+  20200004    20200004    00000001   00000000    rw- .bss
 20207e00    20207e00    00000200   00000000    rw-
   20207e00    20207e00    00000200   00000000    rw- .stack
 
@@ -41,76 +40,64 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    000000c0     
                   00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
 
-.text      0    000000c0    00000a00     
-                  000000c0    000001f4     Clock.o (.text.Clock_Init_HFXT_40_80MHz)
-                  000002b4    000000ea     ScreenDriver.o (.text.LCD_Initial)
-                  0000039e    000000ca     ScreenDriver.o (.text.Active_Window)
-                  00000468    00000084     ScreenDriver.o (.text.SPI0_Init)
-                  000004ec    0000007e     ScreenDriver.o (.text.screenDriverInit)
-                  0000056a    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
-                  0000056c    0000007c     LaunchPad.o (.text.LaunchPad_Init)
-                  000005e8    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00000664    00000064     main.o (.text.verifyRegs)
-                  000006c8    00000054     ScreenDriver.o (.text.Chk_Busy)
-                  0000071c    00000044     ScreenDriver.o (.text.SPI0_OutIn)
-                  00000760    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
-                  000007a0    0000003c     ScreenDriver.o (.text.Text_Background_Color1)
-                  000007dc    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  00000818    00000038     LaunchPad.o (.text.ActivatePortA_B)
-                  00000850    00000034     Clock.o (.text.Clock_Delay1ms)
-                  00000884    0000002e     ScreenDriver.o (.text.PLL_ini)
-                  000008b2    00000028     main.o (.text.main)
-                  000008da    00000002     --HOLE-- [fill = 0]
-                  000008dc    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
-                  00000904    00000022     ScreenDriver.o (.text.Write_Dir)
-                  00000926    00000020     ScreenDriver.o (.text.LCD_readReg)
-                  00000946    00000002     --HOLE-- [fill = 0]
-                  00000948    00000020     ScreenDriver.o (.text.SPI0_Flush)
-                  00000968    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
-                  00000984    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
-                  000009a0    0000001a     ScreenDriver.o (.text.LCD_CmdWrite)
-                  000009ba    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
-                  000009d0    00000014     ScreenDriver.o (.text.LCD_DataWrite)
-                  000009e4    00000014     ScreenDriver.o (.text.SPI0_Out)
-                  000009f8    00000014     main.o (.text.TIMG0_IRQHandler)
-                  00000a0c    00000014     main.o (.text.TIMG12_IRQHandler)
-                  00000a20    00000014     main.o (.text.TIMG7_IRQHandler)
-                  00000a34    00000014     ScreenDriver.o (.text.Test)
-                  00000a48    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
-                  00000a5a    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
-                  00000a6c    00000010     Clock.o (.text.Clock_Delay)
-                  00000a7c    00000010     LaunchPad.o (.text.Delay)
-                  00000a8c    0000000c     ScreenDriver.o (.text.LCD_DataRead)
-                  00000a98    0000000c     ScreenDriver.o (.text.LCD_StatusRead)
-                  00000aa4    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
-                  00000aac    00000006     libc.a : exit.c.obj (.text:abort)
-                  00000ab2    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
-                  00000ab6    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
-                  00000aba    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
-                  00000abe    00000002     --HOLE-- [fill = 0]
+.text      0    000000c0    00000740     
+                  000000c0    000000ea     ScreenDriver.o (.text.LCD_Initial)
+                  000001aa    000000ca     ScreenDriver.o (.text.Active_Window)
+                  00000274    000000b8     Clock.o (.text.Clock_Init)
+                  0000032c    00000080     ScreenDriver.o (.text.SPI0_Init)
+                  000003ac    0000007e     ScreenDriver.o (.text.screenDriverInit)
+                  0000042a    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  0000042c    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  000004a8    00000054     ScreenDriver.o (.text.Chk_Busy)
+                  000004fc    00000044     ScreenDriver.o (.text.SPI0_OutIn)
+                  00000540    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
+                  00000580    0000003c     ScreenDriver.o (.text.Text_Background_Color1)
+                  000005bc    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  000005f8    00000034     Clock.o (.text.Clock_Delay1ms)
+                  0000062c    0000002e     ScreenDriver.o (.text.PLL_ini)
+                  0000065a    00000002     --HOLE-- [fill = 0]
+                  0000065c    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00000684    00000022     ScreenDriver.o (.text.Write_Dir)
+                  000006a6    00000002     --HOLE-- [fill = 0]
+                  000006a8    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  000006c4    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  000006e0    0000001c     main.o (.text.main)
+                  000006fc    0000001a     ScreenDriver.o (.text.LCD_CmdWrite)
+                  00000716    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  0000072c    00000014     ScreenDriver.o (.text.LCD_DataWrite)
+                  00000740    00000014     ScreenDriver.o (.text.SPI0_Out)
+                  00000754    00000014     main.o (.text.TIMG0_IRQHandler)
+                  00000768    00000014     main.o (.text.TIMG12_IRQHandler)
+                  0000077c    00000014     main.o (.text.TIMG7_IRQHandler)
+                  00000790    00000014     ScreenDriver.o (.text.Test)
+                  000007a4    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
+                  000007b6    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  000007c8    00000010     Clock.o (.text.Clock_Delay)
+                  000007d8    0000000c     ScreenDriver.o (.text.LCD_StatusRead)
+                  000007e4    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  000007ec    00000006     libc.a : exit.c.obj (.text:abort)
+                  000007f2    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  000007f6    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  000007fa    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  000007fe    00000002     --HOLE-- [fill = 0]
 
-.cinit     0    00000ad8    00000030     
-                  00000ad8    0000000c     (__TI_handler_table)
-                  00000ae4    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  00000aec    00000008     (.cinit..data.load) [load image, compression = lzss]
-                  00000af4    00000010     (__TI_cinit_table)
-                  00000b04    00000004     --HOLE-- [fill = 0]
-
-.rodata    0    00000ac0    00000018     
-                  00000ac0    00000018     main.o (.rodata.checks)
+.cinit     0    00000800    00000030     
+                  00000800    0000000c     (__TI_handler_table)
+                  0000080c    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00000814    00000008     (.cinit..data.load) [load image, compression = lzss]
+                  0000081c    00000010     (__TI_cinit_table)
+                  0000082c    00000004     --HOLE-- [fill = 0]
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
 
 .binit     0    00000000    00000000     
 
-.bss       0    20200000    00000011     UNINITIALIZED
-                  20200000    0000000c     (.common:got)
-                  2020000c    00000004     (.common:mismatches)
-                  20200010    00000001     (.common:lastStatus)
+.data      0    20200000    00000004     UNINITIALIZED
+                  20200000    00000004     Clock.o (.data.BusFreq)
 
-.data      0    20200014    00000004     UNINITIALIZED
-                  20200014    00000004     Clock.o (.data.BusFreq)
+.bss       0    20200004    00000001     UNINITIALIZED
+                  20200004    00000001     (.common:lastStatus)
 
 .stack     0    20207e00    00000200     UNINITIALIZED
                   20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
@@ -127,12 +114,11 @@ MODULE SUMMARY
        Module                         code   ro data   rw data
        ------                         ----   -------   -------
     ./
-       ScreenDriver.o                 1160   0         1      
-       Clock.o                        568    0         4      
-       main.o                         200    24        16     
-       LaunchPad.o                    196    0         0      
+       ScreenDriver.o                 1080   0         1      
+       Clock.o                        252    0         4      
+       main.o                         88     0         0      
     +--+------------------------------+------+---------+---------+
-       Total:                         2124   24        21     
+       Total:                         1420   0         5      
                                                               
     ./ticlang/
        startup_mspm0g3507_ticlang.o   60     192       0      
@@ -166,19 +152,19 @@ MODULE SUMMARY
        Stack:                         0      0         512    
        Linker Generated:              0      44        0      
     +--+------------------------------+------+---------+---------+
-       Grand Total:                   2554   260       533    
+       Grand Total:                   1850   236       517    
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00000af4 records: 2, size/record: 8, table size: 16
-	.bss: load addr=00000ae4, load size=00000008 bytes, run addr=20200000, run size=00000011 bytes, compression=zero_init
-	.data: load addr=00000aec, load size=00000008 bytes, run addr=20200014, run size=00000004 bytes, compression=lzss
+__TI_cinit_table @ 0000081c records: 2, size/record: 8, table size: 16
+	.bss: load addr=0000080c, load size=00000008 bytes, run addr=20200004, run size=00000001 bytes, compression=zero_init
+	.data: load addr=00000814, load size=00000008 bytes, run addr=20200000, run size=00000004 bytes, compression=lzss
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00000ad8 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 00000800 records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 	index: 2, handler: __TI_zero_init
@@ -188,63 +174,57 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                          
 -------   ----                          
-00000969  ADC0_IRQHandler               
-00000969  ADC1_IRQHandler               
-00000969  AES_IRQHandler                
-00000819  ActivatePortA_B               
-0000039f  Active_Window                 
-20200014  BusFreq                       
-00000ab2  C$$EXIT                       
-00000969  CANFD0_IRQHandler             
-000006c9  Chk_Busy                      
-00000a6d  Clock_Delay                   
-00000851  Clock_Delay1ms                
-000000c1  Clock_Init_HFXT_40_80MHz      
-00000969  DAC0_IRQHandler               
-00000969  DMA_IRQHandler                
-00000969  Default_Handler               
-00000a7d  Delay                         
-00000969  GROUP0_IRQHandler             
-00000969  GROUP1_IRQHandler             
-00000ab3  HOSTexit                      
-00000985  HardFault_Handler             
-00000969  I2C0_IRQHandler               
-00000969  I2C1_IRQHandler               
-000009a1  LCD_CmdWrite                  
-00000a8d  LCD_DataRead                  
-000009d1  LCD_DataWrite                 
-000002b5  LCD_Initial                   
-00000a99  LCD_StatusRead                
-00000927  LCD_readReg                   
-0000056d  LaunchPad_Init                
-00000969  NMI_Handler                   
-00000885  PLL_ini                       
-00000969  PendSV_Handler                
-00000969  RTC_IRQHandler                
-00000ab7  Reset_Handler                 
-00000949  SPI0_Flush                    
-00000969  SPI0_IRQHandler               
-00000469  SPI0_Init                     
-000009e5  SPI0_Out                      
-0000071d  SPI0_OutIn                    
-00000969  SPI1_IRQHandler               
-00000969  SVC_Handler                   
-00000969  SysTick_Handler               
-00000969  TIMA0_IRQHandler              
-00000969  TIMA1_IRQHandler              
-000009f9  TIMG0_IRQHandler              
-00000a0d  TIMG12_IRQHandler             
-00000969  TIMG6_IRQHandler              
-00000a21  TIMG7_IRQHandler              
-00000969  TIMG8_IRQHandler              
-00000a49  TI_memcpy_small               
-00000a35  Test                          
-000007a1  Text_Background_Color1        
-00000969  UART0_IRQHandler              
-00000969  UART1_IRQHandler              
-00000969  UART2_IRQHandler              
-00000969  UART3_IRQHandler              
-00000905  Write_Dir                     
+000006a9  ADC0_IRQHandler               
+000006a9  ADC1_IRQHandler               
+000006a9  AES_IRQHandler                
+000001ab  Active_Window                 
+20200000  BusFreq                       
+000007f2  C$$EXIT                       
+000006a9  CANFD0_IRQHandler             
+000004a9  Chk_Busy                      
+000007c9  Clock_Delay                   
+000005f9  Clock_Delay1ms                
+00000275  Clock_Init                    
+000006a9  DAC0_IRQHandler               
+000006a9  DMA_IRQHandler                
+000006a9  Default_Handler               
+000006a9  GROUP0_IRQHandler             
+000006a9  GROUP1_IRQHandler             
+000007f3  HOSTexit                      
+000006c5  HardFault_Handler             
+000006a9  I2C0_IRQHandler               
+000006a9  I2C1_IRQHandler               
+000006fd  LCD_CmdWrite                  
+0000072d  LCD_DataWrite                 
+000000c1  LCD_Initial                   
+000007d9  LCD_StatusRead                
+000006a9  NMI_Handler                   
+0000062d  PLL_ini                       
+000006a9  PendSV_Handler                
+000006a9  RTC_IRQHandler                
+000007f7  Reset_Handler                 
+000006a9  SPI0_IRQHandler               
+0000032d  SPI0_Init                     
+00000741  SPI0_Out                      
+000004fd  SPI0_OutIn                    
+000006a9  SPI1_IRQHandler               
+000006a9  SVC_Handler                   
+000006a9  SysTick_Handler               
+000006a9  TIMA0_IRQHandler              
+000006a9  TIMA1_IRQHandler              
+00000755  TIMG0_IRQHandler              
+00000769  TIMG12_IRQHandler             
+000006a9  TIMG6_IRQHandler              
+0000077d  TIMG7_IRQHandler              
+000006a9  TIMG8_IRQHandler              
+000007a5  TI_memcpy_small               
+00000791  Test                          
+00000581  Text_Background_Color1        
+000006a9  UART0_IRQHandler              
+000006a9  UART1_IRQHandler              
+000006a9  UART2_IRQHandler              
+000006a9  UART3_IRQHandler              
+00000685  Write_Dir                     
 20208000  __STACK_END                   
 00000200  __STACK_SIZE                  
 00000000  __TI_ATRegion0_region_sz      
@@ -256,25 +236,25 @@ address   name
 00000000  __TI_ATRegion2_region_sz      
 00000000  __TI_ATRegion2_src_addr       
 00000000  __TI_ATRegion2_trg_addr       
-00000af4  __TI_CINIT_Base               
-00000b04  __TI_CINIT_Limit              
-00000b04  __TI_CINIT_Warm               
-00000ad8  __TI_Handler_Table_Base       
-00000ae4  __TI_Handler_Table_Limit      
-000007dd  __TI_auto_init_nobinit_nopinit
-000005e9  __TI_decompress_lzss          
-00000a5b  __TI_decompress_none          
+0000081c  __TI_CINIT_Base               
+0000082c  __TI_CINIT_Limit              
+0000082c  __TI_CINIT_Warm               
+00000800  __TI_Handler_Table_Base       
+0000080c  __TI_Handler_Table_Limit      
+000005bd  __TI_auto_init_nobinit_nopinit
+0000042d  __TI_decompress_lzss          
+000007b7  __TI_decompress_none          
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
 00000000  __TI_static_base__            
-000009bb  __TI_zero_init_nomemset       
-0000056b  __aeabi_idiv0                 
-00000aa5  __aeabi_memcpy                
-00000aa5  __aeabi_memcpy4               
-00000aa5  __aeabi_memcpy8               
-00000761  __aeabi_uidiv                 
-00000761  __aeabi_uidivmod              
+00000717  __TI_zero_init_nomemset       
+0000042b  __aeabi_idiv0                 
+000007e5  __aeabi_memcpy                
+000007e5  __aeabi_memcpy4               
+000007e5  __aeabi_memcpy8               
+00000541  __aeabi_uidiv                 
+00000541  __aeabi_uidivmod              
 ffffffff  __binit__                     
 UNDEFED   __mpu_init                    
 20207e00  __stack                       
@@ -282,19 +262,15 @@ UNDEFED   __mpu_init
 20200000  __start___llvm_prf_cnts       
 20200000  __stop___llvm_prf_bits        
 20200000  __stop___llvm_prf_cnts        
-000008dd  _c_int00_noargs               
+0000065d  _c_int00_noargs               
 UNDEFED   _system_post_cinit            
-00000abb  _system_pre_init              
-00000aad  abort                         
+000007fb  _system_pre_init              
+000007ed  abort                         
 ffffffff  binit                         
-00000ac0  checks                        
-20200000  got                           
 00000000  interruptVectors              
-20200010  lastStatus                    
-000008b3  main                          
-2020000c  mismatches                    
-000004ed  screenDriverInit              
-00000665  verifyRegs                    
+20200004  lastStatus                    
+000006e1  main                          
+000003ad  screenDriverInit              
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -312,93 +288,83 @@ address   name
 00000000  __TI_ATRegion2_trg_addr       
 00000000  __TI_static_base__            
 00000000  interruptVectors              
-000000c1  Clock_Init_HFXT_40_80MHz      
+000000c1  LCD_Initial                   
+000001ab  Active_Window                 
 00000200  __STACK_SIZE                  
-000002b5  LCD_Initial                   
-0000039f  Active_Window                 
-00000469  SPI0_Init                     
-000004ed  screenDriverInit              
-0000056b  __aeabi_idiv0                 
-0000056d  LaunchPad_Init                
-000005e9  __TI_decompress_lzss          
-00000665  verifyRegs                    
-000006c9  Chk_Busy                      
-0000071d  SPI0_OutIn                    
-00000761  __aeabi_uidiv                 
-00000761  __aeabi_uidivmod              
-000007a1  Text_Background_Color1        
-000007dd  __TI_auto_init_nobinit_nopinit
-00000819  ActivatePortA_B               
-00000851  Clock_Delay1ms                
-00000885  PLL_ini                       
-000008b3  main                          
-000008dd  _c_int00_noargs               
-00000905  Write_Dir                     
-00000927  LCD_readReg                   
-00000949  SPI0_Flush                    
-00000969  ADC0_IRQHandler               
-00000969  ADC1_IRQHandler               
-00000969  AES_IRQHandler                
-00000969  CANFD0_IRQHandler             
-00000969  DAC0_IRQHandler               
-00000969  DMA_IRQHandler                
-00000969  Default_Handler               
-00000969  GROUP0_IRQHandler             
-00000969  GROUP1_IRQHandler             
-00000969  I2C0_IRQHandler               
-00000969  I2C1_IRQHandler               
-00000969  NMI_Handler                   
-00000969  PendSV_Handler                
-00000969  RTC_IRQHandler                
-00000969  SPI0_IRQHandler               
-00000969  SPI1_IRQHandler               
-00000969  SVC_Handler                   
-00000969  SysTick_Handler               
-00000969  TIMA0_IRQHandler              
-00000969  TIMA1_IRQHandler              
-00000969  TIMG6_IRQHandler              
-00000969  TIMG8_IRQHandler              
-00000969  UART0_IRQHandler              
-00000969  UART1_IRQHandler              
-00000969  UART2_IRQHandler              
-00000969  UART3_IRQHandler              
-00000985  HardFault_Handler             
-000009a1  LCD_CmdWrite                  
-000009bb  __TI_zero_init_nomemset       
-000009d1  LCD_DataWrite                 
-000009e5  SPI0_Out                      
-000009f9  TIMG0_IRQHandler              
-00000a0d  TIMG12_IRQHandler             
-00000a21  TIMG7_IRQHandler              
-00000a35  Test                          
-00000a49  TI_memcpy_small               
-00000a5b  __TI_decompress_none          
-00000a6d  Clock_Delay                   
-00000a7d  Delay                         
-00000a8d  LCD_DataRead                  
-00000a99  LCD_StatusRead                
-00000aa5  __aeabi_memcpy                
-00000aa5  __aeabi_memcpy4               
-00000aa5  __aeabi_memcpy8               
-00000aad  abort                         
-00000ab2  C$$EXIT                       
-00000ab3  HOSTexit                      
-00000ab7  Reset_Handler                 
-00000abb  _system_pre_init              
-00000ac0  checks                        
-00000ad8  __TI_Handler_Table_Base       
-00000ae4  __TI_Handler_Table_Limit      
-00000af4  __TI_CINIT_Base               
-00000b04  __TI_CINIT_Limit              
-00000b04  __TI_CINIT_Warm               
+00000275  Clock_Init                    
+0000032d  SPI0_Init                     
+000003ad  screenDriverInit              
+0000042b  __aeabi_idiv0                 
+0000042d  __TI_decompress_lzss          
+000004a9  Chk_Busy                      
+000004fd  SPI0_OutIn                    
+00000541  __aeabi_uidiv                 
+00000541  __aeabi_uidivmod              
+00000581  Text_Background_Color1        
+000005bd  __TI_auto_init_nobinit_nopinit
+000005f9  Clock_Delay1ms                
+0000062d  PLL_ini                       
+0000065d  _c_int00_noargs               
+00000685  Write_Dir                     
+000006a9  ADC0_IRQHandler               
+000006a9  ADC1_IRQHandler               
+000006a9  AES_IRQHandler                
+000006a9  CANFD0_IRQHandler             
+000006a9  DAC0_IRQHandler               
+000006a9  DMA_IRQHandler                
+000006a9  Default_Handler               
+000006a9  GROUP0_IRQHandler             
+000006a9  GROUP1_IRQHandler             
+000006a9  I2C0_IRQHandler               
+000006a9  I2C1_IRQHandler               
+000006a9  NMI_Handler                   
+000006a9  PendSV_Handler                
+000006a9  RTC_IRQHandler                
+000006a9  SPI0_IRQHandler               
+000006a9  SPI1_IRQHandler               
+000006a9  SVC_Handler                   
+000006a9  SysTick_Handler               
+000006a9  TIMA0_IRQHandler              
+000006a9  TIMA1_IRQHandler              
+000006a9  TIMG6_IRQHandler              
+000006a9  TIMG8_IRQHandler              
+000006a9  UART0_IRQHandler              
+000006a9  UART1_IRQHandler              
+000006a9  UART2_IRQHandler              
+000006a9  UART3_IRQHandler              
+000006c5  HardFault_Handler             
+000006e1  main                          
+000006fd  LCD_CmdWrite                  
+00000717  __TI_zero_init_nomemset       
+0000072d  LCD_DataWrite                 
+00000741  SPI0_Out                      
+00000755  TIMG0_IRQHandler              
+00000769  TIMG12_IRQHandler             
+0000077d  TIMG7_IRQHandler              
+00000791  Test                          
+000007a5  TI_memcpy_small               
+000007b7  __TI_decompress_none          
+000007c9  Clock_Delay                   
+000007d9  LCD_StatusRead                
+000007e5  __aeabi_memcpy                
+000007e5  __aeabi_memcpy4               
+000007e5  __aeabi_memcpy8               
+000007ed  abort                         
+000007f2  C$$EXIT                       
+000007f3  HOSTexit                      
+000007f7  Reset_Handler                 
+000007fb  _system_pre_init              
+00000800  __TI_Handler_Table_Base       
+0000080c  __TI_Handler_Table_Limit      
+0000081c  __TI_CINIT_Base               
+0000082c  __TI_CINIT_Limit              
+0000082c  __TI_CINIT_Warm               
+20200000  BusFreq                       
 20200000  __start___llvm_prf_bits       
 20200000  __start___llvm_prf_cnts       
 20200000  __stop___llvm_prf_bits        
 20200000  __stop___llvm_prf_cnts        
-20200000  got                           
-2020000c  mismatches                    
-20200010  lastStatus                    
-20200014  BusFreq                       
+20200004  lastStatus                    
 20207e00  __stack                       
 20208000  __STACK_END                   
 ffffffff  __TI_pprof_out_hndl           
@@ -409,4 +375,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                    
 UNDEFED   _system_post_cinit            
 
-[107 symbols]
+[97 symbols]
