@@ -1,0 +1,12 @@
+[
+   {
+      "directory" : "/home/cactus/workspace_ccstheia/joycons/Debug",
+      "command"   : "clang++ -I\"/home/cactus/workspace_ccstheia/joycons\" -I\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include\" -D__MSPM0G3507__ -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "/home/cactus/workspace_ccstheia/joycons/main.c"
+   },
+   {
+      "directory" : "/home/cactus/workspace_ccstheia/joycons/Debug",
+      "command"   : "clang++ -I\"/home/cactus/workspace_ccstheia/joycons\" -I\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include\" -D__MSPM0G3507__ -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "/home/cactus/workspace_ccstheia/joycons/startup_mspm0g350x_ticlang.c"
+   }
+]

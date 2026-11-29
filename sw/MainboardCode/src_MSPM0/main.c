@@ -25,6 +25,7 @@
 #include "../inc/UART.h"
 */
 #include "ScreenDriver.h"
+<<<<<<< HEAD
 #include "Sound.h"
 #include "uiassets.h"
 
@@ -36,20 +37,51 @@ void startUpSequence(){
   Draw_RLEImage(0, 0, 480, 272, mainscreenRLE);
   
 }
+=======
+#include "ControllerReceiver.h"
+>>>>>>> 0ea24252f4fb985e859dc5453e0325a6d836162f
 
 int main(void){
+  uint32_t elapsed_ms = 0;
   __disable_irq(); 
+<<<<<<< HEAD
+=======
+
+  LaunchPad_Init();
+  ControllerReceiver_Init();
+  //LaunchPad_Init();
+>>>>>>> 0ea24252f4fb985e859dc5453e0325a6d836162f
   Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
   //Sound_Init();
   __enable_irq(); 
   startUpSequence();
   
+<<<<<<< HEAD
   while(1){     
 
+=======
+  while(1){
+    ControllerReceiver_Poll(elapsed_ms);
+    /* Game logic can read ControllerReceiver_State(0/1) here. */
+    Clock_Delay1ms(5);
+    elapsed_ms += 5;
+>>>>>>> 0ea24252f4fb985e859dc5453e0325a6d836162f
   }
 
 }
 
 
 
+<<<<<<< HEAD
+=======
+  }
+}
+
+void TIMG7_IRQHandler(void){
+  if(TIMG7->CPU_INT.IIDX == 1){
+
+    
+  }
+}
+>>>>>>> 0ea24252f4fb985e859dc5453e0325a6d836162f
