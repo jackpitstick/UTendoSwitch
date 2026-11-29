@@ -1,26 +1,12 @@
 #include <ti/devices/msp/msp.h>
 #include "../inc/Clock.h"
+#include "ScreenDriver.h"
+
 
 
 // This is the 5 in screen driver code for the RA8875 Chip
 
 // This is using SPI0
-
-// Below is likely pins for BOARDCHIP not LAUNCHPAD
-#define SDO_PIN 8 // also POCI (PA4) [PINCM 9]
-#define SDI_PIN 9 // also PICO (PA5) [PINCM 10]
-#define CS_PIN 6 // PA2 [PINCM 7]
-#define SCLK_PIN 10 // PA6 [PINCM 11]
-
-#define color_brown   0x40c0
-#define color_black   0x0000
-#define color_white   0xffff
-#define color_red     0xf800
-#define color_green   0x07e0
-#define color_blue    0x001f
-#define color_yellow  color_red|color_green
-#define color_cyan    color_green|color_blue
-#define color_purple  color_red|color_blue
 
 volatile uint8_t lastStatus;
 
@@ -44,7 +30,7 @@ void SPI0_Init(){
   SPI0->CLKSEL = 8; // SYSCLK
   SPI0->CLKDIV = 0; // divide by 1
 // SCR is in bits 2-0 (0 to 7), divide by SCR+1
-  SPI0->CLKCTL = 7; // 8 MHz = 80MHz/((4 + 1) * 2)
+  SPI0->CLKCTL = 3; // 8 MHz = 80MHz/((4 + 1) * 2)
   SPI0->CTL0 = 0x002F;
 // bit 14 CSCLR=0 not cleared
 // bits 13-12 CSSEL=0 CS0
@@ -188,6 +174,60 @@ void Active_Window(uint16_t XL,uint16_t XR ,uint16_t YT ,uint16_t YB)
 	LCD_DataWrite(temp);
 }
 
+void MemoryWrite_Position(uint16_t X,uint16_t Y)
+{
+	uint16_t temp;
+
+	temp=X;   
+    LCD_CmdWrite(0x46);
+	LCD_DataWrite(temp);
+	temp=X>>8;   
+    LCD_CmdWrite(0x47);	   
+	LCD_DataWrite(temp);
+
+	temp=Y;   
+    LCD_CmdWrite(0x48);
+	LCD_DataWrite(temp);
+	temp=Y>>8;   
+    LCD_CmdWrite(0x49);	   
+	LCD_DataWrite(temp);
+}
+
+void Draw_PixelImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *image){
+    Active_Window(x, x+w-1, y, y+h-1);
+    MemoryWrite_Position(x, y);
+    LCD_CmdWrite(0x02);
+    uint32_t area = w*h;
+    for(uint32_t i = 0; i < area; i++){
+        LCD_DataWrite(image[i] >> 8);
+        LCD_DataWrite(image[i] & 0xFF);
+    }
+    Active_Window(0, 479, 0, 271);
+}
+
+void Draw_RLEImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint8_t *image){
+    Write_Dir(0x40, 0x00);
+    Active_Window(0, 479, 0, 271);
+    for(uint16_t row = 0; row < h; row++){
+        MemoryWrite_Position(x, y + row);
+        LCD_CmdWrite(0x02);
+        uint16_t xVal = 0;
+        while(xVal < w){
+            uint8_t n = *image++;
+            uint8_t hi = *image++;
+            uint8_t lo = *image++;
+            if(n == 0){
+                return;
+            }
+            for(uint8_t k = 0; k < n; k++){
+                LCD_DataWrite(hi);
+                LCD_DataWrite(lo);
+            }
+            xVal += n;
+        }
+    }
+}
+
 void LCD_Initial(void)
 { 	
     PLL_ini();
@@ -235,6 +275,7 @@ void LCD_Initial(void)
 	LCD_DataWrite(0xff);//Brightness parameter 0xff-0x00
 }
 
+
 void screenDriverInit(){
     SPI0_Init();
     Clock_Delay1ms(400);   
@@ -246,6 +287,8 @@ void screenDriverInit(){
 
     LCD_Initial();
     Active_Window(0, 479, 0, 271);
-    Write_Dir(0x01,0x80);
-    Write_Dir(0x8E, 0x80);                
+    Write_Dir(0x01, 0x80);   // display ON
+    
+    Text_Background_Color1(color_white);
+    Write_Dir(0x8E, 0x80);           // clear to white (optional)    
 }

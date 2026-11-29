@@ -1,10 +1,53 @@
 #include <ti/devices/msp/msp.h>
-#include "../inc/SPI.h"
 #include "../inc/Clock.h"
 #include "../inc/Timer.h"
-#include "../inc/LaunchPad.h"
 
-#define DAC_CS (1U << 4) // PB4
+#define POCI_PIN 37 // also MISO (PA16) [PINCM 38]
+#define PICO_PIN 39 // also MOSI (PA18) [PINCM 40]
+#define CS_PIN 58 // PA26 [PINCM 59]
+#define SCLK_PIN 38 // PA17 [PINCM 39]
+
+void DAC_Init(){
+  // assumes GPIOA and GPIOB are reset and powered previously
+  SPI1->GPRCM.RSTCTL = 0xB1000003;
+  SPI1->GPRCM.PWREN = 0x26000001;
+  // Configure pins for SPI1
+  IOMUX->SECCFG.PINCM[SCLK_PIN] = 0x00000083;  // SPI1 SCLK
+  IOMUX->SECCFG.PINCM[CS_PIN]  = 0x00000083;  // SPI1 CS0
+  IOMUX->SECCFG.PINCM[PICO_PIN] = 0x00000083;  // SPI1 PICO MOSI
+  Clock_Delay(24); // time for gpio to power up
+  SPI1->CLKSEL = 8; // SYSCLK
+  SPI1->CLKDIV = 2; // divide by 1
+// SCR is in bits 2-0 (0 to 7), divide by SCR+1
+  SPI1->CLKCTL = 4; // 8 MHz = 32MHz/((4 + 1) * 2)
+  SPI1->CTL0 = 0x022F;
+// bit 14 CSCLR=0 not cleared
+// bits 13-12 CSSEL=0 CS0
+// bit 9 SPH = 0
+// bit 8 SPO = 0
+// bits 6-5 FRF = 01 (4 wire)
+// bits 4-0 n=15, data size is n+1 (16-bit data)
+  SPI1->CTL1 = 0x0015;
+// bits 29-24 RXTIMEOUT=0
+// bits 23-16 REPEATX=0 disabled
+// bits 15-12 CDMODE=0 manual
+// bit 11 CDENABLE=0 CS3
+// bit 7-5 =0 no parity
+// bit 4=1 MSB first
+// bit 3=0 POD (not used, not peripheral)
+// bit 2=1 CP controller mode
+// bit 1=0 LBM disable loop back
+// bit 0=1 enable SPI
+}
+
+// This sends 16-bit words
+
+void DAC_Out(uint16_t data){
+  SPI0->TXDATA = data;
+}
+
+/*
+#define DAC_CS 
 
 void DAC_Out(uint16_t data){  
   GPIOB->DOUTCLR31_0 = DAC_CS;
@@ -14,7 +57,7 @@ void DAC_Out(uint16_t data){
   GPIOB->DOUTSET31_0 = DAC_CS;
 } 
 
-void DAC_Init(uint16_t data){ 
+void DAC_Init(){ 
     // assumes GPIOA and GPIOB are reset and powered previously
   SPI0->GPRCM.RSTCTL = 0xB1000003;
   SPI0->GPRCM.PWREN = 0x26000001;
@@ -47,5 +90,5 @@ void DAC_Init(uint16_t data){
 // bit 2=1 CP controller mode
 // bit 1=0 LBM disable loop back
 // bit 0=1 enable SPI
-    DAC_Out(data);
 }
+*/

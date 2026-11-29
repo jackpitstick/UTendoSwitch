@@ -1,5 +1,21 @@
 // Screen Driver Header
 
+// Below is likely pins for BOARDCHIP not LAUNCHPAD
+#define SDO_PIN 8 // also POCI (PA4) [PINCM 9]
+#define SDI_PIN 9 // also PICO (PA5) [PINCM 10]
+#define CS_PIN 6 // PA2 [PINCM 7]
+#define SCLK_PIN 10 // PA6 [PINCM 11]
+
+#define color_brown   0x40c0
+#define color_black   0x0000
+#define color_white   0xffff
+#define color_red     0xf800
+#define color_green   0x07e0
+#define color_blue    0x001f
+#define color_yellow  color_red|color_green
+#define color_cyan    color_green|color_blue
+#define color_purple  color_red|color_blue
+
 // Commands list from Adafruit Library
 
 // Seems like most data commands to RA8875 are going to be 8 bits, datasheet: https://www.buydisplay.com/download/ic/RA8875.pdf
@@ -227,9 +243,11 @@ void LCD_DataWrite(uint16_t data);
 uint16_t LCD_DataRead(void);
 uint16_t SPI0_OutIn(uint16_t data);
 void SPI0_Out(uint16_t data);
-int16_t LCD_StatusRead(void);
+uint16_t LCD_StatusRead(void);
 void fillGreen(void);
 void Write_Dir(uint16_t cmd, uint16_t data);
 uint8_t LCD_readReg(uint8_t reg);
 void SPI0_Init();
 void Test();
+void Text_Background_Color1(uint16_t b_color);
+void Draw_RLEImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint8_t *image);

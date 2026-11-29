@@ -11,8 +11,8 @@ C_SRCS += \
 ../DAC.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/SPI.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c \
 ../ScreenDriver.c \
+../Sound.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
@@ -23,8 +23,8 @@ C_DEPS += \
 ./DAC.d \
 ./LaunchPad.d \
 ./SPI.d \
-./ST7735_SDC.d \
 ./ScreenDriver.d \
+./Sound.d \
 ./Timer.d \
 ./UART.d \
 ./UARTbusywait.d \
@@ -35,8 +35,8 @@ OBJS += \
 ./DAC.o \
 ./LaunchPad.o \
 ./SPI.o \
-./ST7735_SDC.o \
 ./ScreenDriver.o \
+./Sound.o \
 ./Timer.o \
 ./UART.o \
 ./UARTbusywait.o \
@@ -47,8 +47,8 @@ OBJS__QUOTED += \
 "DAC.o" \
 "LaunchPad.o" \
 "SPI.o" \
-"ST7735_SDC.o" \
 "ScreenDriver.o" \
+"Sound.o" \
 "Timer.o" \
 "UART.o" \
 "UARTbusywait.o" \
@@ -59,8 +59,8 @@ C_DEPS__QUOTED += \
 "DAC.d" \
 "LaunchPad.d" \
 "SPI.d" \
-"ST7735_SDC.d" \
 "ScreenDriver.d" \
+"Sound.d" \
 "Timer.d" \
 "UART.d" \
 "UARTbusywait.d" \
@@ -71,8 +71,8 @@ C_SRCS__QUOTED += \
 "../DAC.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/SPI.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c" \
 "../ScreenDriver.c" \
+"../Sound.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \

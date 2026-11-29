@@ -25,38 +25,31 @@
 #include "../inc/UART.h"
 */
 #include "ScreenDriver.h"
+#include "Sound.h"
+#include "uiassets.h"
+
+void startUpSequence(){
+  Draw_RLEImage(0,0,480,272,companylogoRLE);
+  Clock_Delay1ms(7000);
+  Draw_RLEImage(0,0,480,272,utendoswitchRLE);
+  Clock_Delay1ms(8000);
+  Draw_RLEImage(0, 0, 480, 272, mainscreenRLE);
+  
+}
 
 int main(void){
   __disable_irq(); 
-
-  //LaunchPad_Init();
   Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
+  //Sound_Init();
   __enable_irq(); 
-  Test();
+  startUpSequence();
   
   while(1){     
-    //SPI0_Out(0xFF);
+
   }
 
 }
 
-void TIMG0_IRQHandler(void){// runs every 1ms
-  if((TIMG0->CPU_INT.IIDX) == 1){ // this will acknowledge
-    
-    
-  }
-}
 
-void TIMG12_IRQHandler(void){
-  if(TIMG12->CPU_INT.IIDX == 1){ // reading IIDX acknowledges the zero event
 
-  }
-}
-
-void TIMG7_IRQHandler(void){
-  if(TIMG7->CPU_INT.IIDX == 1){
-
-    
-  }
-}
