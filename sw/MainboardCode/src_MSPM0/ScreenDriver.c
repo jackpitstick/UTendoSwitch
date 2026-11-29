@@ -1,18 +1,16 @@
 #include <ti/devices/msp/msp.h>
-#include "../inc/SPI.h"
 #include "../inc/Clock.h"
-#include "../inc/Timer.h"
-#include "../inc/LaunchPad.h"
+
 
 // This is the 5 in screen driver code for the RA8875 Chip
 
 // This is using SPI0
 
 // Below is likely pins for BOARDCHIP not LAUNCHPAD
-#define SDO_PIN 13 // also POCI (PA4)
-#define SDI_PIN 12 // also PICO (PA5)
-#define CS_PIN 9 // PA2
-#define SCLK_PIN 13 // PA6
+#define SDO_PIN 8 // also POCI (PA4) [PINCM 9]
+#define SDI_PIN 9 // also PICO (PA5) [PINCM 10]
+#define CS_PIN 6 // PA2 [PINCM 7]
+#define SCLK_PIN 10 // PA6 [PINCM 11]
 
 #define color_brown   0x40c0
 #define color_black   0x0000
@@ -31,15 +29,22 @@ void SPI0_Init(){
   SPI0->GPRCM.RSTCTL = 0xB1000003;
   SPI0->GPRCM.PWREN = 0x26000001;
   // Configure pins for SPI0
+  /*
   IOMUX->SECCFG.PINCM[PB18INDEX] = 0x00000083;  // SPI0 SCLK 8
   IOMUX->SECCFG.PINCM[PA8INDEX]  = 0x00000083;  // SPI0 CS0 5
   IOMUX->SECCFG.PINCM[PB17INDEX] = 0x00000083;  // SPI0 PICO 7 MOSI
-  IOMUX->SECCFG.PINCM[PA13INDEX] = 0x00040083;  // SPI0 POCI 6 MISO
+  */
+  //IOMUX->SECCFG.PINCM[PA13IDNEX] = 0x00040083;  // SPI0 POCI 6 MISO
+
+  IOMUX->SECCFG.PINCM[SCLK_PIN] = 0x00000083;  // SPI0 SCLK 8
+  IOMUX->SECCFG.PINCM[CS_PIN]  = 0x00000083;  // SPI0 CS0 5
+  IOMUX->SECCFG.PINCM[SDI_PIN] = 0x00000083;  // SPI0 PICO 7 MOSI
+  IOMUX->SECCFG.PINCM[SDO_PIN] = 0x00040083;  // SPI0 POCI 6 MISO
   Clock_Delay(24); // time for gpio to power up
   SPI0->CLKSEL = 8; // SYSCLK
   SPI0->CLKDIV = 0; // divide by 1
 // SCR is in bits 2-0 (0 to 7), divide by SCR+1
-  SPI0->CLKCTL = 399; // 8 MHz = 80MHz/((4 + 1) * 2)
+  SPI0->CLKCTL = 7; // 8 MHz = 80MHz/((4 + 1) * 2)
   SPI0->CTL0 = 0x002F;
 // bit 14 CSCLR=0 not cleared
 // bits 13-12 CSSEL=0 CS0

@@ -18,12 +18,12 @@
 #include <ti/devices/msp/msp.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "../inc/LaunchPad.h"
+//#include "../inc/LaunchPad.h"
 #include "../inc/Clock.h"
-#include "../inc/SPI.h"
-#include "../inc/ST7735_SDC.h"
+/*
 #include "../inc/Timer.h"
 #include "../inc/UART.h"
+*/
 #include "ScreenDriver.h"
 #include "ControllerReceiver.h"
 
@@ -32,8 +32,9 @@ int main(void){
   __disable_irq(); 
 
   LaunchPad_Init();
-  Clock_Init80MHz(0);  // custom board: use internal oscillator
   ControllerReceiver_Init();
+  //LaunchPad_Init();
+  Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
   __enable_irq(); 
   Test();

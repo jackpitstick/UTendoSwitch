@@ -226,6 +226,7 @@ void LCD_CmdWrite(uint16_t cmd);
 void LCD_DataWrite(uint16_t data);
 uint16_t LCD_DataRead(void);
 uint16_t SPI0_OutIn(uint16_t data);
+void SPI0_Out(uint16_t data);
 int16_t LCD_StatusRead(void);
 void fillGreen(void);
 void Write_Dir(uint16_t cmd, uint16_t data);

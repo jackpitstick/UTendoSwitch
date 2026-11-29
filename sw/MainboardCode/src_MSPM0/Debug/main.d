@@ -31,9 +31,7 @@ main.o: ../main.c \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_debugss.h \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_sysctl.h \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysctl_mspm0g1x0x_g3x0x.h \
- ../../inc/LaunchPad.h ../../inc/Clock.h ../../inc/SPI.h \
- ../../inc/ST7735_SDC.h ../../inc/Timer.h ../../inc/UART.h \
- ../ScreenDriver.h
+ ../../inc/Clock.h ../ScreenDriver.h
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/msp.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/DeviceFamily.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/m0p/mspm0g350x.h:
@@ -64,10 +62,5 @@ main.o: ../main.c \
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_debugss.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_sysctl.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysctl_mspm0g1x0x_g3x0x.h:
-../../inc/LaunchPad.h:
 ../../inc/Clock.h:
-../../inc/SPI.h:
-../../inc/ST7735_SDC.h:
-../../inc/Timer.h:
-../../inc/UART.h:
 ../ScreenDriver.h:
