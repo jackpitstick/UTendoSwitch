@@ -25,19 +25,24 @@
 #include "../inc/Timer.h"
 #include "../inc/UART.h"
 #include "ScreenDriver.h"
+#include "ControllerReceiver.h"
 
 int main(void){
+  uint32_t elapsed_ms = 0;
   __disable_irq(); 
 
   LaunchPad_Init();
-  Clock_Init_HFXT_40_80MHz(0);  // 0.005% accurate running off external crystal oscillator
+  Clock_Init80MHz(0);  // custom board: use internal oscillator
+  ControllerReceiver_Init();
   screenDriverInit();
   __enable_irq(); 
-  verifyRegs();
   Test();
   
-  while(1){     
-    
+  while(1){
+    ControllerReceiver_Poll(elapsed_ms);
+    /* Game logic can read ControllerReceiver_State(0/1) here. */
+    Clock_Delay1ms(5);
+    elapsed_ms += 5;
   }
 
 }

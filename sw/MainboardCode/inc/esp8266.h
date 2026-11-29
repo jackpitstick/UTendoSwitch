@@ -1,54 +1,15 @@
-/*!
- * @defgroup wifi
- * @brief wireless communication with ESP8266
-  <table>
-<caption id="ESP8266pins">Interface of ESP8266 to the MSPM0G3507 LaunchPad</caption>
-<tr><th>Pin <th>ESP8266<th>MSPM0<th>Motor board version 7.1 or 7.2
-<tr><td>1 <td>URxD    <td>PB17      <td>UART2 out of MSPM0, into ESP8266 115200 baud
-<tr><td>2 <td>GPIO0   <td>          <td>+3.3V for normal operation (ground to flash)
-<tr><td>3 <td>GPIO2   <td>PB19      <td>GPIO, high/float on startup, has internal pullup, can be used for I/O
-<tr><td>4 <td>GND     <td>Gnd       <td>GND (70mA)
-<tr><td>5 <td>UTxD    <td>PB18      <td>UART out of ESP8266, UART2 into MSPM0 115200 baud
-<tr><td>6 <td>Ch_PD   <td>          <td>chip select, 10k resistor to 3.3V
-<tr><td>7 <td>Reset   <td>PA25      <td>MSPM0 GPIO output, can issue output low to cause hardware reset
-<tr><td>8 <td>Vcc     <td>          <td>regulated 3.3V supply with at least 70mA
-</table>
- * @{*/
-
 /**
- * @file      ESP8266.h
- * @brief     ESP8266 interface
- * @details   Driver for ESP8266 module to act as a WiFi client or server. 
-Vcc is a separate regulated 3.3V supply with at least 215mA.
-Currently restricted to one incoming or outgoing connection at a time.
-- Original code by Steven Prickett (steven.prickett@gmail.com)
-- Modified version by Dung Nguyen, Wally Guzman
-- Modified by Jonathan Valvano, March 28, 2017
-- Consolidated by Andreas Gerstlauer, April 6, 2020 
-- Converted to MSPM0G3507 UART2 by Jonathan Valvano, Jan 26, 2026
- * @version   ECE445M RTOS V1.2
- * @author    Steven Prickett, Dung Nguyen, Wally Guzman, Andreas Gerstlauer, Jonathan Valvano
- * @copyright Copyright 2026 by Jonathan W. Valvano, valvano@mail.utexas.edu,
- * @warning   AS-IS
- * @note      For more information see  http://users.ece.utexas.edu/~valvano/
- * @date      May 12, 2026
- * @note Only client tested on the MSPM0G3507
-<table>
-<caption id="ESP8266pins2">Interface of ESP8266 to the MSPM0G3507 LaunchPad</caption>
-<tr><th>Pin <th>ESP8266<th>MSPM0<th>Motor board version 7.1 or 7.2
-<tr><td>1 <td>URxD    <td>PB17      <td>UART2 out of MSPM0, into ESP8266 115200 baud
-<tr><td>2 <td>GPIO0   <td>          <td>+3.3V for normal operation (ground to flash)
-<tr><td>3 <td>GPIO2   <td>PB19      <td>GPIO, high/float on startup, has internal pullup, can be used for I/O
-<tr><td>4 <td>GND     <td>Gnd       <td>GND (215mA)
-<tr><td>5 <td>UTxD    <td>PB18      <td>UART out of ESP8266, UART2 into MSPM0 115200 baud
-<tr><td>6 <td>Ch_PD   <td>          <td>chip select, 10k resistor to 3.3V
-<tr><td>7 <td>Reset   <td>PA25      <td>MSPM0 GPIO output, can issue output low to cause hardware reset
-<tr><td>8 <td>Vcc     <td>          <td>regulated 3.3V supply with at least 215mA
-</table>
- * \image html ESP8266circuit.png  width=600px
- * \image html esp8266Layout.png  width=600px
- * @note  Ok to not access PB19 because of the internal pullup in ESP8266
-  ******************************************************************************/
+ * @file esp8266.h
+ * @brief ESP8266 AT-command driver for the MainboardCode MSPM0G3507 board.
+ *
+ * Board wiring: MSPM0 PA8 (UART1_TX) to ESP RxD, ESP TxD to MSPM0
+ * PA9 (UART1_RX), and MSPM0 PA25 to ESP reset. ESP GPIO2 is PA22.
+ * UART runs at 115200 baud. The ESP requires a separate regulated 3.3 V
+ * supply as specified by the board design.
+ *
+ * Original driver by Steven Prickett et al., adapted for MSPM0 by
+ * Jonathan Valvano. See esp8266.c for attribution and license.
+ */
 
 #ifndef ESP8266_H
 #define ESP8266_H
@@ -73,7 +34,7 @@ Currently restricted to one incoming or outgoing connection at a time.
 
 /**
  * @details Initialize the ESP8266-01.
- * Configure UART2 for 115200bps operation.
+ * Configure UART1 on PA8/PA9 for 115200bps operation.
  * @param  rx_echo 1 for receive echo to UART0
  * @param  tx_echo 1 for transmit echo to UART0
  * @return 1 for success, 0 for failure (no ESP detected)

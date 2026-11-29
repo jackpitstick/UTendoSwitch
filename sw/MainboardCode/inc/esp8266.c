@@ -6,7 +6,7 @@
 // Modified version by Dung Nguyen, Wally Guzman
 // Modified by Jonathan Valvano, March 28, 2017
 // Consolidated by Andreas Gerstlauer, April 6, 2020 
-// Converted to MSPM0G3507 UART2 by Jonathan Valvano, Jan 26, 2026
+// Converted to MSPM0G3507 by Jonathan Valvano, Jan 26, 2026
 /* 
   THIS SOFTWARE IS PROVIDED "AS IS".  NO WARRANTIES, WHETHER EXPRESS, IMPLIED
   OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF
@@ -17,30 +17,8 @@
 
 // NOTE: see ESP8266 files in datasheets folder
 
-/* Hardware connections
- Vcc is a separate regulated 3.3V supply with at least 215mA
- /------------------------------\
- |              chip      1   8 |
- | Ant                    2   7 |
- | enna       processor   3   6 |
- |                        4   5 |
- \------------------------------/ 
- Connects MSPM0 
-    UART2 on (PB17/PB18)
-    Reset on PA25
-    Ok to not access ESP/GPIO2 (PB19/PB9) because of the internal pullup in ESP8266
- ECE445M robot motor board connects ESP/GPIO2 to PB19      
- ECE445L RSLK2 motor board connects ESP/GPIO2 to PB9      
- ESP8266    MSPM0     Motor board version 7.1 or 7.2
-  1 URxD    PB17      UART2 out of MSPM0, into ESP8266 115200 baud
-  2 GPIO0             +3.3V for normal operation (ground to flash)
-  3 GPIO2   PB19/PB9  GPIO, high/float on startup, has internal pullup, can be used for I/O
-  4 GND     Gnd       GND (70mA)
-  5 UTxD    PB18      UART out of ESP8266, UART2 into MSPM0 115200 baud
-  6 Ch_PD             chip select, 10k resistor to 3.3V
-  7 Reset   PA25      MSPM0 GPIO output, can issue output low to cause hardware reset
-  8 Vcc               regulated 3.3V supply with at least 70mA
- */
+/* MainboardCode hardware: PA8 UART1_TX -> ESP RxD, ESP TxD -> PA9 UART1_RX,
+   PA25 -> ESP reset; GPIO2 PA22. UART baud rate: 115200. */
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -97,13 +75,12 @@ On your IoT device:
 ===========================================================
 */
 
-#define ESP8266_RST   (1<<25)  // PA25
-// Warning: do not use PA18 because PA18 activates bootstrap loaded
-//#define ESP8266_UART     1   // Motor board v7,  UART1: U1Tx PA17, U1Rx PA18
-#define ESP8266_UART     2  // Motor board v7.1, UART2: U2Tx PB17, U2Rx PB18
+#define ESP8266_RST_PIN PA25INDEX
+#define ESP8266_RST     (1u<<25)
+#define ESP8266_UART    1  // Mainboard: UART1 on PA8/PA9
 #if ESP8266_UART==1
-#define ESP8266_RX PA18INDEX
-#define ESP8266_TX PA17INDEX
+#define ESP8266_RX PA9INDEX
+#define ESP8266_TX PA8INDEX
 #else
 #define ESP8266_RX PB18INDEX
 #define ESP8266_TX PB17INDEX
@@ -215,7 +192,7 @@ bool ReceiveDataFilter(char letter){
                     ESP8266_DataLoss++;
                   } 
                   break;  
-          // only one connection currently supported
+          // Only connection 0 is buffered; two joycons require per-link buffers.
         }          
         ReceiveDataLen--;
         return true;
@@ -682,14 +659,14 @@ int ESP8266_Init(int rx_echo, int tx_echo){ char c; const char* s; uint32_t time
   // Initialize UART to communicate with ESP
   ESP8266_InitUART(rx_echo, tx_echo);
   
-  // Initialize reset port on PA25
-  IOMUX->SECCFG.PINCM[PA25INDEX]  = (uint32_t) 0x00000081;
-  GPIOA->DOE31_0 |= (1<<25);
+  // Initialize the board's ESP8266 reset output.
+  IOMUX->SECCFG.PINCM[ESP8266_RST_PIN] = (uint32_t) 0x00000081;
+  GPIOA->DOE31_0 |= ESP8266_RST;
 
   // Hardware reset
-  GPIOA->DOUTCLR31_0 = (1<<25); // reset low
+  GPIOA->DOUTCLR31_0 = ESP8266_RST; // reset low
   Clock_Delay1ms(10);
-  GPIOA->DOUTSET31_0 = (1<<25); // reset high
+  GPIOA->DOUTSET31_0 = ESP8266_RST; // reset high
   
   // Wait for ready status with timeout
   // Use low-level UART communication, interrupts disabled
