@@ -1,7 +1,7 @@
 "./Clock.o"
+"./ControllerReceiver.o"
 "./DAC.o"
 "./LaunchPad.o"
-"./SPI.o"
 "./ScreenDriver.o"
 "./Sound.o"
 "./Timer.o"

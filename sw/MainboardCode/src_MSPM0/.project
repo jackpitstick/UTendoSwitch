@@ -36,11 +36,6 @@
 			<locationURI>PARENT-1-PROJECT_LOC/inc/LaunchPad.c</locationURI>
 		</link>
 		<link>
-			<name>SPI.c</name>
-			<type>1</type>
-			<locationURI>PARENT-1-PROJECT_LOC/inc/SPI.c</locationURI>
-		</link>
-		<link>
 			<name>Timer.c</name>
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/inc/Timer.c</locationURI>

@@ -27,6 +27,7 @@
 #include "ScreenDriver.h"
 #include "Sound.h"
 #include "uiassets.h"
+#include "ControllerReceiver.h"
 
 void startUpSequence(){
   Draw_RLEImage(0,0,480,272,companylogoRLE);
@@ -40,8 +41,6 @@ void startUpSequence(){
 int main(void){
   uint32_t elapsed_ms = 0;
   __disable_irq(); 
-
-  LaunchPad_Init();
   ControllerReceiver_Init();
   //LaunchPad_Init();
   Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
