@@ -3,8 +3,8 @@
 // Below is likely pins for BOARDCHIP not LAUNCHPAD
 #define SDO_PIN 8 // also POCI (PA4) [PINCM 9]
 #define SDI_PIN 9 // also PICO (PA5) [PINCM 10]
-#define CS_PIN 6 // PA2 [PINCM 7]
-#define SCLK_PIN 10 // PA6 [PINCM 11]
+#define SCREENCS_PIN 6 // PA2 [PINCM 7]
+#define SCREENSCLK_PIN 10 // PA6 [PINCM 11]
 
 #define color_brown   0x40c0
 #define color_black   0x0000

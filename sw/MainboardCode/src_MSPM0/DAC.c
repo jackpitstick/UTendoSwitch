@@ -11,15 +11,19 @@ void DAC_Init(){
   // assumes GPIOA and GPIOB are reset and powered previously
   SPI1->GPRCM.RSTCTL = 0xB1000003;
   SPI1->GPRCM.PWREN = 0x26000001;
+  GPIOA->GPRCM.RSTCTL = 0xB1000003;   // only if GPIOA isn't already powered elsewhere
+  GPIOA->GPRCM.PWREN  = 0x26000001;
   // Configure pins for SPI1
   IOMUX->SECCFG.PINCM[SCLK_PIN] = 0x00000083;  // SPI1 SCLK
-  IOMUX->SECCFG.PINCM[CS_PIN]  = 0x00000083;  // SPI1 CS0
+  IOMUX->SECCFG.PINCM[58]  = 0x00000081;  // SPI1 CS0
   IOMUX->SECCFG.PINCM[PICO_PIN] = 0x00000083;  // SPI1 PICO MOSI
   Clock_Delay(24); // time for gpio to power up
   SPI1->CLKSEL = 8; // SYSCLK
   SPI1->CLKDIV = 2; // divide by 1
 // SCR is in bits 2-0 (0 to 7), divide by SCR+1
   SPI1->CLKCTL = 4; // 8 MHz = 32MHz/((4 + 1) * 2)
+  GPIOA->DOUTSET31_0 = 1u<<26;
+  GPIOA->DOE31_0  = 1u<<26;
   SPI1->CTL0 = 0x022F;
 // bit 14 CSCLR=0 not cleared
 // bits 13-12 CSSEL=0 CS0
@@ -43,7 +47,10 @@ void DAC_Init(){
 // This sends 16-bit words
 
 void DAC_Out(uint16_t data){
-  SPI0->TXDATA = data;
+  GPIOA->DOUTCLR31_0 = (1u<<26);
+  SPI1->TXDATA = data;
+  while(SPI1->STAT & 0x10){};              
+  GPIOA->DOUTSET31_0 = (1u<<26);
 }
 
 /*

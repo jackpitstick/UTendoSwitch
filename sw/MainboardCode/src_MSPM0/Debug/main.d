@@ -32,7 +32,7 @@ main.o: ../main.c \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_sysctl.h \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysctl_mspm0g1x0x_g3x0x.h \
  ../../inc/Clock.h ../ScreenDriver.h ../Sound.h ../uiassets.h \
- ../ControllerReceiver.h ../../../common/controller_packet.h
+ ../ControllerReceiver.h ../../../common/controller_packet.h ../DAC.h
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/msp.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/DeviceFamily.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/m0p/mspm0g350x.h:
@@ -69,3 +69,4 @@ main.o: ../main.c \
 ../uiassets.h:
 ../ControllerReceiver.h:
 ../../../common/controller_packet.h:
+../DAC.h:
