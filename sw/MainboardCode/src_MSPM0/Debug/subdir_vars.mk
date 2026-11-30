@@ -11,6 +11,7 @@ C_SRCS += \
 ../ControllerReceiver.c \
 ../DAC.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
+../SPI.c \
 ../ScreenDriver.c \
 ../Sound.c \
 /home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
@@ -23,6 +24,7 @@ C_DEPS += \
 ./ControllerReceiver.d \
 ./DAC.d \
 ./LaunchPad.d \
+./SPI.d \
 ./ScreenDriver.d \
 ./Sound.d \
 ./Timer.d \
@@ -35,6 +37,7 @@ OBJS += \
 ./ControllerReceiver.o \
 ./DAC.o \
 ./LaunchPad.o \
+./SPI.o \
 ./ScreenDriver.o \
 ./Sound.o \
 ./Timer.o \
@@ -47,6 +50,7 @@ OBJS__QUOTED += \
 "ControllerReceiver.o" \
 "DAC.o" \
 "LaunchPad.o" \
+"SPI.o" \
 "ScreenDriver.o" \
 "Sound.o" \
 "Timer.o" \
@@ -59,6 +63,7 @@ C_DEPS__QUOTED += \
 "ControllerReceiver.d" \
 "DAC.d" \
 "LaunchPad.d" \
+"SPI.d" \
 "ScreenDriver.d" \
 "Sound.d" \
 "Timer.d" \
@@ -71,6 +76,7 @@ C_SRCS__QUOTED += \
 "../ControllerReceiver.c" \
 "../DAC.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
+"../SPI.c" \
 "../ScreenDriver.c" \
 "../Sound.c" \
 "/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \

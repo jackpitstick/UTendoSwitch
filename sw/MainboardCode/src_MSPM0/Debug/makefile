@@ -12,6 +12,7 @@ ORDERED_OBJS += \
 "./ControllerReceiver.o" \
 "./DAC.o" \
 "./LaunchPad.o" \
+"./SPI.o" \
 "./ScreenDriver.o" \
 "./Sound.o" \
 "./Timer.o" \
@@ -145,8 +146,8 @@ MainboardCode.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "Clock.o" "ControllerReceiver.o" "DAC.o" "LaunchPad.o" "ScreenDriver.o" "Sound.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "ticlang/startup_mspm0g3507_ticlang.o" 
-	-$(RM) "Clock.d" "ControllerReceiver.d" "DAC.d" "LaunchPad.d" "ScreenDriver.d" "Sound.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "ticlang/startup_mspm0g3507_ticlang.d" 
+	-$(RM) "Clock.o" "ControllerReceiver.o" "DAC.o" "LaunchPad.o" "SPI.o" "ScreenDriver.o" "Sound.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "ticlang/startup_mspm0g3507_ticlang.o" 
+	-$(RM) "Clock.d" "ControllerReceiver.d" "DAC.d" "LaunchPad.d" "SPI.d" "ScreenDriver.d" "Sound.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "ticlang/startup_mspm0g3507_ticlang.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents

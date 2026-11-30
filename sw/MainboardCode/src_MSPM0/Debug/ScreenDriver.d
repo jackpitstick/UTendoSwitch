@@ -31,7 +31,7 @@ ScreenDriver.o: ../ScreenDriver.c \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_debugss.h \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/hw_sysctl.h \
  /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysctl_mspm0g1x0x_g3x0x.h \
- ../../inc/Clock.h ../ScreenDriver.h
+ ../../inc/Clock.h ../ScreenDriver.h ../SPI.h
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/msp.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/DeviceFamily.h:
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/m0p/mspm0g350x.h:
@@ -64,3 +64,4 @@ ScreenDriver.o: ../ScreenDriver.c \
 /home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysctl_mspm0g1x0x_g3x0x.h:
 ../../inc/Clock.h:
 ../ScreenDriver.h:
+../SPI.h:

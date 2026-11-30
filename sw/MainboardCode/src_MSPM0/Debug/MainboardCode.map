@@ -1,7 +1,7 @@
 ******************************************************************************
             TI ARM Clang Linker Unix v5.1.1                    
 ******************************************************************************
->> Linked Mon Nov 30 15:21:28 2026
+>> Linked Mon Nov 30 15:58:18 2026
 
 OUTPUT FILE NAME:   <MainboardCode.out>
 ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00008a6d
@@ -57,14 +57,14 @@ section   page    origin      length       input sections
                   0000846c    000000a4     Timer.o (.text.TimerG0_IntArm)
                   00008510    0000009c     DAC.o (.text.DAC_Init)
                   000085ac    00000088     ScreenDriver.o (.text.screenDriverInit)
-                  00008634    00000080     ScreenDriver.o (.text.SPI0_Init)
+                  00008634    00000080     SPI.o (.text.SPI0_Init)
                   000086b4    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
                   00008730    00000078     ControllerReceiver.o (.text.UART1_IRQHandler)
                   000087a8    0000006a     ScreenDriver.o (.text.MemoryWrite_Position)
                   00008812    00000002     --HOLE-- [fill = 0]
                   00008814    00000054     ScreenDriver.o (.text.Chk_Busy)
                   00008868    00000044     DAC.o (.text.DAC_Out)
-                  000088ac    00000044     ScreenDriver.o (.text.SPI0_OutIn)
+                  000088ac    00000044     SPI.o (.text.SPI0_OutIn)
                   000088f0    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
                   00008930    0000003c     ScreenDriver.o (.text.Text_Background_Color1)
                   0000896c    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
@@ -151,13 +151,14 @@ MODULE SUMMARY
        ------                         ----   -------   -------
     ./
        main.o                         240    31083     0      
-       ScreenDriver.o                 1416   0         1      
+       ScreenDriver.o                 1220   0         1      
        Sound.o                        440    576       60     
        ControllerReceiver.o           326    0         96     
        Timer.o                        332    0         0      
        Clock.o                        264    0         4      
        UARTbusywait.o                 256    0         0      
        DAC.o                          224    0         0      
+       SPI.o                          196    0         0      
     +--+------------------------------+------+---------+---------+
        Total:                         3498   31659     161    
                                                               
