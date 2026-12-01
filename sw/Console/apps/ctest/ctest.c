@@ -42,6 +42,9 @@ static const uint8_t bits[5] = { BTN_FIRE, BTN_USE, BTN_STRAFE_L, BTN_STRAFE_R, 
 
 #define PX(i) (16 + (i) * 232)
 #define PY 48
+#define SQ    45                   /* stick box half-size: repainted whole whenever it changes */
+#define TRAVEL 35                  /* dot travel at full deflection; TRAVEL + dot radius < SQ */
+#define DOT   8
 
 static void panel_static(int i) {
   uint16_t col = i ? 0x339C : 0xBAA0;
@@ -50,19 +53,27 @@ static void panel_static(int i) {
   gfx_round_rect(x, y, 216, 26, 10, col);
   gfx_rect(x, y + 16, 216, 10, col);
   gfx_text(x + 10, y + 6, i ? "Player 2" : "Player 1", 2, C_TEXT);
-  gfx_circle(x + 62, y + 88, 44, 0x4208);                       /* stick ring */
+  gfx_frame(x + 62 - SQ - 2, y + 88 - SQ - 2, 2 * SQ + 5, 2 * SQ + 5, 2, 0x4208);   /* stick box */
 }
 
-/* the parts that change: drawn over their own background every time */
+/* the parts that change: drawn over their own background every time. The stick box is
+ * square because the raw values are (a diagonal can read full scale on both axes), so the
+ * dot can never land outside the area that gets repainted. The disc shows the round gate. */
 static void panel_live(int i) {
   const Pad *p = &shown[i];
   uint16_t col = i ? 0x339C : 0xBAA0;
   int32_t x = PX(i), y = PY, cx = x + 62, cy = y + 88;
   char buf[24];
-  gfx_circle(cx, cy, 41, 0x10A2);
-  gfx_rect(cx - 41, cy, 83, 1, 0x3186);
-  gfx_rect(cx, cy - 41, 1, 83, 0x3186);
-  gfx_circle(cx + p->x * 33 / 127, cy - p->y * 33 / 127, 8, col);
+  gfx_rect(cx - SQ, cy - SQ, 2 * SQ + 1, 2 * SQ + 1, 0x0841);
+  gfx_circle(cx, cy, SQ - 2, 0x18E3);                           /* the round gate */
+  gfx_rect(cx - SQ, cy, 2 * SQ + 1, 1, 0x3186);
+  gfx_rect(cx, cy - SQ, 1, 2 * SQ + 1, 0x3186);
+  int32_t dx = p->x * TRAVEL / 127, dy = -p->y * TRAVEL / 127;
+  if (dx > TRAVEL) dx = TRAVEL;                                  /* x or y of -128 */
+  if (dx < -TRAVEL) dx = -TRAVEL;
+  if (dy > TRAVEL) dy = TRAVEL;
+  if (dy < -TRAVEL) dy = -TRAVEL;
+  gfx_circle(cx + dx, cy + dy, DOT, col);
 
   gfx_rect(x + 14, y + 140, 100, 38, C_PANEL);
   gfx_put_int(gfx_put_str(buf, "x "), p->x);

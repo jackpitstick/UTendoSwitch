@@ -6,7 +6,7 @@
 #include "../core/sfx.h"
 
 /* ---- the games and apps on the home screen, in tile order ---- */
-static const App *const APPS[] = { &app_demontower, &app_pong, &app_ctest };
+static const App *const APPS[] = { &app_demontower, &app_racer, &app_pong, &app_ctest };
 #define NAPPS ((int)(sizeof(APPS) / sizeof(APPS[0])))
 
 enum { CS_BOOT = 0, CS_HOME, CS_APP };

@@ -4,7 +4,7 @@
  *
  * 1. walks through the console: boot, home screen, launching, HOME/resume, volume
  * 2. plays Demon Tower for thousands of ticks in single player and deathmatch
- * 3. plays Pong (CPU and two players) and runs the controller test
+ * 3. races Turbo Rally, plays Pong (CPU and two players) and runs the controller test
  * Every rectangle is checked to stay on screen, and draw calls per frame are reported
  * (the number that matters for the RA8875 on the real board).
  */
@@ -108,13 +108,20 @@ static void console_walkthrough(void) {
   if (G.ticks == t_before) { printf("FAIL: game did not resume\n"); exit(1); }
   if (G.hud_dirty == 2) { printf("FAIL: HUD not redrawn after resume\n"); exit(1); }
   cpress(BTN_HOME);
+  cpress(BTN_STRAFE_R); cpress(BTN_FIRE);                            /* Turbo Rally */
+  cpress(BTN_FIRE);                                                  /* start a race */
+  for (int i = 0; i < 400; i++) cframe(BTN_FIRE, (int8_t)((i / 25) % 2 ? 90 : -90), 0, 0);
+  cpress(BTN_VOL_UP);                                                /* overlay, then repaint */
+  for (int i = 0; i < 90; i++) cframe(BTN_FIRE, 0, 0, 0);
+  cpress(BTN_HOME);
   cpress(BTN_STRAFE_R); cpress(BTN_FIRE);                            /* Pong */
   for (int i = 0; i < 600; i++) cframe(0, 0, (int8_t)((i / 30) % 2 ? 127 : -127), i == 100 ? BTN_FIRE : 0);
   cpress(BTN_HOME);
   cpress(BTN_STRAFE_R); cpress(BTN_FIRE);                            /* Controller test */
   for (int i = 0; i < 120; i++) cframe((uint8_t)(i & 0x1F), (int8_t)(i * 3), (int8_t)(-i * 2), (uint8_t)((i >> 2) & 0x1F));
   cpress(BTN_HOME);
-  cpress(BTN_STRAFE_L); cpress(BTN_STRAFE_L); cpress(BTN_FIRE);      /* Demon Tower again: fresh start */
+  for (int i = 0; i < 3; i++) cpress(BTN_STRAFE_L);
+  cpress(BTN_FIRE);                                                  /* Demon Tower again: fresh start */
   for (int i = 0; i < 60; i++) cframe(0, 0, 0, 0);
   printf("console walkthrough OK: %ld frames, avg %ld draw calls, max %ld (home screen %ld)\n",
          con_frames, con_rects / con_frames, con_max, home_rects);
@@ -148,9 +155,39 @@ static void pong_and_ctest(void) {
   if (points < 20 || hits < 20) { printf("FAIL: pong is not being played\n"); exit(1); }
 }
 
+/* ------------------------------------------------------------ Turbo Rally */
+/* Random driving for player 1 (and player 2 half the time). The computer car still has to
+ * finish its races, FIRE presses carry the game through results, menu and new races, and
+ * every 100 seconds player 1 pauses and quits to the menu. */
+static void racer_soak(void) {
+  long fr = 0, tot = 0, mx = 0;
+  long fin0 = sfx_count[SFX_SCORE], lap0 = sfx_count[SFX_PICKUP];
+  app_racer.init(5);
+  for (long t = 0; t < 60000; t++) {
+    int phase = (int)((t / 90) % 6);
+    Pad a = { (int8_t)(phase < 3 ? 100 : (rand() % 255) - 127), (int8_t)((rand() % 255) - 127), 0 };
+    Pad b = { (int8_t)((rand() % 255) - 127), (int8_t)((rand() % 255) - 127), 0 };
+    if (rand() % 3) a.buttons |= BTN_FIRE;
+    if (rand() % 7 == 0) a.buttons |= (uint8_t)(BTN_USE | ((rand() & 1) ? BTN_STRAFE_L : BTN_STRAFE_R));
+    if (t % 20000 > 10000 && rand() % 2) b.buttons |= BTN_FIRE;     /* player 2 joins and drives */
+    int k = (int)(t % 3000);                                        /* pause, then quit to the menu */
+    if (k >= 2988) a.buttons = (uint8_t)(k == 2990 ? BTN_RUN : k == 2995 ? BTN_USE : 0);
+    if (rand() % 900 == 0) app_racer.resume();                      /* back from HOME */
+    if (rand() % 900 == 0) app_racer.repaint();                     /* volume overlay gone */
+    app_racer.tick(&a, &b);
+    rects = 0; app_racer.render(); gfx_flush();
+    fr++; tot += rects; if (rects > mx) mx = rects;
+  }
+  long fins = sfx_count[SFX_SCORE] - fin0, laps = sfx_count[SFX_PICKUP] - lap0;
+  printf("turbo rally: %ld frames, %ld cars finished, %ld laps, avg %ld draw calls, max %ld\n",
+         fr, fins, laps, tot / fr, mx);
+  if (fins < 6 || laps < 24) { printf("FAIL: turbo rally races are not finishing\n"); exit(1); }
+}
+
 int main(void) {
   srand(1);
   console_walkthrough();
+  racer_soak();
   pong_and_ctest();
   app_demontower.init(42);
   Pad none = {0, 0, 0};

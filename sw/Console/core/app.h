@@ -29,6 +29,7 @@ typedef struct {
 } App;
 
 extern const App app_demontower;
+extern const App app_racer;
 extern const App app_pong;
 extern const App app_ctest;
 

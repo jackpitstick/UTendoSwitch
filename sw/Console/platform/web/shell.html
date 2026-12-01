@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- TEMPLATE: build.sh puts the compiled game into this file and writes build/index.html.
+     Open build/index.html to play; this file on its own has no game in it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -155,7 +157,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;border-radius:5px;border
   </section>
 
   <div class="notes">
-    <p>On the board, HOME is the MODE button and the volume keys are VOL+ and VOL&minus; on the main board. In Demon Tower's single player either set of keys works; find the red switch panel and press USE on it to escape. In Pong the computer plays the right paddle until player 2 presses FIRE.</p>
+    <p>On the board, HOME is the MODE button and the volume keys are VOL+ and VOL&minus; on the main board. In Demon Tower's single player either set of keys works; find the red switch panel and press USE on it to escape. In Pong the computer plays the right paddle until player 2 presses FIRE. In Turbo Rally the car turns to face wherever the stick points (W A S D, or the arrow keys for player 2); Space is gas and F is brake (Enter and / for player 2), and Shift pauses. Player 2 presses Enter on the race menu to take the blue car from the computer. A gamepad stick is the nicest way to steer.</p>
     <p>The draw-call counter is the number of filled rectangles the RA8875 would draw for that frame. On the screens the browser keeps two display layers, like the RA8875: the game draws into the hidden one and then shows it.</p>
   </div>
 </div>
@@ -284,7 +286,8 @@ function readPad(i) {
   if (has(m.fire)) b |= 1; if (has(m.use)) b |= 2;
   if (has(m.sl)) b |= 4; if (has(m.sr)) b |= 8; if (has(m.run)) b |= 16;
   if (i === 0) { for (const k in SYS_KEYS) if (has(k)) b |= SYS_KEYS[k]; b |= sysTouch | sysTap; sysTap = 0; }
-  const gp = navigator.getGamepads ? navigator.getGamepads()[i] : null;
+  let gp = null;
+  try { gp = navigator.getGamepads ? navigator.getGamepads()[i] : null; } catch (e) { gp = null; }  /* blocked in some embedded viewers */
   if (gp && gp.connected) {
     const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, bp = n => gp.buttons[n] && gp.buttons[n].pressed;
     if (Math.abs(ax) > 0.15) x = Math.round(ax * 127);
@@ -298,9 +301,16 @@ function readPad(i) {
 }
 
 /* ---------- boot the WebAssembly game ---------- */
-let ex = null, started = false;
+let ex = null, started = false, failed = false;
 const tap = document.getElementById('tap');
-function begin() { audioStart(); if (!started) { started = true; tap.hidden = true; cv.focus && cv.focus(); } }
+function fail(msg) { failed = true; started = false; tap.hidden = false; tap.textContent = msg; }
+let wanted = false;   /* clicked before the game finished loading: start as soon as it has */
+function begin() {
+  if (failed) return;
+  audioStart();
+  wanted = true;
+  if (!started && ex) { started = true; tap.hidden = true; cv.focus && cv.focus(); }
+}
 tap.addEventListener('click', () => begin());
 document.querySelectorAll('.bar .sys').forEach(bt => {
   const bit = +bt.dataset.s;
@@ -329,18 +339,25 @@ function loop(now) {
   if (!last) last = now;
   acc += Math.min(now - last, 200); last = now;
   const dt = 1000 / 30;
-  while (acc >= dt) { acc -= dt; if (started) step(); }
+  while (acc >= dt) {
+    acc -= dt;
+    if (started) {
+      try { step(); } catch (err) { fail('The game stopped: ' + err.message); }
+    }
+  }
   if (++frame % 8 === 0) { dc.textContent = calls; da.textContent = Math.round(avg); }
   requestAnimationFrame(loop);
 }
 
-const bytes = Uint8Array.from(atob(WASM_B64), ch => ch.charCodeAt(0));
-WebAssembly.instantiate(bytes, { env }).then(({ instance }) => {
+if (WASM_B64.indexOf('WASM_B64') >= 0) {
+  fail('This is the page template. Open build/index.html instead (run build.sh to make it).');
+} else WebAssembly.instantiate(Uint8Array.from(atob(WASM_B64), ch => ch.charCodeAt(0)), { env }).then(({ instance }) => {
   ex = instance.exports;
   ex.web_init((Math.random() * 4e9) >>> 0);
   draw = 1 - show; ex.web_render(); show = draw; g2.putImageData(layers[show], 0, 0);
   requestAnimationFrame(loop);
-}).catch(err => { tap.textContent = 'Could not start: ' + err.message; });
+  if (wanted) begin();
+}).catch(err => fail('Could not start: ' + err.message));
 }
 </script>
 </body>
