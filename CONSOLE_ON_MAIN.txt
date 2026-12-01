@@ -1,0 +1,21 @@
+UTendo console on the main branch - unzip at the repo root (the folder that contains sw/).
+
+New
+  sw/Console/                            the console, all games, browser preview, tests
+  sw/MainboardCode/src_MSPM0/ConsoleBoard.c/.h
+                                         connects the console to this board's drivers:
+                                         30 Hz clock (SysTick), Joy-Cons (ControllerReceiver),
+                                         MODE/VOL buttons, sound effects (DAC)
+Changed
+  sw/MainboardCode/src_MSPM0/main.c      calls ConsoleBoard_Init(), then utendo_run()
+                                         after the startup screens
+  sw/MainboardCode/src_MSPM0/Sound.c/.h  a sound effect voice in the 16 kHz mixer;
+                                         sounds[3] now defined in Sound.c, not the header
+  sw/MainboardCode/src_MSPM0/.project    links the Console folders into the CCS build
+  sw/MainboardCode/src_MSPM0/.cproject   stack 512 -> 2048 bytes
+  sw/CONTROLLER_LINK.md                  one note about ConsoleBoard.c
+
+In CCS: refresh the project (F5) or re-open it so it picks up the linked Console folder,
+then build. First run: open Controller Test and check the stick directions
+(STICK_INVERT_X / STICK_INVERT_Y in ConsoleBoard.c).
+Nothing has been committed.

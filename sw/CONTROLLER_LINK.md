@@ -28,6 +28,9 @@ either controller; joystick click does not change under rotation.
   the existing main loop. Read `ControllerReceiver_State(id)` and
   `ControllerReceiver_Valid(id)` from the game logic. Invalid states have
   released buttons and centered axes after 150 ms without packets.
+- Console games: `MainboardCode/src_MSPM0/ConsoleBoard.c` polls the receiver
+  every millisecond and turns the two states into the console's controller
+  input (controller 0 = player 1). See `Console/README.md`.
 
 The ESP8266 sketches use the ESP8266 Arduino core and the WebSockets library
 used in Lab 4. Both default to SSID `UTendoSwitch` and password `utendo123`.

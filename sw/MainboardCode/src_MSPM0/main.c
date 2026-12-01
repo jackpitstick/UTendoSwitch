@@ -29,6 +29,7 @@
 #include "uiassets.h"
 #include "ControllerReceiver.h"
 #include "DAC.h"
+#include "ConsoleBoard.h"
 
 #define POCI_PIN 37 // also MISO (PA16) [PINCM 38]
 #define PICO_PIN 39 // also MOSI (PA18) [PINCM 40]
@@ -71,30 +72,20 @@ void startUpSequence(){
 }
 
 int main(void){
-  uint32_t elapsed_ms = 0;
   __disable_irq(); 
   ControllerReceiver_Init();
   //LaunchPad_Init();
   Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
   Sound_Init();
+  ConsoleBoard_Init(); // 1 kHz SysTick (game clock, controller polling, sound effects), MODE/VOL buttons
   __enable_irq(); 
   startUpSequence();
 
-  while(1){
-    /*
-    GPIOA->DOUTTGL31_0 = (1u<<26)|(1u<<18)|(1u<<17);
-    Clock_Delay1ms(1);
-    */
-    DAC_Out(0xAAAA);
-    /*
-    ControllerReceiver_Poll(elapsed_ms);
-    Game logic can read ControllerReceiver_State(0/1) here.
-    Clock_Delay1ms(5);
-    elapsed_ms += 5;
-    */
-  }
-
+  // The console: its boot screen, the home screen and every game. Never returns.
+  // To run a single game instead, use pong_run(...) or racer_run(...).
+  utendo_run(ConsoleBoard_Millis());
+  while(1){}             // not reached
 }
 
 

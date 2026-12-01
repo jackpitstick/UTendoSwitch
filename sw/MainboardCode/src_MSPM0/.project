@@ -50,5 +50,35 @@
 			<type>1</type>
 			<locationURI>PARENT-1-PROJECT_LOC/inc/UARTbusywait.c</locationURI>
 		</link>
+		<link>
+			<name>Console</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
+			<name>Console/core</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Console/core</locationURI>
+		</link>
+		<link>
+			<name>Console/shell</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Console/shell</locationURI>
+		</link>
+		<link>
+			<name>Console/games</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Console/games</locationURI>
+		</link>
+		<link>
+			<name>Console/apps</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Console/apps</locationURI>
+		</link>
+		<link>
+			<name>Console/mspm0</name>
+			<type>2</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Console/platform/mspm0</locationURI>
+		</link>
 	</linkedResources>
 </projectDescription>

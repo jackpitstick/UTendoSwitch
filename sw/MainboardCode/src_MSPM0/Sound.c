@@ -25,6 +25,12 @@ const uint16_t sineLookupTable[] = {
 
 uint16_t lookUpIndex = 0;
 
+sound sounds[3];
+
+volatile uint32_t Sound_SfxStep;      // console sound effects (ConsoleBoard.c)
+volatile uint8_t Sound_SfxGain = 14;
+static uint32_t sfxPhase;
+
 void Sound_Init(){
   DAC_Init();
   TimerG7_IntArm(1999, 1, 1); // 16 Khz sample rate
@@ -39,6 +45,11 @@ void TIMG7_IRQHandler(void){
         mix += (int32_t)sineLookupTable[sounds[i].phase >> 27] - 160;
         sounds[i].phase += sounds[i].step;
       }
+    }
+    uint32_t sfxStep = Sound_SfxStep;
+    if(sfxStep){
+      mix += (((int32_t)sineLookupTable[sfxPhase >> 27] - 160) * Sound_SfxGain) >> 3;
+      sfxPhase += sfxStep;
     }
     DAC_Out(2048 + mix);
   }
