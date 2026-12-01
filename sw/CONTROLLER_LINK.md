@@ -43,6 +43,11 @@ The ESP8266 sketches use the ESP8266 Arduino core and the WebSockets library
 used in Lab 4. Both default to SSID `UTendoSwitch` and password `utendo123`.
 Change `UTENDO_AP_SSID` and `UTENDO_AP_PASSWORD` in both builds together.
 The mainboard AP is `192.168.4.1`, with WebSocket port 81.
+The joycon ESP sends a three-byte link status (`A5 5A C1` when its WebSocket
+and Wi-Fi are connected, `A5 5A C0` otherwise) to the MSPM0 every 100 ms over
+the ESP TX to PA9 UART line. The active-high LED on MSPM0 PA17 stays on while
+connected and blinks at about 1 Hz while waiting. If status messages stop for
+300 ms, the MSPM0 returns to the blinking state.
 
 The joycon schematic and PCB wire MSPM0 PA8 (UART1 TX) to ESP RxD and ESP TxD
 to MSPM0 PA9 (UART1 RX), at 115200 baud. Its ESP reset is on PA7. The mainboard

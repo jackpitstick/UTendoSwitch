@@ -17,6 +17,7 @@
 static WebSocketsClient webSocket;
 static ControllerPacketStream incoming;
 static bool connected = false;
+static unsigned long lastStatusMs = 0;
 
 static void webSocketEvent(WStype_t type, uint8_t *payload, size_t length)
 {
@@ -54,4 +55,16 @@ void loop()
         }
     }
     webSocket.loop();
+
+    /* PA17 is on the MSPM0, so report the link state over ESP TX -> PA9.
+     * Repeat it so the MSPM0 can detect an ESP reset or a stalled link. */
+    unsigned long now = millis();
+    if (now - lastStatusMs >= 100) {
+        const uint8_t status[] = {
+            0xa5, 0x5a,
+            (uint8_t)((connected && WiFi.status() == WL_CONNECTED) ? 0xc1 : 0xc0)
+        };
+        Serial.write(status, sizeof(status));
+        lastStatusMs = now;
+    }
 }

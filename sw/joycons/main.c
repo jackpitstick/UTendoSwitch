@@ -20,6 +20,33 @@
 
 #define INPUT_MASK ((1u << 25) | (1u << 22) | (1u << 23) | \
                     (1u << 15) | (1u << 24))
+#define LINK_LED (1u << 17)
+#define LINK_STATUS_TIMEOUT_SAMPLES 15u /* 300 ms at 50 Hz */
+
+static uint8_t link_status_state = 0;
+static uint8_t link_status_age = LINK_STATUS_TIMEOUT_SAMPLES;
+static uint8_t link_paired = 0;
+
+static void LinkStatus_Poll(void)
+{
+    if (link_status_age < LINK_STATUS_TIMEOUT_SAMPLES) ++link_status_age;
+    if (link_status_age >= LINK_STATUS_TIMEOUT_SAMPLES) link_paired = 0;
+
+    while ((UART1->STAT & 0x04u) == 0u) { /* RX FIFO not empty */
+        uint8_t byte = (uint8_t)UART1->RXDATA;
+        if (link_status_state == 0) {
+            link_status_state = byte == 0xa5u ? 1u : 0u;
+        } else if (link_status_state == 1) {
+            link_status_state = byte == 0x5au ? 2u : (byte == 0xa5u ? 1u : 0u);
+        } else {
+            if (byte == 0xc0u || byte == 0xc1u) {
+                link_paired = byte == 0xc1u;
+                link_status_age = 0;
+            }
+            link_status_state = byte == 0xa5u ? 1u : 0u;
+        }
+    }
+}
 
 static void Inputs_Init(void)
 {
@@ -35,8 +62,8 @@ static void Inputs_Init(void)
     IOMUX->SECCFG.PINCM[PA15INDEX] = 0x00040081; /* left */
     IOMUX->SECCFG.PINCM[PA24INDEX] = 0x00040081; /* stick click */
     IOMUX->SECCFG.PINCM[PA17INDEX] = 0x00000081; /* active-high LED */
-    GPIOA->DOE31_0 |= 1u << 17;
-    GPIOA->DOUTCLR31_0 = 1u << 17;
+    GPIOA->DOE31_0 |= LINK_LED;
+    GPIOA->DOUTCLR31_0 = LINK_LED;
 
     /* Keep ESP8266 reset deasserted after the MSPM0 starts. */
     GPIOA->DOUTSET31_0 = 1u << 7;
@@ -72,6 +99,7 @@ int main(void)
     uint8_t bytes[CONTROLLER_PACKET_SIZE];
     uint32_t x, y, pins;
     unsigned int i;
+    uint8_t blink_sample = 0;
     ControllerPacket packet;
 
     __disable_irq();
@@ -83,6 +111,14 @@ int main(void)
 
     packet.controller_id = CONTROLLER_ID;
     for (;;) {
+        LinkStatus_Poll();
+        if (link_paired || blink_sample < 25u) {
+            GPIOA->DOUTSET31_0 = LINK_LED;
+        } else {
+            GPIOA->DOUTCLR31_0 = LINK_LED;
+        }
+        if (++blink_sample == 50u) blink_sample = 0;
+
         ADC_InDual(ADC0, &x, &y);
         pins = GPIOA->DIN31_0 & INPUT_MASK;
         packet.buttons = Buttons_Read(pins);
