@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <ti/devices/msp/msp.h>
-#include "../inc/UART.h"
+#include "../inc/Clock.h"
+#include "../inc/LaunchPad.h"
 #include "../../common/controller_packet_stream.h"
 #include "ControllerReceiver.h"
 
@@ -14,6 +15,41 @@ static uint8_t valid[2];
 static uint8_t rx_ring[RX_RING_SIZE];
 static volatile uint8_t rx_head;
 static volatile uint8_t rx_tail;
+volatile uint32_t ControllerReceiver_BytesSeen;
+volatile uint32_t ControllerReceiver_RingDrops;
+volatile uint32_t ControllerReceiver_PacketsAccepted[2];
+
+/* The fabricated board has PA8 on ESP TX and PA9 on ESP RX. Leave PA8
+ * high impedance; the ESP firmware bit-bangs TX on its RX/GPIO3 pad. */
+static void ControllerUART_Init(void)
+{
+    IOMUX->SECCFG.PINCM[PA8INDEX] = 0x00040081;
+    GPIOA->DOE31_0 &= ~(1u << 8);
+
+    UART1->GPRCM.RSTCTL = 0xB1000003;
+    UART1->GPRCM.PWREN = 0x26000001;
+    Clock_Delay(24);
+    IOMUX->SECCFG.PINCM[PA9INDEX] = 0x00040082; /* UART1 RX */
+    UART1->CLKSEL = 0x08;
+    UART1->CLKDIV = 0;
+    UART1->CTL0 = 0x00020008; /* FIFO and receiver; transmitter disabled */
+    if (Clock_Freq() == 32000000) {
+        UART1->IBRD = 17;
+        UART1->FBRD = 23;
+    } else if (Clock_Freq() == 80000000) {
+        UART1->IBRD = 21;
+        UART1->FBRD = 45;
+    } else if (Clock_Freq() == 40000000) {
+        UART1->IBRD = 10;
+        UART1->FBRD = 54;
+    } else {
+        return;
+    }
+    UART1->LCRH = 0x30; /* 8N1 */
+    UART1->CPU_INT.IMASK = 0;
+    UART1->IFLS = 0x0422;
+    UART1->CTL0 |= 1u;
+}
 
 void UART1_IRQHandler(void)
 {
@@ -22,9 +58,12 @@ void UART1_IRQHandler(void)
         while ((UART1->STAT & 0x04u) == 0u) {
             uint8_t byte = (uint8_t)UART1->RXDATA;
             uint8_t next = (uint8_t)((rx_head + 1u) & (RX_RING_SIZE - 1u));
+            ++ControllerReceiver_BytesSeen;
             if (next != rx_tail) {
                 rx_ring[rx_head] = byte;
                 rx_head = next;
+            } else {
+                ++ControllerReceiver_RingDrops;
             }
         }
     }
@@ -33,9 +72,15 @@ void UART1_IRQHandler(void)
 void ControllerReceiver_Init(void)
 {
     unsigned int id;
-    UART1_Init(); /* PA8 TX, PA9 RX, 115200 8N1. */
+    /* PA25 is the ESP8266 reset line; drive it high without a low glitch. */
+    GPIOA->DOUTSET31_0 = 1u << 25;
+    IOMUX->SECCFG.PINCM[PA25INDEX] = 0x00000081;
+    GPIOA->DOE31_0 |= 1u << 25;
+    ControllerUART_Init(); /* PA9 RX only, 115200 8N1. */
     rx_head = 0;
     rx_tail = 0;
+    ControllerReceiver_BytesSeen = 0;
+    ControllerReceiver_RingDrops = 0;
     UART1->CPU_INT.IMASK = 0x0401u; /* receive FIFO and receive timeout */
     NVIC->ICPR[0] = 1u << 13;
     NVIC->ISER[0] = 1u << 13; /* UART1 IRQ 13 */
@@ -49,6 +94,7 @@ void ControllerReceiver_Init(void)
         states[id].y = 128;
         last_packet_ms[id] = 0;
         valid[id] = 0;
+        ControllerReceiver_PacketsAccepted[id] = 0;
     }
 }
 
@@ -63,6 +109,7 @@ void ControllerReceiver_Poll(uint32_t now_ms)
         if (controller_packet_stream_push(&incoming, byte, &packet, 0)) {
             id = packet.controller_id;
             states[id] = packet;
+            ++ControllerReceiver_PacketsAccepted[id];
             last_packet_ms[id] = now_ms;
             valid[id] = 1;
         }

@@ -38,6 +38,11 @@ static void Inputs_Init(void)
     GPIOA->DOE31_0 |= 1u << 17;
     GPIOA->DOUTCLR31_0 = 1u << 17;
 
+    /* Keep ESP8266 reset deasserted after the MSPM0 starts. */
+    GPIOA->DOUTSET31_0 = 1u << 7;
+    IOMUX->SECCFG.PINCM[PA7INDEX] = 0x00000081;
+    GPIOA->DOE31_0 |= 1u << 7;
+
     /* PA26/PA27 are ADC0 channels 1/0. Leave their digital paths off. */
     IOMUX->SECCFG.PINCM[PA26INDEX] = 0;
     IOMUX->SECCFG.PINCM[PA27INDEX] = 0;

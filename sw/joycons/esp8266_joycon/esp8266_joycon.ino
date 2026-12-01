@@ -32,6 +32,7 @@ void setup()
     controller_packet_stream_init(&incoming);
     WiFi.persistent(false);
     WiFi.mode(WIFI_STA);
+    WiFi.setAutoReconnect(true);
     WiFi.begin(UTENDO_AP_SSID, UTENDO_AP_PASSWORD);
     webSocket.begin("192.168.4.1", 81, "/");
     webSocket.onEvent(webSocketEvent);

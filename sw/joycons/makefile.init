@@ -1,0 +1,3 @@
+# CCS puts objects for the linked inc/*.c sources in Debug/inc or Release/inc.
+# Its generated make rules do not create that directory before parallel builds.
+$(shell mkdir -p inc)

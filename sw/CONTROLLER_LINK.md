@@ -29,15 +29,56 @@ either controller; joystick click does not change under rotation.
   `ControllerReceiver_Valid(id)` from the game logic. Invalid states have
   released buttons and centered axes after 150 ms without packets.
 
+For a display diagnostic build, add `JOYCON_TEST` to the mainboard MSPM0 CCS
+compiler predefined symbols. This replaces the normal screen content with
+left and right controller link state, joystick direction and raw 8-bit X/Y,
+pressed buttons, and joystick click. Remove the symbol for the normal build.
+The joystick direction uses a dead zone of 96 through 159; by default low X
+means left and low Y means up. If the physical joystick moves the opposite
+way, set `JOYCON_TEST_X_LEFT_WHEN_LOW=0` or
+`JOYCON_TEST_Y_UP_WHEN_LOW=0` in that build. The raw values remain visible for
+checking this on the assembled board.
+
 The ESP8266 sketches use the ESP8266 Arduino core and the WebSockets library
 used in Lab 4. Both default to SSID `UTendoSwitch` and password `utendo123`.
 Change `UTENDO_AP_SSID` and `UTENDO_AP_PASSWORD` in both builds together.
 The mainboard AP is `192.168.4.1`, with WebSocket port 81.
 
-The custom boards wire MSPM0 PA8 (UART1 TX) to ESP RxD and ESP TxD to MSPM0
-PA9 (UART1 RX), at 115200 baud. The joycon ESP reset is on PA7; the mainboard
-ESP reset is on PA25. The Arduino ESP firmware handles Wi-Fi directly, so the
-copied MSPM0 `inc/esp8266.c` AT driver is not linked into either build.
+The joycon schematic and PCB wire MSPM0 PA8 (UART1 TX) to ESP RxD and ESP TxD
+to MSPM0 PA9 (UART1 RX), at 115200 baud. Its ESP reset is on PA7. The mainboard
+firmware drives ESP reset high on PA25, but the checked-in mainboard schematic
+and PCB connect PA8 to ESP TxD and PA9 to ESP RxD. The mainboard schematic nets
+are named `PA8/ESP8266_TXD` and
+`PA9/ESP8266_RXD`; the joycon schematic instead uses `PA8/UART1_TX` and
+`PA9/UART1_RX`. For the fabricated mainboard, its ESP firmware instead
+transmits with SoftwareSerial on ESP RxD/GPIO3, which reaches MSPM0
+PA9/UART1_RX. The mainboard MSPM0 UART runs receive-only at 115200 baud and
+leaves PA8 as a high-impedance GPIO input, avoiding contention with the ESP's
+boot-time TX output. This link is one-way from ESP to MSPM0 and needs a
+hardware signal check before relying on it in the game.
+The Arduino ESP firmware handles Wi-Fi directly, so the copied MSPM0
+`inc/esp8266.c` AT driver is not linked into either build.
+
+## Debugging the link
+
+Connect a laptop or phone to the mainboard AP, then open
+`http://192.168.4.1/status`. The page shows the number of associated Wi-Fi
+stations and WebSocket clients. It also shows each controller's assigned
+connection, valid packet count, last packet age/sequence/buttons/axes,
+rejected packet count, and bytes handed to
+the mainboard software UART. These counters are on the ESP; `uart_bytes_sent`
+does not prove the MSPM0 received the bytes. There is no text debug output on
+either ESP's hardware serial pins because those pins carry controller data.
+
+To verify UART electrically, connect a 3.3 V logic analyzer with a common
+ground. Decode joycon PA8 to ESP RxD at 115200 8N1, and mainboard ESP
+RxD/GPIO3 to MSPM0 PA9 at 115200 8N1. Both carry seven-byte binary packets;
+see `common/controller_packet.h`. Use a receive-only probe, not a second
+transmitter on either net. The mainboard PCB's J4 debugger header has SWDIO
+on pin 1, SWCLK on pin 2, GND on pin 3, and 3V3 on pin 4. An MSPM0 debugger
+can watch `ControllerReceiver_BytesSeen`, `ControllerReceiver_RingDrops`, and
+`ControllerReceiver_PacketsAccepted[0/1]` to confirm bytes reached the UART
+and complete packets passed the decoder.
 
 Arduino builds copy a sketch into a temporary directory, so the ESP sketch
 folders carry copies of the packet headers. After editing `common/` headers,

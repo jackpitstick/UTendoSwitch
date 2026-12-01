@@ -249,3 +249,29 @@ void screenDriverInit(){
     Write_Dir(0x01,0x80);
     Write_Dir(0x8E, 0x80);                
 }
+
+void ScreenDriver_TextInit(void)
+{
+    Text_Background_Color1(0x0000);
+    Write_Dir(0x8E, 0x80); /* Clear the old screen with black. */
+    Chk_Busy();
+    Write_Dir(0x40, 0x80); /* Text mode, cursor hidden. */
+    Write_Dir(0x21, 0x00); /* Internal 8x16 font. */
+    Write_Dir(0x22, 0x00); /* Opaque 1x text. */
+    Write_Dir(0x63, 0x1f); /* White foreground. */
+    Write_Dir(0x64, 0x3f);
+    Write_Dir(0x65, 0x1f);
+}
+
+void ScreenDriver_TextAt(uint16_t x, uint16_t y, const char *text)
+{
+    if (text == 0) return;
+    Write_Dir(0x2A, x & 0xffu);
+    Write_Dir(0x2B, x >> 8);
+    Write_Dir(0x2C, y & 0xffu);
+    Write_Dir(0x2D, y >> 8);
+    LCD_CmdWrite(0x02); /* Memory write in text mode. */
+    while (*text) {
+        LCD_DataWrite((uint8_t)*text++);
+    }
+}

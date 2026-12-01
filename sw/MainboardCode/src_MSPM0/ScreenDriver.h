@@ -222,6 +222,8 @@
 #define RA8875_SCROLL_BUFFER 0xC0 ///< See datasheet
 
 void screenDriverInit(void);
+void ScreenDriver_TextInit(void);
+void ScreenDriver_TextAt(uint16_t x, uint16_t y, const char *text);
 void LCD_CmdWrite(uint16_t cmd);
 void LCD_DataWrite(uint16_t data);
 uint16_t LCD_DataRead(void);
