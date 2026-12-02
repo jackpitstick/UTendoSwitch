@@ -129,8 +129,10 @@ int main(void)
         packet.buttons = Buttons_Read(pins);
         packet.joystick_click = (pins & (1u << 24)) == 0;
         packet.sequence = sequence++;
-        packet.x = ctrl_12to8((uint16_t)x);
-        packet.y = ctrl_12to8((uint16_t)y);
+        /* On the mounted joystick, the schematic's JOY_Y voltage moves with
+         * physical left/right and JOY_X moves with physical up/down. */
+        packet.x = ctrl_12to8((uint16_t)y);
+        packet.y = ctrl_12to8((uint16_t)x);
 #if CONTROLLER_ID == CONTROLLER_RIGHT
         packet.x = (uint8_t)(255u - packet.x);
         packet.y = (uint8_t)(255u - packet.y);

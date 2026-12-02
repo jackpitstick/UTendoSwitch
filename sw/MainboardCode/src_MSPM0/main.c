@@ -65,7 +65,7 @@ static void JoyconTest_RenderController(uint8_t id, uint16_t top)
   char line[57];
   int x, y;
 
-  if(!ControllerReceiver_Valid(id)){
+  if(ControllerReceiver_PacketsAccepted[id] == 0u){
     snprintf(line, sizeof(line), "%s: WAITING FOR PACKETS", side);
     JoyconTest_Line(top, line);
     snprintf(line, sizeof(line), "%s JOYSTICK: --", side);
@@ -79,7 +79,8 @@ static void JoyconTest_RenderController(uint8_t id, uint16_t top)
 
   x = JoyconTest_Axis(packet->x, JOYCON_TEST_X_LEFT_WHEN_LOW);
   y = JoyconTest_Axis(packet->y, JOYCON_TEST_Y_UP_WHEN_LOW);
-  snprintf(line, sizeof(line), "%s: RECEIVING  SEQ %u", side,
+  snprintf(line, sizeof(line), "%s: %s  SEQ %u", side,
+           ControllerReceiver_Valid(id) ? "RECEIVING" : "STALE",
            (unsigned)packet->sequence);
   JoyconTest_Line(top, line);
   snprintf(line, sizeof(line), "%s JOYSTICK: %s  X=%u Y=%u", side,

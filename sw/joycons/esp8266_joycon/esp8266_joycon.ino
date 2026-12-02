@@ -38,6 +38,7 @@ void setup()
     webSocket.begin("192.168.4.1", 81, "/");
     webSocket.onEvent(webSocketEvent);
     webSocket.setReconnectInterval(1000);
+    webSocket.enableHeartbeat(5000, 2000, 2);
 }
 
 void loop()

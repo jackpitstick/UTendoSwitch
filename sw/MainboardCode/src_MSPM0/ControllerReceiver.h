@@ -5,7 +5,8 @@
 #include "../../common/controller_packet.h"
 
 /* Call Poll frequently with a monotonically increasing millisecond count.
- * A controller becomes invalid and its buttons release after 150 ms silence.
+ * A controller becomes invalid after 750 ms silence. The last decoded state
+ * remains available for diagnostics; game logic must check Valid before use.
  */
 void ControllerReceiver_Init(void);
 void ControllerReceiver_Poll(uint32_t now_ms);

@@ -11,6 +11,11 @@ ESP8266 hardware `Serial` port.
 The four direction buttons use the board's external pull-down resistors and
 read high when pressed. The joystick click is wired to ground with an external
 pull-up and reads low when pressed. MSPM0 internal pulls are disabled.
+The observed direction mapping indicates that the mounted joystick's physical
+left/right motion appears on the schematic's `JOY_Y` net (PA27/ADC0 channel
+0), and up/down motion on `JOY_X` (PA26/ADC0 channel 1). The joycon firmware
+swaps these ADC readings when assigning packet X/Y. The right joycon's
+180-degree correction runs after this swap.
 The right joycon is mounted 180 degrees from the left one. Its firmware swaps
 up/down and left/right button meanings and reverses both joystick axes before
 packing the packet. The mainboard receives the same logical orientation from
@@ -27,7 +32,8 @@ either controller; joystick click does not change under rotation.
 - Mainboard MSPM0: `MainboardCode/src_MSPM0/ControllerReceiver.c`, called by
   the existing main loop. Read `ControllerReceiver_State(id)` and
   `ControllerReceiver_Valid(id)` from the game logic. Invalid states have
-  released buttons and centered axes after 150 ms without packets.
+  the last decoded buttons and axes for display diagnostics after 750 ms
+  without packets; game logic must check validity before acting on them.
 
 For a display diagnostic build, add `JOYCON_TEST` to the mainboard MSPM0 CCS
 compiler predefined symbols. This replaces the normal screen content with
@@ -44,6 +50,8 @@ The ESP8266 sketches use the ESP8266 Arduino core and the WebSockets library
 used in Lab 4. Both default to SSID `UTendoSwitch` and password `utendo123`.
 Change `UTENDO_AP_SSID` and `UTENDO_AP_PASSWORD` in both builds together.
 The mainboard AP is `192.168.4.1`, with WebSocket port 81.
+Both ESP sketches use WebSocket ping/pong heartbeats so dead connections are
+released instead of occupying the server's five client slots indefinitely.
 The joycon ESP sends a three-byte link status (`A5 5A C1` when its WebSocket
 and Wi-Fi are connected, `A5 5A C0` otherwise) to the MSPM0 every 100 ms over
 the ESP TX to PA9 UART line. The active-high LED on MSPM0 PA17 stays on while
@@ -61,7 +69,7 @@ are named `PA8/ESP8266_TXD` and
 `PA9/ESP8266_RXD`; the joycon schematic instead uses `PA8/UART1_TX` and
 `PA9/UART1_RX`. For the fabricated mainboard, its ESP firmware instead
 transmits with SoftwareSerial on ESP RxD/GPIO3, which reaches MSPM0
-PA9/UART1_RX. The mainboard MSPM0 UART runs receive-only at 115200 baud and
+PA9/UART1_RX. The mainboard MSPM0 UART runs receive-only at 57600 baud and
 leaves PA8 as a high-impedance GPIO input, avoiding contention with the ESP's
 boot-time TX output. This link is one-way from ESP to MSPM0 and needs a
 hardware signal check before relying on it in the game.
@@ -81,10 +89,17 @@ either ESP's hardware serial pins because those pins carry controller data.
 In the `JOYCON_TEST` build, compare the displayed UART packet counters with
 `/status` packet counts. If `/status` increases while the displayed counters
 stall, inspect the mainboard ESP GPIO3 to MSPM0 PA9 software UART path.
+The mainboard diagnostic holds the last joystick and button values through
+short packet gaps and marks them `STALE` after 750 ms without a valid packet.
+The mainboard ESP no longer injects a neutral packet when a WebSocket client
+disconnects; the receiver retains the last state and marks it invalid after
+the timeout. Game logic must check validity before acting on held state.
+The ESP/mainboard UART baud must match; flash both mainboard firmware images
+when changing this setting. The joycon MSPM0 to ESP UART stays at 115200 baud.
 
 To verify UART electrically, connect a 3.3 V logic analyzer with a common
 ground. Decode joycon PA8 to ESP RxD at 115200 8N1, and mainboard ESP
-RxD/GPIO3 to MSPM0 PA9 at 115200 8N1. Both carry seven-byte binary packets;
+RxD/GPIO3 to MSPM0 PA9 at 57600 8N1. Both carry seven-byte binary packets;
 see `common/controller_packet.h`. Use a receive-only probe, not a second
 transmitter on either net. The mainboard PCB's J4 debugger header has SWDIO
 on pin 1, SWCLK on pin 2, GND on pin 3, and 3V3 on pin 4. An MSPM0 debugger

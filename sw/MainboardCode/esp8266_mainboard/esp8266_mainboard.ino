@@ -1,6 +1,6 @@
 /* Mainboard ESP8266: create a Wi-Fi access point for two joycon ESP8266s.
  * The fabricated PCB connects ESP RxD/GPIO3 to MSPM0 PA9/UART1_RX, so
- * software UART transmits controller packets from GPIO3 at 115200 baud.
+ * software UART transmits controller packets from GPIO3 at 57600 baud.
  */
 #include <Arduino.h>
 #include <ESP8266WiFi.h>
@@ -20,7 +20,6 @@ static WebSocketsServer webSocket(81);
 static ESP8266WebServer debugServer(80);
 static EspSoftwareSerial::UART mspUart;
 static uint8_t client_for_id[2] = {0xffu, 0xffu};
-static uint8_t last_sequence[2] = {0, 0};
 static ControllerPacket last_packet[2];
 static uint32_t packet_count[2] = {0, 0};
 static uint32_t last_packet_ms[2] = {0, 0};
@@ -59,14 +58,7 @@ static void releaseClient(uint8_t client)
 {
     for (uint8_t id = 0; id < 2; ++id) {
         if (client_for_id[id] == client) {
-            uint8_t raw[CONTROLLER_PACKET_SIZE];
-            ControllerPacket neutral = {id, 0, 0,
-                                        (uint8_t)(last_sequence[id] + 1u),
-                                        128, 128};
             client_for_id[id] = 0xffu;
-            if (ctrl_pack(&neutral, raw)) {
-                uart_byte_count += mspUart.write(raw, CONTROLLER_PACKET_SIZE);
-            }
         }
     }
 }
@@ -95,7 +87,6 @@ static void webSocketEvent(uint8_t client, WStype_t type,
     }
 
     client_for_id[id] = client;
-    last_sequence[id] = packet.sequence;
     last_packet[id] = packet;
     last_packet_ms[id] = millis();
     ++packet_count[id];
@@ -105,7 +96,7 @@ static void webSocketEvent(uint8_t client, WStype_t type,
 void setup()
 {
     /* RX is unused; GPIO3 is the ESP's normal UART RX pad, used as GPIO TX. */
-    mspUart.begin(115200, SWSERIAL_8N1, -1, 3, false);
+    mspUart.begin(57600, SWSERIAL_8N1, -1, 3, false);
     mspUart.enableIntTx(false); /* Keep bit timing stable during each byte. */
     WiFi.persistent(false);
     WiFi.mode(WIFI_AP);
@@ -115,6 +106,7 @@ void setup()
     WiFi.softAP(UTENDO_AP_SSID, UTENDO_AP_PASSWORD, 6, false, 4);
     webSocket.begin();
     webSocket.onEvent(webSocketEvent);
+    webSocket.enableHeartbeat(5000, 2000, 2);
     debugServer.on("/status", HTTP_GET, sendStatus);
     debugServer.begin();
 }
