@@ -69,7 +69,7 @@ are named `PA8/ESP8266_TXD` and
 `PA9/ESP8266_RXD`; the joycon schematic instead uses `PA8/UART1_TX` and
 `PA9/UART1_RX`. For the fabricated mainboard, its ESP firmware instead
 transmits with SoftwareSerial on ESP RxD/GPIO3, which reaches MSPM0
-PA9/UART1_RX. The mainboard MSPM0 UART runs receive-only at 57600 baud and
+PA9/UART1_RX. The mainboard MSPM0 UART runs receive-only at 115200 baud and
 leaves PA8 as a high-impedance GPIO input, avoiding contention with the ESP's
 boot-time TX output. This link is one-way from ESP to MSPM0 and needs a
 hardware signal check before relying on it in the game.
@@ -95,11 +95,11 @@ The mainboard ESP no longer injects a neutral packet when a WebSocket client
 disconnects; the receiver retains the last state and marks it invalid after
 the timeout. Game logic must check validity before acting on held state.
 The ESP/mainboard UART baud must match; flash both mainboard firmware images
-when changing this setting. The joycon MSPM0 to ESP UART stays at 115200 baud.
+when changing this setting. The joycon MSPM0 to ESP UART also uses 115200 baud.
 
 To verify UART electrically, connect a 3.3 V logic analyzer with a common
 ground. Decode joycon PA8 to ESP RxD at 115200 8N1, and mainboard ESP
-RxD/GPIO3 to MSPM0 PA9 at 57600 8N1. Both carry seven-byte binary packets;
+RxD/GPIO3 to MSPM0 PA9 at 115200 8N1. Both carry seven-byte binary packets;
 see `common/controller_packet.h`. Use a receive-only probe, not a second
 transmitter on either net. The mainboard PCB's J4 debugger header has SWDIO
 on pin 1, SWCLK on pin 2, GND on pin 3, and 3V3 on pin 4. An MSPM0 debugger

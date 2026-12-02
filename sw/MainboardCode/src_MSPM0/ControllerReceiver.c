@@ -34,14 +34,14 @@ static void ControllerUART_Init(void)
     UART1->CLKDIV = 0;
     UART1->CTL0 = 0x00020008; /* FIFO and receiver; transmitter disabled */
     if (Clock_Freq() == 32000000) {
-        UART1->IBRD = 34;
-        UART1->FBRD = 46;
+        UART1->IBRD = 17;
+        UART1->FBRD = 23;
     } else if (Clock_Freq() == 80000000) {
-        UART1->IBRD = 43;
-        UART1->FBRD = 26;
-    } else if (Clock_Freq() == 40000000) {
         UART1->IBRD = 21;
         UART1->FBRD = 45;
+    } else if (Clock_Freq() == 40000000) {
+        UART1->IBRD = 10;
+        UART1->FBRD = 54;
     } else {
         return;
     }
@@ -76,7 +76,7 @@ void ControllerReceiver_Init(void)
     GPIOA->DOUTSET31_0 = 1u << 25;
     IOMUX->SECCFG.PINCM[PA25INDEX] = 0x00000081;
     GPIOA->DOE31_0 |= 1u << 25;
-    ControllerUART_Init(); /* PA9 RX only, 57600 8N1. */
+    ControllerUART_Init(); /* PA9 RX only, 115200 8N1. */
     rx_head = 0;
     rx_tail = 0;
     ControllerReceiver_BytesSeen = 0;
