@@ -17,5 +17,9 @@ uint8_t ControllerReceiver_Valid(uint8_t id);
 extern volatile uint32_t ControllerReceiver_BytesSeen;
 extern volatile uint32_t ControllerReceiver_RingDrops;
 extern volatile uint32_t ControllerReceiver_PacketsAccepted[2];
+extern volatile uint32_t ControllerReceiver_FramingErrors;
+extern volatile uint32_t ControllerReceiver_Overruns;
+extern volatile uint32_t ControllerReceiver_FrameCandidates;
+extern volatile uint32_t ControllerReceiver_RejectedFrames;
 
 #endif

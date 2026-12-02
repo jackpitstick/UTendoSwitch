@@ -39,6 +39,10 @@ For a display diagnostic build, add `JOYCON_TEST` to the mainboard MSPM0 CCS
 compiler predefined symbols. This replaces the normal screen content with
 left and right controller link state, joystick direction and raw 8-bit X/Y,
 pressed buttons, joystick click, and mainboard UART byte/packet/drop counters.
+The bottom `FRM`, `OVR`, `SYNC`, and `BAD` counters show UART framing errors,
+hardware receive overruns, seven-byte frames starting with the sync pair, and
+sync candidates rejected by packet validation. `DROPS` counts only overflow
+of the MSPM0 software ring; zero drops does not imply clean UART bytes.
 Remove the symbol for the normal build.
 The joystick direction uses a dead zone of 96 through 159; by default low X
 means left and low Y means up. If the physical joystick moves the opposite

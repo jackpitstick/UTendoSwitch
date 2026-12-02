@@ -110,11 +110,17 @@ static void JoyconTest_Render(void)
   snprintf(line, sizeof(line), "UART BYTES %lu  DROPS %lu",
            (unsigned long)ControllerReceiver_BytesSeen,
            (unsigned long)ControllerReceiver_RingDrops);
-  JoyconTest_Line(232, line);
+  JoyconTest_Line(224, line);
   snprintf(line, sizeof(line), "UART PACKETS L %lu  R %lu",
            (unsigned long)ControllerReceiver_PacketsAccepted[0],
            (unsigned long)ControllerReceiver_PacketsAccepted[1]);
-  JoyconTest_Line(248, line);
+  JoyconTest_Line(240, line);
+  snprintf(line, sizeof(line), "FRM %lu OVR %lu SYNC %lu BAD %lu",
+           (unsigned long)ControllerReceiver_FramingErrors,
+           (unsigned long)ControllerReceiver_Overruns,
+           (unsigned long)ControllerReceiver_FrameCandidates,
+           (unsigned long)ControllerReceiver_RejectedFrames);
+  JoyconTest_Line(256, line);
 }
 #endif
 

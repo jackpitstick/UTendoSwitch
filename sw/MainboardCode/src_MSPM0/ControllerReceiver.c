@@ -18,6 +18,10 @@ static volatile uint8_t rx_tail;
 volatile uint32_t ControllerReceiver_BytesSeen;
 volatile uint32_t ControllerReceiver_RingDrops;
 volatile uint32_t ControllerReceiver_PacketsAccepted[2];
+volatile uint32_t ControllerReceiver_FramingErrors;
+volatile uint32_t ControllerReceiver_Overruns;
+volatile uint32_t ControllerReceiver_FrameCandidates;
+volatile uint32_t ControllerReceiver_RejectedFrames;
 
 /* The fabricated board has PA8 on ESP TX and PA9 on ESP RX. Leave PA8
  * high impedance; the ESP firmware bit-bangs TX on its RX/GPIO3 pad. */
@@ -54,11 +58,14 @@ static void ControllerUART_Init(void)
 void UART1_IRQHandler(void)
 {
     uint32_t status = UART1->CPU_INT.IIDX; /* acknowledges the interrupt */
-    if (status == 1u || status == 0x0bu) {
+    if (status == 5u) ++ControllerReceiver_Overruns;
+    if (status == 1u || status == 5u || status == 0x0bu) {
         while ((UART1->STAT & 0x04u) == 0u) {
-            uint8_t byte = (uint8_t)UART1->RXDATA;
+            uint32_t received = UART1->RXDATA;
+            uint8_t byte = (uint8_t)received;
             uint8_t next = (uint8_t)((rx_head + 1u) & (RX_RING_SIZE - 1u));
             ++ControllerReceiver_BytesSeen;
+            if (received & 0x100u) ++ControllerReceiver_FramingErrors;
             if (next != rx_tail) {
                 rx_ring[rx_head] = byte;
                 rx_head = next;
@@ -81,7 +88,11 @@ void ControllerReceiver_Init(void)
     rx_tail = 0;
     ControllerReceiver_BytesSeen = 0;
     ControllerReceiver_RingDrops = 0;
-    UART1->CPU_INT.IMASK = 0x0401u; /* receive FIFO and receive timeout */
+    ControllerReceiver_FramingErrors = 0;
+    ControllerReceiver_Overruns = 0;
+    ControllerReceiver_FrameCandidates = 0;
+    ControllerReceiver_RejectedFrames = 0;
+    UART1->CPU_INT.IMASK = 0x0411u; /* receive, timeout, overrun */
     NVIC->ICPR[0] = 1u << 13;
     NVIC->ISER[0] = 1u << 13; /* UART1 IRQ 13 */
     controller_packet_stream_init(&incoming);
@@ -105,13 +116,19 @@ void ControllerReceiver_Poll(uint32_t now_ms)
 
     while (rx_tail != rx_head) {
         uint8_t byte = rx_ring[rx_tail];
+        uint8_t candidate = incoming.count == CONTROLLER_PACKET_SIZE - 1u &&
+                            incoming.bytes[0] == 0xa5u &&
+                            incoming.bytes[1] == 0x5au;
         rx_tail = (uint8_t)((rx_tail + 1u) & (RX_RING_SIZE - 1u));
+        if (candidate) ++ControllerReceiver_FrameCandidates;
         if (controller_packet_stream_push(&incoming, byte, &packet, 0)) {
             id = packet.controller_id;
             states[id] = packet;
             ++ControllerReceiver_PacketsAccepted[id];
             last_packet_ms[id] = now_ms;
             valid[id] = 1;
+        } else if (candidate) {
+            ++ControllerReceiver_RejectedFrames;
         }
     }
 
