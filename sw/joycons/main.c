@@ -112,7 +112,12 @@ int main(void)
     packet.controller_id = CONTROLLER_ID;
     for (;;) {
         LinkStatus_Poll();
-        if (link_paired || blink_sample < 25u) {
+        /* Solid: linked. Slow blink: ESP explicitly reports disconnected.
+         * Fast blink: no status frame has arrived for at least 300 ms. */
+        if (link_paired ||
+            (link_status_age < LINK_STATUS_TIMEOUT_SAMPLES
+                 ? blink_sample < 25u
+                 : (blink_sample % 12u) < 6u)) {
             GPIOA->DOUTSET31_0 = LINK_LED;
         } else {
             GPIOA->DOUTCLR31_0 = LINK_LED;

@@ -32,7 +32,8 @@ either controller; joystick click does not change under rotation.
 For a display diagnostic build, add `JOYCON_TEST` to the mainboard MSPM0 CCS
 compiler predefined symbols. This replaces the normal screen content with
 left and right controller link state, joystick direction and raw 8-bit X/Y,
-pressed buttons, and joystick click. Remove the symbol for the normal build.
+pressed buttons, joystick click, and mainboard UART byte/packet/drop counters.
+Remove the symbol for the normal build.
 The joystick direction uses a dead zone of 96 through 159; by default low X
 means left and low Y means up. If the physical joystick moves the opposite
 way, set `JOYCON_TEST_X_LEFT_WHEN_LOW=0` or
@@ -46,8 +47,11 @@ The mainboard AP is `192.168.4.1`, with WebSocket port 81.
 The joycon ESP sends a three-byte link status (`A5 5A C1` when its WebSocket
 and Wi-Fi are connected, `A5 5A C0` otherwise) to the MSPM0 every 100 ms over
 the ESP TX to PA9 UART line. The active-high LED on MSPM0 PA17 stays on while
-connected and blinks at about 1 Hz while waiting. If status messages stop for
-300 ms, the MSPM0 returns to the blinking state.
+connected, blinks at about 1 Hz when the ESP reports disconnected, and blinks
+at about 4 Hz when no valid status has arrived for 300 ms. A fast blink points
+to the ESP TX to MSPM0 PA9 path or the joycon MSPM0 status reader.
+`WiFi.persistent(false)` only avoids saving credentials to flash; it does not
+force reconnects. The joycon sketch separately enables Wi-Fi auto-reconnect.
 
 The joycon schematic and PCB wire MSPM0 PA8 (UART1 TX) to ESP RxD and ESP TxD
 to MSPM0 PA9 (UART1 RX), at 115200 baud. Its ESP reset is on PA7. The mainboard
@@ -74,6 +78,9 @@ rejected packet count, and bytes handed to
 the mainboard software UART. These counters are on the ESP; `uart_bytes_sent`
 does not prove the MSPM0 received the bytes. There is no text debug output on
 either ESP's hardware serial pins because those pins carry controller data.
+In the `JOYCON_TEST` build, compare the displayed UART packet counters with
+`/status` packet counts. If `/status` increases while the displayed counters
+stall, inspect the mainboard ESP GPIO3 to MSPM0 PA9 software UART path.
 
 To verify UART electrically, connect a 3.3 V logic analyzer with a common
 ground. Decode joycon PA8 to ESP RxD at 115200 8N1, and mainboard ESP

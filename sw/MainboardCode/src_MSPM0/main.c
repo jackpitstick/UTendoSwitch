@@ -102,9 +102,18 @@ static void JoyconTest_RenderController(uint8_t id, uint16_t top)
 
 static void JoyconTest_Render(void)
 {
+  char line[57];
   JoyconTest_Line(8, "JOYCON INPUT TEST");
   JoyconTest_RenderController(0, 32);
   JoyconTest_RenderController(1, 136);
+  snprintf(line, sizeof(line), "UART BYTES %lu  DROPS %lu",
+           (unsigned long)ControllerReceiver_BytesSeen,
+           (unsigned long)ControllerReceiver_RingDrops);
+  JoyconTest_Line(232, line);
+  snprintf(line, sizeof(line), "UART PACKETS L %lu  R %lu",
+           (unsigned long)ControllerReceiver_PacketsAccepted[0],
+           (unsigned long)ControllerReceiver_PacketsAccepted[1]);
+  JoyconTest_Line(248, line);
 }
 #endif
 
