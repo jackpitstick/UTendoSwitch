@@ -57,13 +57,13 @@ void loop()
     }
     webSocket.loop();
 
-    /* PA17 is on the MSPM0, so report the link state over ESP TX -> PA9.
-     * Repeat it so the MSPM0 can detect an ESP reset or a stalled link. */
+    /* PA17 is on the MSPM0, so report Wi-Fi state over ESP TX -> PA9.
+     * Repeat it so the MSPM0 can receive the latest state after startup. */
     unsigned long now = millis();
     if (now - lastStatusMs >= 100) {
         const uint8_t status[] = {
             0xa5, 0x5a,
-            (uint8_t)((connected && WiFi.status() == WL_CONNECTED) ? 0xc1 : 0xc0)
+            (uint8_t)(WiFi.status() == WL_CONNECTED ? 0xc1 : 0xc0)
         };
         Serial.write(status, sizeof(status));
         lastStatusMs = now;

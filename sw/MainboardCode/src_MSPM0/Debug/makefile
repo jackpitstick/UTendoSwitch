@@ -2,13 +2,14 @@
 # Automatically-generated file. Do not edit!
 ################################################################################
 
-CG_TOOL_ROOT := /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS
+CG_TOOL_ROOT := /home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS
 
 GEN_OPTS__FLAG := 
 GEN_CMDS__FLAG := 
 
 ORDERED_OBJS += \
 "./Clock.o" \
+"./ControllerReceiver.o" \
 "./DAC.o" \
 "./LaunchPad.o" \
 "./SPI.o" \
@@ -21,7 +22,7 @@ ORDERED_OBJS += \
 "./ticlang/startup_mspm0g3507_ticlang.o" \
 "../mspm0g3507.cmd" \
 $(GEN_CMDS__FLAG) \
--Wl,-l"/home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a" \
+-Wl,-l"/home/cactus/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a" \
 -Wl,-llibc.a \
 
 -include ../makefile.init
@@ -138,15 +139,15 @@ all: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 # Tool invocations
 MainboardCode.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 	@echo 'Arm Linker - building target: "$@"'
-	"/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O0 -D__MSPM0G3507__ -gdwarf-3 -Wl,-m"MainboardCode.map" -Wl,--stack_size=512 -Wl,-i"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/syscfg" -Wl,-i"/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="MainboardCode_linkInfo.xml" -Wl,--rom_model -o "MainboardCode.out" $(ORDERED_OBJS)
+	"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O0 -D__MSPM0G3507__ -gdwarf-3 -Wl,-m"MainboardCode.map" -Wl,--stack_size=512 -Wl,-i"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/syscfg" -Wl,-i"/home/cactus/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="MainboardCode_linkInfo.xml" -Wl,--rom_model -o "MainboardCode.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "Clock.o" "DAC.o" "LaunchPad.o" "SPI.o" "ST7735_SDC.o" "ScreenDriver.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "ticlang/startup_mspm0g3507_ticlang.o" 
-	-$(RM) "Clock.d" "DAC.d" "LaunchPad.d" "SPI.d" "ST7735_SDC.d" "ScreenDriver.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "ticlang/startup_mspm0g3507_ticlang.d" 
+	-$(RM) "Clock.o" "ControllerReceiver.o" "DAC.o" "LaunchPad.o" "SPI.o" "ST7735_SDC.o" "ScreenDriver.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "ticlang/startup_mspm0g3507_ticlang.o" 
+	-$(RM) "Clock.d" "ControllerReceiver.d" "DAC.d" "LaunchPad.d" "SPI.d" "ST7735_SDC.d" "ScreenDriver.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "ticlang/startup_mspm0g3507_ticlang.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents

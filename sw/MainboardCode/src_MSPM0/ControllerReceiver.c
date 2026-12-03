@@ -22,13 +22,17 @@ volatile uint32_t ControllerReceiver_FramingErrors;
 volatile uint32_t ControllerReceiver_Overruns;
 volatile uint32_t ControllerReceiver_FrameCandidates;
 volatile uint32_t ControllerReceiver_RejectedFrames;
+volatile uint32_t ControllerReceiver_PolledBytes;
 
-/* The fabricated board has PA8 on ESP TX and PA9 on ESP RX. Leave PA8
- * high impedance; the ESP firmware bit-bangs TX on its RX/GPIO3 pad. */
+/* The crossed wires connect ESP UART0 TX to PA9/UART1 RX.
+ * PA8 reaches ESP UART0 RX and is unused by this one-way link. */
 static void ControllerUART_Init(void)
 {
     IOMUX->SECCFG.PINCM[PA8INDEX] = 0x00040081;
     GPIOA->DOE31_0 &= ~(1u << 8);
+    GPIOA->DOE31_0 &= ~(1u << 9);
+    IOMUX->SECCFG.PINCM[PA22INDEX] = 0x00040081;
+    GPIOA->DOE31_0 &= ~(1u << 22); /* Unused GPIO2 path stays an input. */
 
     UART1->GPRCM.RSTCTL = 0xB1000003;
     UART1->GPRCM.PWREN = 0x26000001;
@@ -55,25 +59,29 @@ static void ControllerUART_Init(void)
     UART1->CTL0 |= 1u;
 }
 
+static void ControllerUART_DrainRx(uint8_t polled)
+{
+    while ((UART1->STAT & 0x04u) == 0u) {
+        uint32_t received = UART1->RXDATA;
+        uint8_t byte = (uint8_t)received;
+        uint8_t next = (uint8_t)((rx_head + 1u) & (RX_RING_SIZE - 1u));
+        ++ControllerReceiver_BytesSeen;
+        if (polled) ++ControllerReceiver_PolledBytes;
+        if (received & 0x100u) ++ControllerReceiver_FramingErrors;
+        if (next != rx_tail) {
+            rx_ring[rx_head] = byte;
+            rx_head = next;
+        } else {
+            ++ControllerReceiver_RingDrops;
+        }
+    }
+}
+
 void UART1_IRQHandler(void)
 {
     uint32_t status = UART1->CPU_INT.IIDX; /* acknowledges the interrupt */
     if (status == 5u) ++ControllerReceiver_Overruns;
-    if (status == 1u || status == 5u || status == 0x0bu) {
-        while ((UART1->STAT & 0x04u) == 0u) {
-            uint32_t received = UART1->RXDATA;
-            uint8_t byte = (uint8_t)received;
-            uint8_t next = (uint8_t)((rx_head + 1u) & (RX_RING_SIZE - 1u));
-            ++ControllerReceiver_BytesSeen;
-            if (received & 0x100u) ++ControllerReceiver_FramingErrors;
-            if (next != rx_tail) {
-                rx_ring[rx_head] = byte;
-                rx_head = next;
-            } else {
-                ++ControllerReceiver_RingDrops;
-            }
-        }
-    }
+    ControllerUART_DrainRx(0);
 }
 
 void ControllerReceiver_Init(void)
@@ -83,7 +91,7 @@ void ControllerReceiver_Init(void)
     GPIOA->DOUTSET31_0 = 1u << 25;
     IOMUX->SECCFG.PINCM[PA25INDEX] = 0x00000081;
     GPIOA->DOE31_0 |= 1u << 25;
-    ControllerUART_Init(); /* PA9 RX only, 115200 8N1. */
+    ControllerUART_Init(); /* PA9/UART1 RX only, 115200 8N1. */
     rx_head = 0;
     rx_tail = 0;
     ControllerReceiver_BytesSeen = 0;
@@ -92,6 +100,7 @@ void ControllerReceiver_Init(void)
     ControllerReceiver_Overruns = 0;
     ControllerReceiver_FrameCandidates = 0;
     ControllerReceiver_RejectedFrames = 0;
+    ControllerReceiver_PolledBytes = 0;
     UART1->CPU_INT.IMASK = 0x0411u; /* receive, timeout, overrun */
     NVIC->ICPR[0] = 1u << 13;
     NVIC->ISER[0] = 1u << 13; /* UART1 IRQ 13 */
@@ -113,6 +122,12 @@ void ControllerReceiver_Poll(uint32_t now_ms)
 {
     ControllerPacket packet;
     unsigned int id;
+
+    /* A foreground drain distinguishes a quiet RX pin from a missed IRQ.
+     * Pause the ISR so this remains a single-producer ring buffer. */
+    NVIC->ICER[0] = 1u << 13;
+    ControllerUART_DrainRx(1);
+    NVIC->ISER[0] = 1u << 13;
 
     while (rx_tail != rx_head) {
         uint8_t byte = rx_ring[rx_tail];

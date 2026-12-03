@@ -21,5 +21,6 @@ extern volatile uint32_t ControllerReceiver_FramingErrors;
 extern volatile uint32_t ControllerReceiver_Overruns;
 extern volatile uint32_t ControllerReceiver_FrameCandidates;
 extern volatile uint32_t ControllerReceiver_RejectedFrames;
+extern volatile uint32_t ControllerReceiver_PolledBytes;
 
 #endif

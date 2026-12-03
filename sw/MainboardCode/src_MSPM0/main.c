@@ -27,6 +27,7 @@
 #include "ScreenDriver.h"
 #include "ControllerReceiver.h"
 
+#define JOYCON_TEST
 #ifdef JOYCON_TEST
 /* Keep the raw X/Y values visible so axis polarity can be checked on hardware. */
 #ifndef JOYCON_TEST_X_LEFT_WHEN_LOW
@@ -111,9 +112,10 @@ static void JoyconTest_Render(void)
            (unsigned long)ControllerReceiver_BytesSeen,
            (unsigned long)ControllerReceiver_RingDrops);
   JoyconTest_Line(224, line);
-  snprintf(line, sizeof(line), "UART PACKETS L %lu  R %lu",
+  snprintf(line, sizeof(line), "PACKETS L %lu R %lu POLLED %lu",
            (unsigned long)ControllerReceiver_PacketsAccepted[0],
-           (unsigned long)ControllerReceiver_PacketsAccepted[1]);
+           (unsigned long)ControllerReceiver_PacketsAccepted[1],
+           (unsigned long)ControllerReceiver_PolledBytes);
   JoyconTest_Line(240, line);
   snprintf(line, sizeof(line), "FRM %lu OVR %lu SYNC %lu BAD %lu",
            (unsigned long)ControllerReceiver_FramingErrors,

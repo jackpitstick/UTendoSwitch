@@ -1,11 +1,10 @@
 /* Mainboard ESP8266: create a Wi-Fi access point for two joycon ESP8266s.
- * The fabricated PCB connects ESP RxD/GPIO3 to MSPM0 PA9/UART1_RX, so
- * software UART transmits controller packets from GPIO3 at 115200 baud.
+ * With the mainboard UART wires crossed, ESP GPIO1/UART0 TX reaches
+ * MSPM0 PA9/UART1 RX. Send controller packets at 115200 baud.
  */
 #include <Arduino.h>
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
-#include <SoftwareSerial.h>
 #include <WebSocketsServer.h>
 #include "controller_packet.h"
 
@@ -18,7 +17,6 @@
 
 static WebSocketsServer webSocket(81);
 static ESP8266WebServer debugServer(80);
-static EspSoftwareSerial::UART mspUart;
 static uint8_t client_for_id[2] = {0xffu, 0xffu};
 static ControllerPacket last_packet[2];
 static uint32_t packet_count[2] = {0, 0};
@@ -90,14 +88,13 @@ static void webSocketEvent(uint8_t client, WStype_t type,
     last_packet[id] = packet;
     last_packet_ms[id] = millis();
     ++packet_count[id];
-    uart_byte_count += mspUart.write(payload, CONTROLLER_PACKET_SIZE);
+    uart_byte_count += Serial.write(payload, CONTROLLER_PACKET_SIZE);
 }
 
 void setup()
 {
-    /* RX is unused; GPIO3 is the ESP's normal UART RX pad, used as GPIO TX. */
-    mspUart.begin(115200, SWSERIAL_8N1, -1, 3, false);
-    mspUart.enableIntTx(false); /* Keep bit timing stable during each byte. */
+    /* UART0 TX is GPIO1; keep this port free of text diagnostics. */
+    Serial.begin(115200);
     WiFi.persistent(false);
     WiFi.mode(WIFI_AP);
     WiFi.softAPConfig(IPAddress(192, 168, 4, 1),

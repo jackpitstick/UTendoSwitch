@@ -7,19 +7,21 @@ CMD_SRCS += \
 ../mspm0g3507.cmd 
 
 C_SRCS += \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
+../ControllerReceiver.c \
 ../DAC.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/SPI.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/SPI.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c \
 ../ScreenDriver.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/UART.c \
+/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
 ../main.c 
 
 C_DEPS += \
 ./Clock.d \
+./ControllerReceiver.d \
 ./DAC.d \
 ./LaunchPad.d \
 ./SPI.d \
@@ -32,6 +34,7 @@ C_DEPS += \
 
 OBJS += \
 ./Clock.o \
+./ControllerReceiver.o \
 ./DAC.o \
 ./LaunchPad.o \
 ./SPI.o \
@@ -44,6 +47,7 @@ OBJS += \
 
 OBJS__QUOTED += \
 "Clock.o" \
+"ControllerReceiver.o" \
 "DAC.o" \
 "LaunchPad.o" \
 "SPI.o" \
@@ -56,6 +60,7 @@ OBJS__QUOTED += \
 
 C_DEPS__QUOTED += \
 "Clock.d" \
+"ControllerReceiver.d" \
 "DAC.d" \
 "LaunchPad.d" \
 "SPI.d" \
@@ -67,15 +72,16 @@ C_DEPS__QUOTED += \
 "main.d" 
 
 C_SRCS__QUOTED += \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
+"../ControllerReceiver.c" \
 "../DAC.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/SPI.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/SPI.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/ST7735_SDC.c" \
 "../ScreenDriver.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
+"/home/cactus/ece-work/embedded/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
 "../main.c" 
 
 

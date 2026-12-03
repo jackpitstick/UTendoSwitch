@@ -12,7 +12,7 @@
 #define CONTROLLER_LEFT  0
 #define CONTROLLER_RIGHT 1
 #ifndef CONTROLLER_ID
-#define CONTROLLER_ID CONTROLLER_LEFT
+#define CONTROLLER_ID CONTROLLER_RIGHT
 #endif
 #if CONTROLLER_ID != CONTROLLER_LEFT && CONTROLLER_ID != CONTROLLER_RIGHT
 #error CONTROLLER_ID must select CONTROLLER_LEFT or CONTROLLER_RIGHT
@@ -21,17 +21,12 @@
 #define INPUT_MASK ((1u << 25) | (1u << 22) | (1u << 23) | \
                     (1u << 15) | (1u << 24))
 #define LINK_LED (1u << 17)
-#define LINK_STATUS_TIMEOUT_SAMPLES 15u /* 300 ms at 50 Hz */
 
 static uint8_t link_status_state = 0;
-static uint8_t link_status_age = LINK_STATUS_TIMEOUT_SAMPLES;
-static uint8_t link_paired = 0;
+static uint8_t link_connected = 0;
 
 static void LinkStatus_Poll(void)
 {
-    if (link_status_age < LINK_STATUS_TIMEOUT_SAMPLES) ++link_status_age;
-    if (link_status_age >= LINK_STATUS_TIMEOUT_SAMPLES) link_paired = 0;
-
     while ((UART1->STAT & 0x04u) == 0u) { /* RX FIFO not empty */
         uint8_t byte = (uint8_t)UART1->RXDATA;
         if (link_status_state == 0) {
@@ -40,8 +35,7 @@ static void LinkStatus_Poll(void)
             link_status_state = byte == 0x5au ? 2u : (byte == 0xa5u ? 1u : 0u);
         } else {
             if (byte == 0xc0u || byte == 0xc1u) {
-                link_paired = byte == 0xc1u;
-                link_status_age = 0;
+                link_connected = byte == 0xc1u;
             }
             link_status_state = byte == 0xa5u ? 1u : 0u;
         }
@@ -112,12 +106,8 @@ int main(void)
     packet.controller_id = CONTROLLER_ID;
     for (;;) {
         LinkStatus_Poll();
-        /* Solid: linked. Slow blink: ESP explicitly reports disconnected.
-         * Fast blink: no status frame has arrived for at least 300 ms. */
-        if (link_paired ||
-            (link_status_age < LINK_STATUS_TIMEOUT_SAMPLES
-                 ? blink_sample < 25u
-                 : (blink_sample % 12u) < 6u)) {
+        /* Blink until Wi-Fi connects; stay solid until a disconnect status. */
+        if (link_connected || blink_sample < 25u) {
             GPIOA->DOUTSET31_0 = LINK_LED;
         } else {
             GPIOA->DOUTCLR31_0 = LINK_LED;
