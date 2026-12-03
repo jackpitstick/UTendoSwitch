@@ -1,19 +1,4 @@
-// Lab4Fmain.c
-// Runs on MSPM0
-// Uses ST7735.c to display the clock
-// patterns to the LCD.
-//    16-bit color, 128 wide by 160 high LCD
-// Mark McDermott, Daniel Valvano and Jonathan Valvano
-// June 27, 2026
 
-// Specify your hardware connections, feel free to change
-// PB4 is squarewave output to speaker
-// PA18 is mode select (on Launchpad)
-// PA27 is left
-// PA15 is right
-// PA28 is up
-// PA16 is down
-// if alarm is sounding, any button will quiet the alarm
 
 #include <ti/devices/msp/msp.h>
 #include <stdio.h>

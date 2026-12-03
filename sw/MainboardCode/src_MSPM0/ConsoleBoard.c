@@ -21,7 +21,7 @@
 #include "../../Console/core/sfx.h"
 
 #define STICK_INVERT_X 0    // 1 if pushing the stick right gives a smaller ADC value
-#define STICK_INVERT_Y 0    // 1 if pushing the stick up gives a smaller ADC value
+#define STICK_INVERT_Y 1    // 1 if pushing the stick up gives a smaller ADC value
 #define STICK_DEAD     12   // raw counts around the centre (128) that read as 0
 #define BUTTON_SETTLE_MS 20 // MODE/VOL must read the same for this long before a change counts
 
