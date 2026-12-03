@@ -72,11 +72,11 @@ void startUpSequence(){
 
 int main(void){
   __disable_irq(); 
-  ControllerReceiver_Init();
   //LaunchPad_Init();
   Clock_Init(0); //runs at 32 MHz 1% accuracy without the crystal
   screenDriverInit();
   Sound_Init();
+  ControllerReceiver_Init();
   ConsoleBoard_Init(); // 1 kHz SysTick (game clock, controller polling, sound effects), MODE/VOL buttons
   __enable_irq(); 
   startUpSequence();

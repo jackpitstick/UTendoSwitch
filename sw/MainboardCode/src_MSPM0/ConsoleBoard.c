@@ -21,7 +21,7 @@
 #include "../../Console/core/sfx.h"
 
 #define STICK_INVERT_X 0    // 1 if pushing the stick right gives a smaller ADC value
-#define STICK_INVERT_Y 0    // 1 if pushing the stick up gives a smaller ADC value
+#define STICK_INVERT_Y 1    // Ryan's Joy-Con decode: pushing up gives a smaller packet Y
 #define STICK_DEAD     12   // raw counts around the centre (128) that read as 0
 #define BUTTON_SETTLE_MS 20 // MODE/VOL must read the same for this long before a change counts
 
@@ -145,8 +145,14 @@ static int8_t axis(uint8_t raw, int invert){
 
 // Joy-Con buttons -> console buttons: up = FIRE, down = USE, left/right = L/R,
 // stick click = RUN. ControllerReceiver already turns the right Joy-Con round.
-static void to_pad(const ControllerPacket *c, Pad *p){
+static void to_pad(const ControllerPacket *c, uint8_t valid, Pad *p){
   uint8_t b = 0;
+  if(!valid){
+    p->x = 0;
+    p->y = 0;
+    p->buttons = 0;
+    return;
+  }
   if(c->buttons & CONTROLLER_BUTTON_UP)    b |= BTN_FIRE;
   if(c->buttons & CONTROLLER_BUTTON_DOWN)  b |= BTN_USE;
   if(c->buttons & CONTROLLER_BUTTON_LEFT)  b |= BTN_STRAFE_L;
@@ -157,16 +163,19 @@ static void to_pad(const ControllerPacket *c, Pad *p){
   p->buttons = b;
 }
 
-// Player 1 = left Joy-Con (id 0), player 2 = right Joy-Con (id 1). A Joy-Con that has
-// gone quiet for 150 ms reads as centred with nothing pressed.
+// Player 1 = left Joy-Con (id 0), player 2 = right Joy-Con (id 1).
+// Ignore the receiver's retained diagnostic state when a link is invalid.
 void read_controllers(Pad *p1, Pad *p2){
   ControllerPacket a, b;
+  uint8_t valid_a, valid_b;
   __disable_irq();                           // SysTick updates these
   a = *ControllerReceiver_State(0);
   b = *ControllerReceiver_State(1);
+  valid_a = ControllerReceiver_Valid(0);
+  valid_b = ControllerReceiver_Valid(1);
   __enable_irq();
-  to_pad(&a, p1);
-  to_pad(&b, p2);
+  to_pad(&a, valid_a, p1);
+  to_pad(&b, valid_b, p2);
 }
 
 uint8_t read_system_buttons(void){
