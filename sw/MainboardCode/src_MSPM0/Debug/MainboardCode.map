@@ -1,17 +1,17 @@
 ******************************************************************************
-            TI ARM Clang Linker PC v5.1.1                      
+            TI ARM Clang Linker Unix v5.1.1                    
 ******************************************************************************
->> Linked Wed Dec  2 23:15:10 2026
+>> Linked Thu Dec  3 00:08:31 2026
 
 OUTPUT FILE NAME:   <MainboardCode.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000d3fd
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0000ce79
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00020000  00018a58  000075a8  R  X
+  FLASH                 00000000   00020000  00016420  00009be0  R  X
   SRAM                  20200000   00008000  000022bb  00005d45  RW X
   BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
   BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
@@ -21,11 +21,11 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00018a58   00018a58    r-x
+00000000    00000000    00016420   00016420    r-x
   00000000    00000000    000000c0   000000c0    r-- .intvecs
-  000000c0    000000c0    0000d788   0000d788    r-x .text
-  0000d848    0000d848    0000b1d8   0000b1d8    r-- .rodata
-  00018a20    00018a20    00000038   00000038    r-- .cinit
+  000000c0    000000c0    0000d208   0000d208    r-x .text
+  0000d2c8    0000d2c8    00009120   00009120    r-- .rodata
+  000163e8    000163e8    00000038   00000038    r-- .cinit
 20200000    20200000    00001abd   00000000    rw-
   20200000    20200000    00001ab2   00000000    rw- .bss
   20201ab4    20201ab4    00000009   00000000    rw- .data
@@ -41,7 +41,7 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    000000c0     
                   00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
 
-.text      0    000000c0    0000d788     
+.text      0    000000c0    0000d208     
                   000000c0    0000075c     pong.o (.text.pong_render)
                   0000081c    000005a0     racer.o (.text.racer_render)
                   00000dbc    000004dc     render.o (.text.render_view)
@@ -60,594 +60,577 @@ section   page    origin      length       input sections
                   00003ad8    00000270     render.o (.text.cast_ray)
                   00003d48    00000264     render.o (.text.slab_base)
                   00003fac    00000254     racer.o (.text.draw_car)
-                  00004200    0000024c     console.o (.text.draw_console_icon)
-                  0000444c    0000023c     game.o (.text.load_level)
-                  00004688    00000226     pong.o (.text.subtract)
-                  000048ae    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
-                  000048b0    00000224     pong.o (.text.pong_tick)
-                  00004ad4    0000021c     ctest.o (.text.ct_icon)
-                  00004cf0    00000210     pong.o (.text.repair)
-                  00004f00    00000200     pong.o (.text.pong_icon)
-                  00005100    00000200     render.o (.text.slab_details)
-                  00005300    000001fc     racer.o (.text.draw_results)
-                  000054fc    000001fc     game.o (.text.dt_tick)
-                  000056f8    000001e4     racer.o (.text.cpu_input)
-                  000058dc    000001e0     racer.o (.text.racer_icon)
-                  00005abc    000001ba     pong.o (.text.retext)
-                  00005c76    00000002     --HOLE-- [fill = 0]
-                  00005c78    000001b4     pong.o (.text.draw_all)
-                  00005e2c    00000194     racer.o (.text.car_vs_car)
-                  00005fc0    0000018a     pong.o (.text.text_clipped)
-                  0000614a    00000002     --HOLE-- [fill = 0]
-                  0000614c    00000184     render.o (.text.draw_hud)
-                  000062d0    00000184     game.o (.text.map_tile)
-                  00006454    00000178     render.o (.text.draw_tower)
-                  000065cc    00000174     render.o (.text.dt_icon)
-                  00006740    00000170     render.o (.text.draw_floor_ceiling)
-                  000068b0    00000170     game.o (.text.explode)
-                  00006a20    00000170     game.o (.text.fireball_tick)
-                  00006b90    00000168     game.o (.text.play_tick)
-                  00006cf8    00000160     racer.o (.text.car_color)
-                  00006e58    0000015c     racer.o (.text.restore_box)
-                  00006fb4    00000158     console.o (.text.draw_boot)
-                  0000710c    00000154     console.o (.text.draw_home_static)
-                  00007260    00000150     hal_ra8875.o (.text.hal_fill_rect)
-                  000073b0    00000144     game.o (.text.pickups)
-                  000074f4    0000013c     game.o (.text.respawn_player)
-                  00007630    00000138     ctest.o (.text.ct_render)
-                  00007768    00000138     game.o (.text.door_occupied)
-                  000078a0    00000138     render.o (.text.render_menu)
-                  000079d8    00000132     gfx.o (.text.gfx_text)
-                  00007b0a    00000002     --HOLE-- [fill = 0]
-                  00007b0c    00000130     racer.o (.text.advance)
-                  00007c3c    00000130     console.o (.text.draw_home_text)
-                  00007d6c    0000012c     racer.o (.text.hud_field)
-                  00007e98    00000128     racer.o (.text.draw_hud)
-                  00007fc0    00000126     pong.o (.text.fill_clipped)
-                  000080e6    00000002     --HOLE-- [fill = 0]
-                  000080e8    00000124     render.o (.text.render_leveldone)
-                  0000820c    00000122     gfx.o (.text.gfx_round_rect)
-                  0000832e    0000011e     render.o (.text.draw_weapon)
-                  0000844c    00000108     render.o (.text.draw_bitmap)
-                  00008554    00000106     render.o (.text.sprite_strip)
-                  0000865a    00000002     --HOLE-- [fill = 0]
-                  0000865c    00000100     UARTbusywait.o (.text.UART1_Init)
-                  0000875c    000000fc     game.o (.text.doors_tick)
-                  00008858    000000fc     render.o (.text.flat_sprite)
-                  00008954    000000fa     pong.o (.text.text_lit)
-                  00008a4e    00000002     --HOLE-- [fill = 0]
-                  00008a50    000000f8     ControllerReceiver.o (.text.ControllerReceiver_Poll)
-                  00008b48    000000f0     ScreenDriver.o (.text.Draw_RLEImage)
-                  00008c38    000000f0     ctest.o (.text.ct_tick)
-                  00008d28    000000ec     racer.o (.text.pad_input)
-                  00008e14    000000ea     ScreenDriver.o (.text.LCD_Initial)
-                  00008efe    00000002     --HOLE-- [fill = 0]
-                  00008f00    000000e8     Sound.o (.text.TIMG7_IRQHandler)
-                  00008fe8    000000e0     game.o (.text.hurt_player)
-                  000090c8    000000e0     game.o (.text.use)
-                  000091a8    000000dc     racer.o (.text.angle_of)
-                  00009284    000000dc     pong.o (.text.bounce)
-                  00009360    000000dc     pong.o (.text.draw_panel)
-                  0000943c    000000dc     racer.o (.text.passed)
-                  00009518    000000d8     game.o (.text.menu_tick)
-                  000095f0    000000d4     ctest.o (.text.panel_static)
-                  000096c4    000000d4     render.o (.text.render_intro)
-                  00009798    000000d0     Sound.o (.text.TIMG0_IRQHandler)
-                  00009868    000000d0     game.o (.text.hurt_ent)
-                  00009938    000000ce     render.o (.text.vrect)
-                  00009a06    00000002     --HOLE-- [fill = 0]
-                  00009a08    000000cc     hal_ra8875.o (.text.hal_ra8875_init)
-                  00009ad4    000000ca     ScreenDriver.o (.text.Active_Window)
-                  00009b9e    00000002     --HOLE-- [fill = 0]
-                  00009ba0    000000c8     console.o (.text.draw_frames)
-                  00009c68    000000c8     render.o (.text.render_dmover)
-                  00009d30    000000c8     ScreenDriver.o (.text.screenDriverInit)
-                  00009df8    000000c4     render.o (.text.render_play)
-                  00009ebc    000000c4     game.o (.text.thing_blocks)
-                  00009f80    000000c0     ControllerReceiver.o (.text.ControllerReceiver_Init)
-                  0000a040    000000c0     console.o (.text.draw_volume_bars)
-                  0000a100    000000c0     game.o (.text.spawn)
-                  0000a1c0    000000be     gfx.o (.text.gfx_circle)
-                  0000a27e    00000002     --HOLE-- [fill = 0]
-                  0000a280    000000bc     main.o (.text.startUpSequence)
-                  0000a33c    000000b8     Clock.o (.text.Clock_Init)
-                  0000a3f4    000000b8     ConsoleBoard.o (.text.ConsoleBoard_Init)
-                  0000a4ac    000000b8     game.o (.text.los)
-                  0000a564    000000b8     hal_ra8875.o (.text.wait_draw)
-                  0000a61c    000000b4     ConsoleBoard.o (.text.SysTick_Handler)
-                  0000a6d0    000000ae     racer.o (.text.tile_of)
-                  0000a77e    00000002     --HOLE-- [fill = 0]
-                  0000a780    000000ac     art.o (.text.pal_color)
-                  0000a82c    000000ac     game.o (.text.player_move)
-                  0000a8d8    000000ac     ConsoleBoard.o (.text.to_pad)
-                  0000a984    000000a8     Timer.o (.text.TimerG7_IntArm)
-                  0000aa2c    000000a8     console.o (.text.console_render)
-                  0000aad4    000000a8     ControllerReceiver.o (.text.controller_packet_stream_push)
-                  0000ab7c    000000a8     render.o (.text.slab_setup)
-                  0000ac24    000000a4     Timer.o (.text.TimerG0_IntArm)
-                  0000acc8    000000a4     ControllerReceiver.o (.text.ctrl_unpack)
-                  0000ad6c    000000a4     gfx.o (.text.gfx_put_int)
-                  0000ae10    000000a4     racer.o (.text.place_cars)
-                  0000aeb4    000000a0     render.o (.text.add_vis)
-                  0000af54    0000009e     pong.o (.text.overlap)
-                  0000aff2    0000009e     racer.o (.text.put_time)
-                  0000b090    0000009c     DAC.o (.text.DAC_Init)
-                  0000b12c    0000009c     pong.o (.text.move_cpu)
-                  0000b1c8    0000009c     game.o (.text.nearest_player)
-                  0000b264    00000098     gfx.o (.text.gfx_rect)
-                  0000b2fc    00000094     game.o (.text.shoot_fireball)
-                  0000b390    00000090     console.o (.text.draw_volume_overlay)
-                  0000b420    00000090     gfx.o (.text.gfx_emit)
-                  0000b4b0    00000090     racer.o (.text.laps)
-                  0000b540    00000090     render.o (.text.render_victory)
-                  0000b5d0    0000008c     ctest.o (.text.ct_init)
-                  0000b65c    0000008c     fixmath.o (.text.fx_sin)
-                  0000b6e8    00000086     game.o (.text.blocked)
-                  0000b76e    00000002     --HOLE-- [fill = 0]
-                  0000b770    00000084     ConsoleBoard.o (.text.__NVIC_SetPriority)
-                  0000b7f4    00000084     console_main.o (.text.utendo_run)
-                  0000b878    00000082     fixmath.o (.text.fx_dist)
-                  0000b8fa    00000082     racer.o (.text.hits_wall)
-                  0000b97c    00000082     racer.o (.text.overlap)
-                  0000b9fe    00000002     --HOLE-- [fill = 0]
-                  0000ba00    00000080     SPI.o (.text.SPI0_Init)
-                  0000ba80    00000080     ConsoleBoard.o (.text.sfx_start_step)
-                  0000bb00    0000007c     ControllerReceiver.o (.text.ctrl_packet_crc8)
-                  0000bb7c    0000007c     gfx.o (.text.gfx_shade)
-                  0000bbf8    0000007c     racer.o (.text.minimap)
-                  0000bc74    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  0000bcf0    00000078     ControllerReceiver.o (.text.UART1_IRQHandler)
-                  0000bd68    00000078     game.o (.text.door_at)
-                  0000bde0    00000078     gfx.o (.text.font_glyph)
-                  0000be58    00000076     game.o (.text.blocks_move)
-                  0000bece    00000076     game.o (.text.blocks_sight)
-                  0000bf44    00000076     ConsoleBoard.o (.text.read_controllers)
-                  0000bfba    00000072     gfx.o (.text.gfx_frame)
-                  0000c02c    00000070     ConsoleBoard.o (.text.axis)
-                  0000c09c    00000070     hal_ra8875.o (.text.hal_ra8875_reads_ok)
-                  0000c10c    0000006a     ScreenDriver.o (.text.MemoryWrite_Position)
-                  0000c176    00000002     --HOLE-- [fill = 0]
-                  0000c178    00000068     console.o (.text.launch)
-                  0000c1e0    00000066     render.o (.text.project_point)
-                  0000c246    00000002     --HOLE-- [fill = 0]
-                  0000c248    00000064     render.o (.text.dt_render)
-                  0000c2ac    00000064     console.o (.text.hint)
-                  0000c310    00000064     pong.o (.text.point)
-                  0000c374    00000064     ConsoleBoard.o (.text.raw_system_buttons)
-                  0000c3d8    00000064     game.o (.text.start_deathmatch)
-                  0000c43c    00000062     racer.o (.text.big_message)
-                  0000c49e    00000002     --HOLE-- [fill = 0]
-                  0000c4a0    00000060     pong.o (.text.draw_score)
-                  0000c500    00000060     game.o (.text.dt_resume)
-                  0000c560    0000005c     racer.o (.text.add_damage)
-                  0000c5bc    0000005c     ConsoleBoard.o (.text.debounce_system_buttons)
-                  0000c618    0000005c     pong.o (.text.new_match)
-                  0000c674    0000005c     hal_ra8875.o (.text.put_pixel)
-                  0000c6d0    0000005a     pong.o (.text.move_human)
-                  0000c72a    0000005a     game.o (.text.try_move)
-                  0000c784    00000058     game.o (.text.toward)
-                  0000c7dc    00000056     libclang_rt.builtins.a : aeabi_idivmod.S.obj (.text)
-                  0000c832    00000002     --HOLE-- [fill = 0]
-                  0000c834    00000054     ScreenDriver.o (.text.Chk_Busy)
-                  0000c888    00000054     console.o (.text.console_init)
-                  0000c8dc    00000054     racer.o (.text.racer_init)
-                  0000c930    00000054     hal_ra8875.o (.text.reg)
-                  0000c984    00000052     render.o (.text.same_text)
-                  0000c9d6    00000002     --HOLE-- [fill = 0]
-                  0000c9d8    00000050     pong.o (.text.hits)
-                  0000ca28    00000050     console.o (.text.pill)
-                  0000ca78    0000004c     game.o (.text.reset_player)
-                  0000cac4    0000004c     game.o (.text.start_level)
-                  0000cb10    0000004a     render.o (.text.same_column)
-                  0000cb5a    0000004a     render.o (.text.wall_x)
-                  0000cba4    00000048     racer.o (.text.near_wp)
-                  0000cbec    00000048     pong.o (.text.serve)
-                  0000cc34    00000046     gfx.o (.text.gfx_text_w)
-                  0000cc7a    00000002     --HOLE-- [fill = 0]
-                  0000cc7c    00000044     DAC.o (.text.DAC_Out)
-                  0000ccc0    00000044     SPI.o (.text.SPI0_OutIn)
-                  0000cd04    00000044     racer.o (.text.car_name)
-                  0000cd48    00000044     game.o (.text.dt_init)
-                  0000cd8c    00000040     game.o (.text.add_spawn)
-                  0000cdcc    00000040     game.o (.text.open_door)
-                  0000ce0c    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
-                  0000ce4c    0000003e     gfx.o (.text.gfx_text_center)
-                  0000ce8a    0000003e     gfx.o (.text.gfx_text_shadow)
-                  0000cec8    0000003c     ScreenDriver.o (.text.Text_Background_Color1)
-                  0000cf04    0000003c     racer.o (.text.surface_px)
-                  0000cf40    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  0000cf7c    0000003a     pong.o (.text.clamp32)
-                  0000cfb6    0000003a     racer.o (.text.clamp32)
-                  0000cff0    0000003a     pong.o (.text.text_box)
-                  0000d02a    00000002     --HOLE-- [fill = 0]
-                  0000d02c    00000038     gfx.o (.text.gfx_flush)
-                  0000d064    00000034     Clock.o (.text.Clock_Delay1ms)
-                  0000d098    00000034     SPI.o (.text.SPI0_SetFast)
-                  0000d0cc    00000034     ConsoleBoard.o (.text.hal_set_volume)
-                  0000d100    00000034     main.o (.text.main)
-                  0000d134    00000034     pong.o (.text.pong_init)
-                  0000d168    00000034     racer.o (.text.start_race)
-                  0000d19c    00000032     pong.o (.text.fill)
-                  0000d1ce    00000032     game.o (.text.make_puff)
-                  0000d200    00000032     pong.o (.text.paddle_box)
-                  0000d232    00000002     --HOLE-- [fill = 0]
-                  0000d234    00000030     ControllerReceiver.o (.text.ControllerReceiver_State)
-                  0000d264    00000030     render.o (.text.fade)
-                  0000d294    00000030     gfx.o (.text.gfx_put_str)
-                  0000d2c4    00000030     game.o (.text.rnd)
-                  0000d2f4    0000002e     ScreenDriver.o (.text.PLL_ini)
-                  0000d322    00000002     --HOLE-- [fill = 0]
-                  0000d324    0000002c     Sound.o (.text.Sound_Init)
-                  0000d350    0000002c     ConsoleBoard.o (.text.hal_sound)
-                  0000d37c    0000002c     racer.o (.text.is_road)
-                  0000d3a8    0000002c     pong.o (.text.prng)
-                  0000d3d4    00000028     pong.o (.text.right_label)
-                  0000d3fc    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
-                  0000d424    00000026     pong.o (.text.box)
-                  0000d44a    00000026     racer.o (.text.car_box)
-                  0000d470    00000026     gfx.o (.text.isqrt)
-                  0000d496    00000002     --HOLE-- [fill = 0]
-                  0000d498    00000024     console.o (.text.go_home)
-                  0000d4bc    00000022     ScreenDriver.o (.text.Write_Dir)
-                  0000d4de    00000020     ScreenDriver.o (.text.LCD_readReg)
-                  0000d4fe    00000002     --HOLE-- [fill = 0]
-                  0000d500    00000020     ScreenDriver.o (.text.SPI0_Flush)
-                  0000d520    00000020     racer.o (.text.drivable)
-                  0000d540    00000020     hal_ra8875.o (.text.hal_frame_end)
-                  0000d560    00000020     game.o (.text.iabs32)
-                  0000d580    00000020     racer.o (.text.iabs32)
-                  0000d5a0    00000020     render.o (.text.iabs32)
-                  0000d5c0    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
-                  0000d5dc    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
-                  0000d5f8    0000001c     hal_ra8875.o (.text.hal_frame_begin)
-                  0000d614    0000001c     pong.o (.text.hint_box)
-                  0000d630    0000001c     racer.o (.text.racer_repaint)
-                  0000d64c    0000001a     ScreenDriver.o (.text.LCD_CmdWrite)
-                  0000d666    00000002     --HOLE-- [fill = 0]
-                  0000d668    0000001a     libclang_rt.builtins.a : aeabi_memset.S.obj (.text)
-                  0000d682    00000018     pong.o (.text.ball_box)
-                  0000d69a    00000018     racer.o (.text.tile_at)
-                  0000d6b2    00000002     --HOLE-- [fill = 0]
-                  0000d6b4    00000018     racer.o (.text.trk)
-                  0000d6cc    00000016     fixmath.o (.text.fx_cos)
-                  0000d6e2    00000014     ScreenDriver.o (.text.LCD_DataWrite)
-                  0000d6f6    00000014     ScreenDriver.o (.text.SPI0_Out)
-                  0000d70a    00000002     --HOLE-- [fill = 0]
-                  0000d70c    00000014     Sound.o (.text.TIMG12_IRQHandler)
-                  0000d720    00000014     pong.o (.text.pong_resume)
-                  0000d734    00000014     racer.o (.text.racer_resume)
-                  0000d748    00000012     racer.o (.text.car_dir)
-                  0000d75a    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
-                  0000d76c    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
-                  0000d77e    00000010     Clock.o (.text.Clock_Delay)
-                  0000d78e    00000002     --HOLE-- [fill = 0]
-                  0000d790    00000010     pong.o (.text.pong_repaint)
-                  0000d7a0    00000010     libc.a : copy_zero_init.c.obj (.text:decompress:ZI)
-                  0000d7b0    0000000e     ControllerReceiver.o (.text.controller_packet_stream_init)
-                  0000d7be    0000000e     libc.a : memset16.S.obj (.text:TI_memset_small)
-                  0000d7cc    0000000c     Clock.o (.text.Clock_Freq)
-                  0000d7d8    0000000c     ConsoleBoard.o (.text.ConsoleBoard_Millis)
-                  0000d7e4    0000000c     ScreenDriver.o (.text.LCD_DataRead)
-                  0000d7f0    0000000c     ScreenDriver.o (.text.LCD_StatusRead)
-                  0000d7fc    0000000c     console.o (.text.console_volume)
-                  0000d808    0000000c     ctest.o (.text.ct_repaint)
-                  0000d814    0000000c     game.o (.text.dt_repaint)
-                  0000d820    0000000c     ConsoleBoard.o (.text.read_system_buttons)
-                  0000d82c    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
-                  0000d834    00000006     libc.a : exit.c.obj (.text:abort)
-                  0000d83a    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
-                  0000d83e    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
-                  0000d842    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
-                  0000d846    00000002     --HOLE-- [fill = 0]
+                  00004200    0000023c     game.o (.text.load_level)
+                  0000443c    00000226     pong.o (.text.subtract)
+                  00004662    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  00004664    00000224     pong.o (.text.pong_tick)
+                  00004888    0000021c     ctest.o (.text.ct_icon)
+                  00004aa4    00000210     pong.o (.text.repair)
+                  00004cb4    00000200     pong.o (.text.pong_icon)
+                  00004eb4    00000200     render.o (.text.slab_details)
+                  000050b4    000001fc     racer.o (.text.draw_results)
+                  000052b0    000001fc     game.o (.text.dt_tick)
+                  000054ac    000001e4     racer.o (.text.cpu_input)
+                  00005690    000001e0     racer.o (.text.racer_icon)
+                  00005870    000001ba     pong.o (.text.retext)
+                  00005a2a    00000002     --HOLE-- [fill = 0]
+                  00005a2c    000001b4     pong.o (.text.draw_all)
+                  00005be0    00000194     racer.o (.text.car_vs_car)
+                  00005d74    0000018a     pong.o (.text.text_clipped)
+                  00005efe    00000002     --HOLE-- [fill = 0]
+                  00005f00    00000184     render.o (.text.draw_hud)
+                  00006084    00000184     game.o (.text.map_tile)
+                  00006208    00000178     render.o (.text.draw_tower)
+                  00006380    00000174     render.o (.text.dt_icon)
+                  000064f4    00000170     render.o (.text.draw_floor_ceiling)
+                  00006664    00000170     game.o (.text.explode)
+                  000067d4    00000170     game.o (.text.fireball_tick)
+                  00006944    00000168     game.o (.text.play_tick)
+                  00006aac    00000160     racer.o (.text.car_color)
+                  00006c0c    0000015c     racer.o (.text.restore_box)
+                  00006d68    00000150     hal_ra8875.o (.text.hal_fill_rect)
+                  00006eb8    00000144     game.o (.text.pickups)
+                  00006ffc    0000013c     game.o (.text.respawn_player)
+                  00007138    00000138     ctest.o (.text.ct_render)
+                  00007270    00000138     game.o (.text.door_occupied)
+                  000073a8    00000138     render.o (.text.render_menu)
+                  000074e0    00000132     gfx.o (.text.gfx_text)
+                  00007612    00000002     --HOLE-- [fill = 0]
+                  00007614    00000130     racer.o (.text.advance)
+                  00007744    0000012c     racer.o (.text.hud_field)
+                  00007870    00000128     racer.o (.text.draw_hud)
+                  00007998    00000126     pong.o (.text.fill_clipped)
+                  00007abe    00000002     --HOLE-- [fill = 0]
+                  00007ac0    00000124     render.o (.text.render_leveldone)
+                  00007be4    00000122     gfx.o (.text.gfx_round_rect)
+                  00007d06    0000011e     render.o (.text.draw_weapon)
+                  00007e24    00000114     console.o (.text.draw_home_static)
+                  00007f38    00000108     render.o (.text.draw_bitmap)
+                  00008040    00000106     render.o (.text.sprite_strip)
+                  00008146    00000002     --HOLE-- [fill = 0]
+                  00008148    00000100     UARTbusywait.o (.text.UART1_Init)
+                  00008248    000000fc     game.o (.text.doors_tick)
+                  00008344    000000fc     render.o (.text.flat_sprite)
+                  00008440    000000fa     pong.o (.text.text_lit)
+                  0000853a    00000002     --HOLE-- [fill = 0]
+                  0000853c    000000f8     ControllerReceiver.o (.text.ControllerReceiver_Poll)
+                  00008634    000000f0     ScreenDriver.o (.text.Draw_RLEImage)
+                  00008724    000000f0     ctest.o (.text.ct_tick)
+                  00008814    000000ec     racer.o (.text.pad_input)
+                  00008900    000000ea     ScreenDriver.o (.text.LCD_Initial)
+                  000089ea    00000002     --HOLE-- [fill = 0]
+                  000089ec    000000e8     Sound.o (.text.TIMG7_IRQHandler)
+                  00008ad4    000000e0     game.o (.text.hurt_player)
+                  00008bb4    000000e0     game.o (.text.use)
+                  00008c94    000000dc     racer.o (.text.angle_of)
+                  00008d70    000000dc     pong.o (.text.bounce)
+                  00008e4c    000000dc     pong.o (.text.draw_panel)
+                  00008f28    000000dc     racer.o (.text.passed)
+                  00009004    000000d8     game.o (.text.menu_tick)
+                  000090dc    000000d4     ctest.o (.text.panel_static)
+                  000091b0    000000d4     render.o (.text.render_intro)
+                  00009284    000000d0     Sound.o (.text.TIMG0_IRQHandler)
+                  00009354    000000d0     game.o (.text.hurt_ent)
+                  00009424    000000ce     render.o (.text.vrect)
+                  000094f2    00000002     --HOLE-- [fill = 0]
+                  000094f4    000000cc     hal_ra8875.o (.text.hal_ra8875_init)
+                  000095c0    000000ca     ScreenDriver.o (.text.Active_Window)
+                  0000968a    00000002     --HOLE-- [fill = 0]
+                  0000968c    000000c8     render.o (.text.render_dmover)
+                  00009754    000000c8     ScreenDriver.o (.text.screenDriverInit)
+                  0000981c    000000c4     render.o (.text.render_play)
+                  000098e0    000000c4     game.o (.text.thing_blocks)
+                  000099a4    000000c0     ControllerReceiver.o (.text.ControllerReceiver_Init)
+                  00009a64    000000c0     console.o (.text.draw_volume_bars)
+                  00009b24    000000c0     game.o (.text.spawn)
+                  00009be4    000000be     gfx.o (.text.gfx_circle)
+                  00009ca2    00000002     --HOLE-- [fill = 0]
+                  00009ca4    000000b8     Clock.o (.text.Clock_Init)
+                  00009d5c    000000b8     ConsoleBoard.o (.text.ConsoleBoard_Init)
+                  00009e14    000000b8     game.o (.text.los)
+                  00009ecc    000000b8     hal_ra8875.o (.text.wait_draw)
+                  00009f84    000000b4     ConsoleBoard.o (.text.SysTick_Handler)
+                  0000a038    000000ae     racer.o (.text.tile_of)
+                  0000a0e6    00000002     --HOLE-- [fill = 0]
+                  0000a0e8    000000ac     art.o (.text.pal_color)
+                  0000a194    000000ac     game.o (.text.player_move)
+                  0000a240    000000ac     ConsoleBoard.o (.text.to_pad)
+                  0000a2ec    000000a8     Timer.o (.text.TimerG7_IntArm)
+                  0000a394    000000a8     ControllerReceiver.o (.text.controller_packet_stream_push)
+                  0000a43c    000000a8     console.o (.text.draw_frames)
+                  0000a4e4    000000a8     render.o (.text.slab_setup)
+                  0000a58c    000000a8     main.o (.text.startUpSequence)
+                  0000a634    000000a4     Timer.o (.text.TimerG0_IntArm)
+                  0000a6d8    000000a4     console.o (.text.console_render)
+                  0000a77c    000000a4     ControllerReceiver.o (.text.ctrl_unpack)
+                  0000a820    000000a4     gfx.o (.text.gfx_put_int)
+                  0000a8c4    000000a4     racer.o (.text.place_cars)
+                  0000a968    000000a0     render.o (.text.add_vis)
+                  0000aa08    0000009e     pong.o (.text.overlap)
+                  0000aaa6    0000009e     racer.o (.text.put_time)
+                  0000ab44    0000009c     DAC.o (.text.DAC_Init)
+                  0000abe0    0000009c     pong.o (.text.move_cpu)
+                  0000ac7c    0000009c     game.o (.text.nearest_player)
+                  0000ad18    00000098     gfx.o (.text.gfx_rect)
+                  0000adb0    00000094     game.o (.text.shoot_fireball)
+                  0000ae44    00000090     console.o (.text.draw_volume_overlay)
+                  0000aed4    00000090     gfx.o (.text.gfx_emit)
+                  0000af64    00000090     racer.o (.text.laps)
+                  0000aff4    00000090     render.o (.text.render_victory)
+                  0000b084    0000008c     ctest.o (.text.ct_init)
+                  0000b110    0000008c     fixmath.o (.text.fx_sin)
+                  0000b19c    00000086     game.o (.text.blocked)
+                  0000b222    00000002     --HOLE-- [fill = 0]
+                  0000b224    00000084     ConsoleBoard.o (.text.__NVIC_SetPriority)
+                  0000b2a8    00000084     console_main.o (.text.utendo_run)
+                  0000b32c    00000082     fixmath.o (.text.fx_dist)
+                  0000b3ae    00000082     racer.o (.text.hits_wall)
+                  0000b430    00000082     racer.o (.text.overlap)
+                  0000b4b2    00000002     --HOLE-- [fill = 0]
+                  0000b4b4    00000080     SPI.o (.text.SPI0_Init)
+                  0000b534    00000080     ConsoleBoard.o (.text.sfx_start_step)
+                  0000b5b4    0000007c     ControllerReceiver.o (.text.ctrl_packet_crc8)
+                  0000b630    0000007c     console.o (.text.draw_home_text)
+                  0000b6ac    0000007c     gfx.o (.text.gfx_shade)
+                  0000b728    0000007c     racer.o (.text.minimap)
+                  0000b7a4    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  0000b820    00000078     ControllerReceiver.o (.text.UART1_IRQHandler)
+                  0000b898    00000078     game.o (.text.door_at)
+                  0000b910    00000078     gfx.o (.text.font_glyph)
+                  0000b988    00000076     game.o (.text.blocks_move)
+                  0000b9fe    00000076     game.o (.text.blocks_sight)
+                  0000ba74    00000076     ConsoleBoard.o (.text.read_controllers)
+                  0000baea    00000072     gfx.o (.text.gfx_frame)
+                  0000bb5c    00000070     ConsoleBoard.o (.text.axis)
+                  0000bbcc    00000070     hal_ra8875.o (.text.hal_ra8875_reads_ok)
+                  0000bc3c    0000006a     ScreenDriver.o (.text.MemoryWrite_Position)
+                  0000bca6    00000002     --HOLE-- [fill = 0]
+                  0000bca8    00000068     console.o (.text.launch)
+                  0000bd10    00000066     render.o (.text.project_point)
+                  0000bd76    00000002     --HOLE-- [fill = 0]
+                  0000bd78    00000064     render.o (.text.dt_render)
+                  0000bddc    00000064     pong.o (.text.point)
+                  0000be40    00000064     ConsoleBoard.o (.text.raw_system_buttons)
+                  0000bea4    00000064     game.o (.text.start_deathmatch)
+                  0000bf08    00000062     racer.o (.text.big_message)
+                  0000bf6a    00000002     --HOLE-- [fill = 0]
+                  0000bf6c    00000060     pong.o (.text.draw_score)
+                  0000bfcc    00000060     game.o (.text.dt_resume)
+                  0000c02c    0000005c     racer.o (.text.add_damage)
+                  0000c088    0000005c     ConsoleBoard.o (.text.debounce_system_buttons)
+                  0000c0e4    0000005c     pong.o (.text.new_match)
+                  0000c140    0000005c     hal_ra8875.o (.text.put_pixel)
+                  0000c19c    0000005a     pong.o (.text.move_human)
+                  0000c1f6    0000005a     game.o (.text.try_move)
+                  0000c250    00000058     game.o (.text.toward)
+                  0000c2a8    00000056     libclang_rt.builtins.a : aeabi_idivmod.S.obj (.text)
+                  0000c2fe    00000002     --HOLE-- [fill = 0]
+                  0000c300    00000054     ScreenDriver.o (.text.Chk_Busy)
+                  0000c354    00000054     console.o (.text.console_init)
+                  0000c3a8    00000054     racer.o (.text.racer_init)
+                  0000c3fc    00000054     hal_ra8875.o (.text.reg)
+                  0000c450    00000052     render.o (.text.same_text)
+                  0000c4a2    00000002     --HOLE-- [fill = 0]
+                  0000c4a4    00000050     pong.o (.text.hits)
+                  0000c4f4    0000004c     game.o (.text.reset_player)
+                  0000c540    0000004c     game.o (.text.start_level)
+                  0000c58c    0000004a     render.o (.text.same_column)
+                  0000c5d6    0000004a     render.o (.text.wall_x)
+                  0000c620    00000048     racer.o (.text.near_wp)
+                  0000c668    00000048     pong.o (.text.serve)
+                  0000c6b0    00000046     gfx.o (.text.gfx_text_w)
+                  0000c6f6    00000002     --HOLE-- [fill = 0]
+                  0000c6f8    00000044     DAC.o (.text.DAC_Out)
+                  0000c73c    00000044     SPI.o (.text.SPI0_OutIn)
+                  0000c780    00000044     racer.o (.text.car_name)
+                  0000c7c4    00000044     game.o (.text.dt_init)
+                  0000c808    00000040     game.o (.text.add_spawn)
+                  0000c848    00000040     game.o (.text.open_door)
+                  0000c888    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
+                  0000c8c8    0000003e     gfx.o (.text.gfx_text_center)
+                  0000c906    0000003e     gfx.o (.text.gfx_text_shadow)
+                  0000c944    0000003c     ScreenDriver.o (.text.Text_Background_Color1)
+                  0000c980    0000003c     racer.o (.text.surface_px)
+                  0000c9bc    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  0000c9f8    0000003a     pong.o (.text.clamp32)
+                  0000ca32    0000003a     racer.o (.text.clamp32)
+                  0000ca6c    0000003a     pong.o (.text.text_box)
+                  0000caa6    00000002     --HOLE-- [fill = 0]
+                  0000caa8    00000038     gfx.o (.text.gfx_flush)
+                  0000cae0    00000034     Clock.o (.text.Clock_Delay1ms)
+                  0000cb14    00000034     SPI.o (.text.SPI0_SetFast)
+                  0000cb48    00000034     ConsoleBoard.o (.text.hal_set_volume)
+                  0000cb7c    00000034     main.o (.text.main)
+                  0000cbb0    00000034     pong.o (.text.pong_init)
+                  0000cbe4    00000034     racer.o (.text.start_race)
+                  0000cc18    00000032     pong.o (.text.fill)
+                  0000cc4a    00000032     game.o (.text.make_puff)
+                  0000cc7c    00000032     pong.o (.text.paddle_box)
+                  0000ccae    00000002     --HOLE-- [fill = 0]
+                  0000ccb0    00000030     ControllerReceiver.o (.text.ControllerReceiver_State)
+                  0000cce0    00000030     render.o (.text.fade)
+                  0000cd10    00000030     gfx.o (.text.gfx_put_str)
+                  0000cd40    00000030     game.o (.text.rnd)
+                  0000cd70    0000002e     ScreenDriver.o (.text.PLL_ini)
+                  0000cd9e    00000002     --HOLE-- [fill = 0]
+                  0000cda0    0000002c     Sound.o (.text.Sound_Init)
+                  0000cdcc    0000002c     ConsoleBoard.o (.text.hal_sound)
+                  0000cdf8    0000002c     racer.o (.text.is_road)
+                  0000ce24    0000002c     pong.o (.text.prng)
+                  0000ce50    00000028     pong.o (.text.right_label)
+                  0000ce78    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  0000cea0    00000026     pong.o (.text.box)
+                  0000cec6    00000026     racer.o (.text.car_box)
+                  0000ceec    00000026     gfx.o (.text.isqrt)
+                  0000cf12    00000002     --HOLE-- [fill = 0]
+                  0000cf14    00000024     console.o (.text.go_home)
+                  0000cf38    00000022     ScreenDriver.o (.text.Write_Dir)
+                  0000cf5a    00000020     ScreenDriver.o (.text.LCD_readReg)
+                  0000cf7a    00000002     --HOLE-- [fill = 0]
+                  0000cf7c    00000020     ScreenDriver.o (.text.SPI0_Flush)
+                  0000cf9c    00000020     racer.o (.text.drivable)
+                  0000cfbc    00000020     hal_ra8875.o (.text.hal_frame_end)
+                  0000cfdc    00000020     game.o (.text.iabs32)
+                  0000cffc    00000020     racer.o (.text.iabs32)
+                  0000d01c    00000020     render.o (.text.iabs32)
+                  0000d03c    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  0000d058    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  0000d074    0000001c     hal_ra8875.o (.text.hal_frame_begin)
+                  0000d090    0000001c     pong.o (.text.hint_box)
+                  0000d0ac    0000001c     racer.o (.text.racer_repaint)
+                  0000d0c8    0000001a     ScreenDriver.o (.text.LCD_CmdWrite)
+                  0000d0e2    00000002     --HOLE-- [fill = 0]
+                  0000d0e4    0000001a     libclang_rt.builtins.a : aeabi_memset.S.obj (.text)
+                  0000d0fe    00000018     pong.o (.text.ball_box)
+                  0000d116    00000018     racer.o (.text.tile_at)
+                  0000d12e    00000002     --HOLE-- [fill = 0]
+                  0000d130    00000018     racer.o (.text.trk)
+                  0000d148    00000016     fixmath.o (.text.fx_cos)
+                  0000d15e    00000014     ScreenDriver.o (.text.LCD_DataWrite)
+                  0000d172    00000014     ScreenDriver.o (.text.SPI0_Out)
+                  0000d186    00000002     --HOLE-- [fill = 0]
+                  0000d188    00000014     Sound.o (.text.TIMG12_IRQHandler)
+                  0000d19c    00000014     pong.o (.text.pong_resume)
+                  0000d1b0    00000014     racer.o (.text.racer_resume)
+                  0000d1c4    00000012     racer.o (.text.car_dir)
+                  0000d1d6    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
+                  0000d1e8    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  0000d1fa    00000010     Clock.o (.text.Clock_Delay)
+                  0000d20a    00000002     --HOLE-- [fill = 0]
+                  0000d20c    00000010     pong.o (.text.pong_repaint)
+                  0000d21c    00000010     libc.a : copy_zero_init.c.obj (.text:decompress:ZI)
+                  0000d22c    0000000e     ControllerReceiver.o (.text.controller_packet_stream_init)
+                  0000d23a    0000000e     libc.a : memset16.S.obj (.text:TI_memset_small)
+                  0000d248    0000000c     Clock.o (.text.Clock_Freq)
+                  0000d254    0000000c     ConsoleBoard.o (.text.ConsoleBoard_Millis)
+                  0000d260    0000000c     ScreenDriver.o (.text.LCD_DataRead)
+                  0000d26c    0000000c     ScreenDriver.o (.text.LCD_StatusRead)
+                  0000d278    0000000c     console.o (.text.console_volume)
+                  0000d284    0000000c     ctest.o (.text.ct_repaint)
+                  0000d290    0000000c     game.o (.text.dt_repaint)
+                  0000d29c    0000000c     ConsoleBoard.o (.text.read_system_buttons)
+                  0000d2a8    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  0000d2b0    00000006     libc.a : exit.c.obj (.text:abort)
+                  0000d2b6    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  0000d2ba    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  0000d2be    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  0000d2c2    00000006     --HOLE-- [fill = 0]
 
-.cinit     0    00018a20    00000038     
-                  00018a20    0000000e     (.cinit..data.load) [load image, compression = lzss]
-                  00018a2e    00000002     --HOLE-- [fill = 0]
-                  00018a30    0000000c     (__TI_handler_table)
-                  00018a3c    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  00018a44    00000010     (__TI_cinit_table)
-                  00018a54    00000004     --HOLE-- [fill = 0]
+.cinit     0    000163e8    00000038     
+                  000163e8    0000000e     (.cinit..data.load) [load image, compression = lzss]
+                  000163f6    00000002     --HOLE-- [fill = 0]
+                  000163f8    0000000c     (__TI_handler_table)
+                  00016404    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  0001640c    00000010     (__TI_cinit_table)
+                  0001641c    00000004     --HOLE-- [fill = 0]
 
-.rodata    0    0000d848    0000b1d8     
-                  0000d848    0000404a     main.o (.rodata.companylogoRLE)
-                  00011892    00002064     main.o (.rodata.mainscreenRLE)
-                  000138f6    00001719     main.o (.rodata.utendoswitchRLE)
-                  0001500f    00000001     levels.o (.rodata.NUM_LEVELS)
-                  00015010    00000802     sintab.o (.rodata.SIN_Q14)
-                  00015812    00000222     gfx.o (.rodata.FONT)
-                  00015a34    00000200     Sound.o (.rodata.stepTable)
-                  00015c34    00000150     ConsoleBoard.o (.rodata.SFX_STEPS)
-                  00015d84    00000110     art.o (.rodata.AMMO)
-                  00015e94    00000110     art.o (.rodata.BARREL)
-                  00015fa4    00000110     racer.o (.rodata.CAR)
-                  000160b4    00000110     art.o (.rodata.DEMON_A)
-                  000161c4    00000110     art.o (.rodata.DEMON_ATK)
-                  000162d4    00000110     art.o (.rodata.DEMON_B)
-                  000163e4    00000110     art.o (.rodata.DEMON_DEAD)
-                  000164f4    00000110     art.o (.rodata.EXPLODE)
-                  00016604    00000110     art.o (.rodata.FIREBALL)
-                  00016714    00000110     art.o (.rodata.FLASH)
-                  00016824    00000110     art.o (.rodata.GUN)
-                  00016934    00000110     art.o (.rodata.HEALTH)
-                  00016a44    00000110     art.o (.rodata.IMP_A)
-                  00016b54    00000110     art.o (.rodata.IMP_ATK)
-                  00016c64    00000110     art.o (.rodata.IMP_B)
-                  00016d74    00000110     art.o (.rodata.IMP_DEAD)
-                  00016e84    00000110     art.o (.rodata.MARINE_A)
-                  00016f94    00000110     art.o (.rodata.MARINE_B)
-                  000170a4    00000110     art.o (.rodata.MARINE_DEAD)
-                  000171b4    0000008c     main.o (.rodata.voice0)
-                  00017240    0000008c     main.o (.rodata.voice1)
-                  000172cc    0000008c     main.o (.rodata.voice2)
-                  00017358    00000074     art.o (.rodata.PAL)
-                  000173cc    00000058     levels.o (.rodata.L3_OBSERVATION_DECK)
-                  00017424    0000004f     gfx.o (.rodata.FONT_CHARS)
-                  00017473    00000001     tracks.o (.rodata.NUM_TRACKS)
-                  00017474    0000004c     levels.o (.rodata.L2_TOWER_LOBBY)
-                  000174c0    00000048     levels.o (.rodata.DM_ARENA_ROWS)
-                  00017508    00000048     levels.o (.rodata.L1_MAIN_MALL)
-                  00017550    00000048     art.o (.rodata.SPRITES)
-                  00017598    00000048     tracks.o (.rodata.TRACKS)
-                  000175e0    00000044     tracks.o (.rodata.T1_WP)
-                  00017624    00000044     racer.o (.rodata.str1.15501384664908931772.1)
-                  00017668    00000040     tracks.o (.rodata.T0_ROWS)
-                  000176a8    00000040     tracks.o (.rodata.T1_ROWS)
-                  000176e8    00000040     tracks.o (.rodata.T2_ROWS)
-                  00017728    00000040     tracks.o (.rodata.T2_WP)
-                  00017768    00000040     Sound.o (.rodata.sineLookupTable)
-                  000177a8    0000003c     pong.o (.rodata.str1.6204803660545918074.1)
-                  000177e4    00000034     ctest.o (.rodata.str1.18373245858865532300.1)
-                  00017818    00000031     ctest.o (.rodata.str1.15476087002797306359.1)
-                  00017849    00000003     racer.o (.rodata.str1.10736690297246753871.1)
-                  0001784c    00000030     levels.o (.rodata.LEVELS)
-                  0001787c    00000030     tracks.o (.rodata.T0_WP)
-                  000178ac    00000021     racer.o (.rodata.str1.4533691093537912405.1)
-                  000178cd    00000003     racer.o (.rodata.str1.11413529099316760616.1)
-                  000178d0    00000020     ctest.o (.rodata.app_ctest)
-                  000178f0    00000020     game.o (.rodata.app_demontower)
-                  00017910    00000020     pong.o (.rodata.app_pong)
-                  00017930    00000020     racer.o (.rodata.app_racer)
-                  00017950    00000020     game.o (.rodata.str1.9707769887897754995.1)
-                  00017970    0000001f     tracks.o (.rodata.str1.10968801579424402843.1)
-                  0001798f    0000001f     tracks.o (.rodata.str1.1124629934480114992.1)
-                  000179ae    0000001f     tracks.o (.rodata.str1.11320075224110858454.1)
-                  000179cd    0000001f     tracks.o (.rodata.str1.11415564436857101305.1)
-                  000179ec    0000001f     tracks.o (.rodata.str1.11556989777839106429.1)
-                  00017a0b    0000001f     tracks.o (.rodata.str1.1194663978870801791.1)
-                  00017a2a    0000001f     tracks.o (.rodata.str1.12744305314100595764.1)
-                  00017a49    0000001f     tracks.o (.rodata.str1.13038826597421838555.1)
-                  00017a68    0000001f     tracks.o (.rodata.str1.13583322897898719992.1)
-                  00017a87    0000001f     tracks.o (.rodata.str1.13775846049118244228.1)
-                  00017aa6    0000001f     tracks.o (.rodata.str1.1405385791885673912.1)
-                  00017ac5    0000001f     tracks.o (.rodata.str1.14227145559765713720.1)
-                  00017ae4    0000001f     tracks.o (.rodata.str1.14277041759651800379.1)
-                  00017b03    0000001f     tracks.o (.rodata.str1.15142485127978356961.1)
-                  00017b22    0000001f     tracks.o (.rodata.str1.1631205714484134270.1)
-                  00017b41    0000001f     tracks.o (.rodata.str1.16574056428894842978.1)
-                  00017b60    0000001f     tracks.o (.rodata.str1.16832216164311280893.1)
-                  00017b7f    0000001f     tracks.o (.rodata.str1.17041537946706978559.1)
-                  00017b9e    0000001f     tracks.o (.rodata.str1.1844266961186221299.1)
-                  00017bbd    0000001f     tracks.o (.rodata.str1.2410064842444061687.1)
-                  00017bdc    0000001f     tracks.o (.rodata.str1.3085930540671884156.1)
-                  00017bfb    0000001f     tracks.o (.rodata.str1.3312349015624503675.1)
-                  00017c1a    0000001f     tracks.o (.rodata.str1.3845986419739112177.1)
-                  00017c39    0000001f     tracks.o (.rodata.str1.4388318720901430700.1)
-                  00017c58    0000001f     tracks.o (.rodata.str1.4435118941589001530.1)
-                  00017c77    0000001f     tracks.o (.rodata.str1.480563289869683058.1)
-                  00017c96    0000001f     tracks.o (.rodata.str1.5297337067127773837.1)
-                  00017cb5    0000001f     tracks.o (.rodata.str1.531031610863050977.1)
-                  00017cd4    0000001f     tracks.o (.rodata.str1.5416680081176080387.1)
-                  00017cf3    0000001f     tracks.o (.rodata.str1.5618729921179319550.1)
-                  00017d12    0000001f     tracks.o (.rodata.str1.7603023785504242131.1)
-                  00017d31    0000001f     tracks.o (.rodata.str1.8191470149829651529.1)
-                  00017d50    0000001f     tracks.o (.rodata.str1.8230248664527259643.1)
-                  00017d6f    0000001f     tracks.o (.rodata.str1.8756227038905065660.1)
-                  00017d8e    0000001f     tracks.o (.rodata.str1.9137710828218401221.1)
-                  00017dad    0000001f     tracks.o (.rodata.str1.914945948869394035.1)
-                  00017dcc    0000001f     tracks.o (.rodata.str1.9535242887620690788.1)
-                  00017deb    0000001f     tracks.o (.rodata.str1.9710118712721529488.1)
-                  00017e0a    0000001f     tracks.o (.rodata.str1.9943044404063813947.1)
-                  00017e29    0000001f     tracks.o (.rodata.str1.9967056185344239850.1)
-                  00017e48    0000001e     racer.o (.rodata.str1.11029526826371349129.1)
-                  00017e66    0000001d     levels.o (.rodata.str1.10604484623290194872.1)
-                  00017e83    0000001d     levels.o (.rodata.str1.1175161289990770703.1)
-                  00017ea0    0000001d     levels.o (.rodata.str1.12202189813504821417.1)
-                  00017ebd    0000001d     levels.o (.rodata.str1.1419930779902402285.1)
-                  00017eda    0000001d     levels.o (.rodata.str1.14662016086268024800.1)
-                  00017ef7    0000001d     levels.o (.rodata.str1.14871524410110650408.1)
-                  00017f14    0000001d     levels.o (.rodata.str1.16162739868806863256.1)
-                  00017f31    0000001d     levels.o (.rodata.str1.16431493352254012083.1)
-                  00017f4e    0000001d     levels.o (.rodata.str1.16708244880601207758.1)
-                  00017f6b    0000001d     levels.o (.rodata.str1.16998015986064845945.1)
-                  00017f88    0000001d     levels.o (.rodata.str1.239173396506721840.1)
-                  00017fa5    0000001d     racer.o (.rodata.str1.3525386840087111517.1)
-                  00017fc2    0000001d     levels.o (.rodata.str1.4046827030315279055.1)
-                  00017fdf    0000001d     levels.o (.rodata.str1.4537464711058444090.1)
-                  00017ffc    0000001d     levels.o (.rodata.str1.484314852113227934.1)
-                  00018019    0000001d     levels.o (.rodata.str1.5131571660656235249.1)
-                  00018036    0000001d     levels.o (.rodata.str1.5498263520270211450.1)
-                  00018053    0000001d     levels.o (.rodata.str1.5894463292884205171.1)
-                  00018070    0000001d     levels.o (.rodata.str1.6399217383795980919.1)
-                  0001808d    0000001d     levels.o (.rodata.str1.7627911365222935730.1)
-                  000180aa    0000001d     levels.o (.rodata.str1.8368713730133379581.1)
-                  000180c7    0000001d     levels.o (.rodata.str1.8601684476259820737.1)
-                  000180e4    0000001d     levels.o (.rodata.str1.9674200720115766460.1)
-                  00018101    0000001c     racer.o (.rodata.str1.2654063800373993521.1)
-                  0001811d    0000001c     render.o (.rodata.str1.5995783875008428810.1)
-                  00018139    0000001b     levels.o (.rodata.str1.12654474281936356104.1)
-                  00018154    0000001b     levels.o (.rodata.str1.13031152384383253945.1)
-                  0001816f    0000001b     levels.o (.rodata.str1.13701238370223258948.1)
-                  0001818a    0000001b     levels.o (.rodata.str1.14851584669611152928.1)
-                  000181a5    0000001b     levels.o (.rodata.str1.17754773869934486447.1)
-                  000181c0    0000001b     levels.o (.rodata.str1.17870128986264451237.1)
-                  000181db    0000001b     levels.o (.rodata.str1.1829295069495029913.1)
-                  000181f6    0000001b     levels.o (.rodata.str1.18330057762991989331.1)
-                  00018211    0000001b     levels.o (.rodata.str1.1948265090671064283.1)
-                  0001822c    0000001b     levels.o (.rodata.str1.2649332507534193892.1)
-                  00018247    0000001b     levels.o (.rodata.str1.3147908602137736248.1)
-                  00018262    0000001b     levels.o (.rodata.str1.4020889552741878949.1)
-                  0001827d    0000001b     levels.o (.rodata.str1.5137506187597147772.1)
-                  00018298    0000001b     levels.o (.rodata.str1.5597136319002972887.1)
-                  000182b3    0000001b     levels.o (.rodata.str1.85296796916492400.1)
-                  000182ce    0000001b     levels.o (.rodata.str1.9068239948380878069.1)
-                  000182e9    0000001b     levels.o (.rodata.str1.9134684889126689317.1)
-                  00018304    0000001b     levels.o (.rodata.str1.9187866774261655010.1)
-                  0001831f    0000001b     levels.o (.rodata.str1.9605224233567836355.1)
-                  0001833a    00000019     levels.o (.rodata.str1.10293169787739102432.1)
-                  00018353    00000019     levels.o (.rodata.str1.11736940691948704051.1)
-                  0001836c    00000019     levels.o (.rodata.str1.12363050067753601863.1)
-                  00018385    00000019     levels.o (.rodata.str1.14234644092365925172.1)
-                  0001839e    00000019     levels.o (.rodata.str1.14821074500617083832.1)
-                  000183b7    00000019     levels.o (.rodata.str1.14863421770748446830.1)
-                  000183d0    00000019     levels.o (.rodata.str1.15217880779010399760.1)
-                  000183e9    00000019     levels.o (.rodata.str1.2327047384475326002.1)
-                  00018402    00000019     levels.o (.rodata.str1.3168458043569186216.1)
-                  0001841b    00000019     levels.o (.rodata.str1.5320853058876876465.1)
-                  00018434    00000019     levels.o (.rodata.str1.5851244317967930933.1)
-                  0001844d    00000019     levels.o (.rodata.str1.7923162447771782711.1)
-                  00018466    00000019     levels.o (.rodata.str1.9416775243485329309.1)
-                  0001847f    00000019     levels.o (.rodata.str1.9508749201755337296.1)
-                  00018498    00000019     levels.o (.rodata.str1.9630063444287061794.1)
-                  000184b1    00000017     pong.o (.rodata.str1.10913387901490094861.1)
-                  000184c8    00000017     levels.o (.rodata.str1.11773202568254897190.1)
-                  000184df    00000017     levels.o (.rodata.str1.12228857199078608737.1)
-                  000184f6    00000017     levels.o (.rodata.str1.15652969237778017972.1)
-                  0001850d    00000017     levels.o (.rodata.str1.17197538252852056428.1)
-                  00018524    00000017     levels.o (.rodata.str1.17756188644495667496.1)
-                  0001853b    00000017     levels.o (.rodata.str1.18428350215410644718.1)
-                  00018552    00000017     levels.o (.rodata.str1.2667285231581919272.1)
-                  00018569    00000017     levels.o (.rodata.str1.3563590615339732182.1)
-                  00018580    00000017     levels.o (.rodata.str1.3687619755311680045.1)
-                  00018597    00000017     levels.o (.rodata.str1.5958834923564946969.1)
-                  000185ae    00000017     levels.o (.rodata.str1.7160231187757795503.1)
-                  000185c5    00000017     levels.o (.rodata.str1.7644211149326510982.1)
-                  000185dc    00000017     levels.o (.rodata.str1.88684354913347427.1)
-                  000185f3    00000016     racer.o (.rodata.str1.8648302702409355739.1)
-                  00018609    00000015     racer.o (.rodata.str1.6553696759293881155.1)
-                  0001861e    00000002     racer.o (.rodata.str1.10485026240331170525.1)
-                  00018620    00000014     ctest.o (.rodata.names)
-                  00018634    00000013     pong.o (.rodata.str1.9943124818177206704.1)
-                  00018647    00000012     racer.o (.rodata.str1.15197150592911557029.1)
-                  00018659    00000012     racer.o (.rodata.str1.16917202052993676687.1)
-                  0001866b    00000012     racer.o (.rodata.str1.9475072778717867455.1)
-                  0001867d    00000011     levels.o (.rodata.str1.13427782974065834888.1)
-                  0001868e    00000011     render.o (.rodata.str1.16012626073977489778.1)
-                  0001869f    00000011     racer.o (.rodata.str1.16379665301625826989.1)
-                  000186b0    00000010     console.o (.rodata.APPS)
-                  000186c0    00000010     levels.o (.rodata.DM_ARENA)
-                  000186d0    00000010     ctest.o (.rodata.str1.15586336017447242965.1)
-                  000186e0    00000010     ctest.o (.rodata.str1.3801690295649805702.1)
-                  000186f0    0000000f     racer.o (.rodata.str1.12368691313394642256.1)
-                  000186ff    0000000f     racer.o (.rodata.str1.15509253086229384129.1)
-                  0001870e    0000000f     render.o (.rodata.str1.9927238599811524714.1)
-                  0001871d    00000001     --HOLE-- [fill = 0]
-                  0001871e    0000000e     racer.o (.rodata.minimap.col)
-                  0001872c    0000000e     pong.o (.rodata.str1.10206493155024965404.1)
-                  0001873a    0000000e     render.o (.rodata.str1.10907787851560534626.1)
-                  00018748    0000000e     console.o (.rodata.str1.12825972154331145229.1)
-                  00018756    0000000e     render.o (.rodata.str1.15005658431302790405.1)
-                  00018764    0000000e     racer.o (.rodata.str1.15490006087479387330.1)
-                  00018772    0000000e     render.o (.rodata.str1.17877522844448608389.1)
-                  00018780    0000000e     pong.o (.rodata.str1.6584712985706952582.1)
-                  0001878e    0000000d     tracks.o (.rodata.str1.11600557299940040525.1)
-                  0001879b    0000000d     tracks.o (.rodata.str1.12401475021079008174.1)
-                  000187a8    0000000d     pong.o (.rodata.str1.14774931319970933370.1)
-                  000187b5    0000000d     console.o (.rodata.str1.2159152734296607562.1)
-                  000187c2    0000000d     ctest.o (.rodata.str1.3912413937393075267.1)
-                  000187cf    0000000d     racer.o (.rodata.str1.9980214582693910482.1)
-                  000187dc    0000000c     racer.o (.rodata.racer_render.num)
-                  000187e8    0000000c     render.o (.rodata.render_menu.sky)
-                  000187f4    0000000c     racer.o (.rodata.str1.11324215011125494719.1)
-                  00018800    0000000c     game.o (.rodata.str1.3989973381034227510.1)
-                  0001880c    0000000c     levels.o (.rodata.str1.6947885437743649581.1)
-                  00018818    0000000b     render.o (.rodata.str1.12783044210214699113.1)
-                  00018823    0000000b     racer.o (.rodata.str1.16555476043863005625.1)
-                  0001882e    0000000b     render.o (.rodata.str1.5891834381740957183.1)
-                  00018839    00000001     --HOLE-- [fill = 0]
-                  0001883a    0000000a     render.o (.rodata.draw_floor_ceiling.frac)
-                  00018844    0000000a     render.o (.rodata.dt_icon.bands)
-                  0001884e    0000000a     racer.o (.rodata.str1.11145132755271363410.1)
-                  00018858    0000000a     racer.o (.rodata.str1.18378233516349613113.1)
-                  00018862    0000000a     render.o (.rodata.str1.204587160203249275.1)
-                  0001886c    0000000a     render.o (.rodata.str1.331088044861075980.1)
-                  00018876    0000000a     racer.o (.rodata.str1.3799891489524958394.1)
-                  00018880    0000000a     render.o (.rodata.str1.444151970139779497.1)
-                  0001888a    0000000a     levels.o (.rodata.str1.5786372028640023595.1)
-                  00018894    00000009     racer.o (.rodata.str1.10338438732814514426.1)
-                  0001889d    00000009     ctest.o (.rodata.str1.10388240619052025143.1)
-                  000188a6    00000009     tracks.o (.rodata.str1.1736871073963338426.1)
-                  000188af    00000009     render.o (.rodata.str1.2611392843143613318.1)
-                  000188b8    00000009     racer.o (.rodata.str1.4098277022649149226.1)
-                  000188c1    00000009     racer.o (.rodata.str1.4885960581838379861.1)
-                  000188ca    00000009     ctest.o (.rodata.str1.5661367536008048489.1)
-                  000188d3    00000009     render.o (.rodata.str1.8583159737347915345.1)
-                  000188dc    00000008     hal_ra8875.o (.rodata.hal_ra8875_reads_ok.pat)
-                  000188e4    00000008     render.o (.rodata.render_menu.opts)
-                  000188ec    00000008     render.o (.rodata.str1.14855273149561772205.1)
-                  000188f4    00000008     render.o (.rodata.str1.15783997857866772378.1)
-                  000188fc    00000008     ctest.o (.rodata.str1.1715863778752875106.1)
-                  00018904    00000007     render.o (.rodata.str1.10028373158979328733.1)
-                  0001890b    00000007     render.o (.rodata.str1.11761403012828204994.1)
-                  00018912    00000007     console.o (.rodata.str1.12904984956249747351.1)
-                  00018919    00000007     console.o (.rodata.str1.1471526295262013020.1)
-                  00018920    00000007     render.o (.rodata.str1.15763418205317411917.1)
-                  00018927    00000007     render.o (.rodata.str1.18004150832467281220.1)
-                  0001892e    00000007     console.o (.rodata.str1.18421078555770740170.1)
-                  00018935    00000007     racer.o (.rodata.str1.2350893077965085704.1)
-                  0001893c    00000007     console.o (.rodata.str1.5052659805671460889.1)
-                  00018943    00000007     console.o (.rodata.str1.968228746955813407.1)
-                  0001894a    00000006     render.o (.rodata.str1.1058474060039533580.1)
-                  00018950    00000006     render.o (.rodata.str1.12209586401665200290.1)
-                  00018956    00000006     racer.o (.rodata.str1.13086900842116306483.1)
-                  0001895c    00000006     ctest.o (.rodata.str1.13702818405897918450.1)
-                  00018962    00000006     render.o (.rodata.str1.14674797267780687928.1)
-                  00018968    00000006     console.o (.rodata.str1.14963965840553480846.1)
-                  0001896e    00000006     render.o (.rodata.str1.15267226976198734821.1)
-                  00018974    00000006     racer.o (.rodata.str1.17381300128234910113.1)
-                  0001897a    00000006     racer.o (.rodata.str1.3974400389572722385.1)
-                  00018980    00000006     levels.o (.rodata.str1.3983024538542241436.1)
-                  00018986    00000006     render.o (.rodata.str1.4892438156617401366.1)
-                  0001898c    00000006     render.o (.rodata.str1.5120892198242969851.1)
-                  00018992    00000006     render.o (.rodata.str1.8401286920852589205.1)
-                  00018998    00000005     ctest.o (.rodata.bits)
-                  0001899d    00000005     ctest.o (.rodata.str1.10135817220559995056.1)
-                  000189a2    00000005     pong.o (.rodata.str1.14685454030200446809.1)
-                  000189a7    00000005     console.o (.rodata.str1.15221308819726152064.1)
-                  000189ac    00000005     racer.o (.rodata.str1.1863689580117032733.1)
-                  000189b1    00000005     console.o (.rodata.str1.2665359849389912007.1)
-                  000189b6    00000005     pong.o (.rodata.str1.5837596134939957505.1)
-                  000189bb    00000005     racer.o (.rodata.str1.7160854207457939640.1)
-                  000189c0    00000005     render.o (.rodata.str1.8792980106850053025.1)
-                  000189c5    00000004     render.o (.rodata.draw_floor_ceiling.ceil_shade)
-                  000189c9    00000004     render.o (.rodata.draw_floor_ceiling.floor_shade)
-                  000189cd    00000004     pong.o (.rodata.str1.15212919127012190115.1)
-                  000189d1    00000004     ctest.o (.rodata.str1.15519988932897325794.1)
-                  000189d5    00000004     console.o (.rodata.str1.15999795587613057669.1)
-                  000189d9    00000004     ctest.o (.rodata.str1.16414495949936357686.1)
-                  000189dd    00000004     racer.o (.rodata.str1.17254830877953312536.1)
-                  000189e1    00000004     ctest.o (.rodata.str1.4173447992639377733.1)
-                  000189e5    00000004     render.o (.rodata.str1.4664016016735675906.1)
-                  000189e9    00000004     render.o (.rodata.str1.483712450015560305.1)
-                  000189ed    00000004     racer.o (.rodata.str1.4945802675321351840.1)
-                  000189f1    00000004     racer.o (.rodata.str1.4951993066973156646.1)
-                  000189f5    00000004     console.o (.rodata.str1.7291964901043458743.1)
-                  000189f9    00000003     pong.o (.rodata.str1.11448177998962058782.1)
-                  000189fc    00000003     racer.o (.rodata.str1.11540633471832464653.1)
-                  000189ff    00000003     ctest.o (.rodata.str1.12784663645961946650.1)
-                  00018a02    00000003     ctest.o (.rodata.str1.6952663590222350256.1)
-                  00018a05    00000003     pong.o (.rodata.str1.8448434690733358784.1)
-                  00018a08    00000002     racer.o (.rodata.str1.10609091280781477718.1)
-                  00018a0a    00000002     ctest.o (.rodata.str1.14118901535252977827.1)
-                  00018a0c    00000002     racer.o (.rodata.str1.16840841458125293331.1)
-                  00018a0e    00000002     racer.o (.rodata.str1.4347364436068492983.1)
-                  00018a10    00000002     racer.o (.rodata.str1.4750673100388981490.1)
-                  00018a12    00000002     racer.o (.rodata.str1.6151708530595772120.1)
-                  00018a14    00000002     racer.o (.rodata.str1.6173593866572448587.1)
-                  00018a16    00000002     ctest.o (.rodata.str1.7399082227608176106.1)
-                  00018a18    00000002     render.o (.rodata.str1.7601411060460013733.1)
-                  00018a1a    00000002     render.o (.rodata.str1.7816285420772854331.1)
-                  00018a1c    00000002     render.o (.rodata.str1.9094327028926904140.1)
-                  00018a1e    00000002     --HOLE-- [fill = 0]
+.rodata    0    0000d2c8    00009120     
+                  0000d2c8    0000404a     main.o (.rodata.companylogoRLE)
+                  00011312    00001719     main.o (.rodata.utendoswitchRLE)
+                  00012a2b    00000001     levels.o (.rodata.NUM_LEVELS)
+                  00012a2c    00000802     sintab.o (.rodata.SIN_Q14)
+                  0001322e    00000222     gfx.o (.rodata.FONT)
+                  00013450    00000200     Sound.o (.rodata.stepTable)
+                  00013650    00000150     ConsoleBoard.o (.rodata.SFX_STEPS)
+                  000137a0    00000110     art.o (.rodata.AMMO)
+                  000138b0    00000110     art.o (.rodata.BARREL)
+                  000139c0    00000110     racer.o (.rodata.CAR)
+                  00013ad0    00000110     art.o (.rodata.DEMON_A)
+                  00013be0    00000110     art.o (.rodata.DEMON_ATK)
+                  00013cf0    00000110     art.o (.rodata.DEMON_B)
+                  00013e00    00000110     art.o (.rodata.DEMON_DEAD)
+                  00013f10    00000110     art.o (.rodata.EXPLODE)
+                  00014020    00000110     art.o (.rodata.FIREBALL)
+                  00014130    00000110     art.o (.rodata.FLASH)
+                  00014240    00000110     art.o (.rodata.GUN)
+                  00014350    00000110     art.o (.rodata.HEALTH)
+                  00014460    00000110     art.o (.rodata.IMP_A)
+                  00014570    00000110     art.o (.rodata.IMP_ATK)
+                  00014680    00000110     art.o (.rodata.IMP_B)
+                  00014790    00000110     art.o (.rodata.IMP_DEAD)
+                  000148a0    00000110     art.o (.rodata.MARINE_A)
+                  000149b0    00000110     art.o (.rodata.MARINE_B)
+                  00014ac0    00000110     art.o (.rodata.MARINE_DEAD)
+                  00014bd0    0000008c     main.o (.rodata.voice0)
+                  00014c5c    0000008c     main.o (.rodata.voice1)
+                  00014ce8    0000008c     main.o (.rodata.voice2)
+                  00014d74    00000074     art.o (.rodata.PAL)
+                  00014de8    00000058     levels.o (.rodata.L3_OBSERVATION_DECK)
+                  00014e40    0000004f     gfx.o (.rodata.FONT_CHARS)
+                  00014e8f    00000001     tracks.o (.rodata.NUM_TRACKS)
+                  00014e90    0000004c     levels.o (.rodata.L2_TOWER_LOBBY)
+                  00014edc    00000048     levels.o (.rodata.DM_ARENA_ROWS)
+                  00014f24    00000048     levels.o (.rodata.L1_MAIN_MALL)
+                  00014f6c    00000048     art.o (.rodata.SPRITES)
+                  00014fb4    00000048     tracks.o (.rodata.TRACKS)
+                  00014ffc    00000044     tracks.o (.rodata.T1_WP)
+                  00015040    00000044     racer.o (.rodata.str1.15501384664908931772.1)
+                  00015084    00000040     tracks.o (.rodata.T0_ROWS)
+                  000150c4    00000040     tracks.o (.rodata.T1_ROWS)
+                  00015104    00000040     tracks.o (.rodata.T2_ROWS)
+                  00015144    00000040     tracks.o (.rodata.T2_WP)
+                  00015184    00000040     Sound.o (.rodata.sineLookupTable)
+                  000151c4    0000003c     pong.o (.rodata.str1.6204803660545918074.1)
+                  00015200    00000034     ctest.o (.rodata.str1.18373245858865532300.1)
+                  00015234    00000031     ctest.o (.rodata.str1.15476087002797306359.1)
+                  00015265    00000003     racer.o (.rodata.str1.10736690297246753871.1)
+                  00015268    00000030     levels.o (.rodata.LEVELS)
+                  00015298    00000030     tracks.o (.rodata.T0_WP)
+                  000152c8    00000021     racer.o (.rodata.str1.4533691093537912405.1)
+                  000152e9    00000003     racer.o (.rodata.str1.11413529099316760616.1)
+                  000152ec    00000020     ctest.o (.rodata.app_ctest)
+                  0001530c    00000020     game.o (.rodata.app_demontower)
+                  0001532c    00000020     pong.o (.rodata.app_pong)
+                  0001534c    00000020     racer.o (.rodata.app_racer)
+                  0001536c    00000020     game.o (.rodata.str1.9707769887897754995.1)
+                  0001538c    0000001f     tracks.o (.rodata.str1.10968801579424402843.1)
+                  000153ab    0000001f     tracks.o (.rodata.str1.1124629934480114992.1)
+                  000153ca    0000001f     tracks.o (.rodata.str1.11320075224110858454.1)
+                  000153e9    0000001f     tracks.o (.rodata.str1.11415564436857101305.1)
+                  00015408    0000001f     tracks.o (.rodata.str1.11556989777839106429.1)
+                  00015427    0000001f     tracks.o (.rodata.str1.1194663978870801791.1)
+                  00015446    0000001f     tracks.o (.rodata.str1.12744305314100595764.1)
+                  00015465    0000001f     tracks.o (.rodata.str1.13038826597421838555.1)
+                  00015484    0000001f     tracks.o (.rodata.str1.13583322897898719992.1)
+                  000154a3    0000001f     tracks.o (.rodata.str1.13775846049118244228.1)
+                  000154c2    0000001f     tracks.o (.rodata.str1.1405385791885673912.1)
+                  000154e1    0000001f     tracks.o (.rodata.str1.14227145559765713720.1)
+                  00015500    0000001f     tracks.o (.rodata.str1.14277041759651800379.1)
+                  0001551f    0000001f     tracks.o (.rodata.str1.15142485127978356961.1)
+                  0001553e    0000001f     tracks.o (.rodata.str1.1631205714484134270.1)
+                  0001555d    0000001f     tracks.o (.rodata.str1.16574056428894842978.1)
+                  0001557c    0000001f     tracks.o (.rodata.str1.16832216164311280893.1)
+                  0001559b    0000001f     tracks.o (.rodata.str1.17041537946706978559.1)
+                  000155ba    0000001f     tracks.o (.rodata.str1.1844266961186221299.1)
+                  000155d9    0000001f     tracks.o (.rodata.str1.2410064842444061687.1)
+                  000155f8    0000001f     tracks.o (.rodata.str1.3085930540671884156.1)
+                  00015617    0000001f     tracks.o (.rodata.str1.3312349015624503675.1)
+                  00015636    0000001f     tracks.o (.rodata.str1.3845986419739112177.1)
+                  00015655    0000001f     tracks.o (.rodata.str1.4388318720901430700.1)
+                  00015674    0000001f     tracks.o (.rodata.str1.4435118941589001530.1)
+                  00015693    0000001f     tracks.o (.rodata.str1.480563289869683058.1)
+                  000156b2    0000001f     tracks.o (.rodata.str1.5297337067127773837.1)
+                  000156d1    0000001f     tracks.o (.rodata.str1.531031610863050977.1)
+                  000156f0    0000001f     tracks.o (.rodata.str1.5416680081176080387.1)
+                  0001570f    0000001f     tracks.o (.rodata.str1.5618729921179319550.1)
+                  0001572e    0000001f     tracks.o (.rodata.str1.7603023785504242131.1)
+                  0001574d    0000001f     tracks.o (.rodata.str1.8191470149829651529.1)
+                  0001576c    0000001f     tracks.o (.rodata.str1.8230248664527259643.1)
+                  0001578b    0000001f     tracks.o (.rodata.str1.8756227038905065660.1)
+                  000157aa    0000001f     tracks.o (.rodata.str1.9137710828218401221.1)
+                  000157c9    0000001f     tracks.o (.rodata.str1.914945948869394035.1)
+                  000157e8    0000001f     tracks.o (.rodata.str1.9535242887620690788.1)
+                  00015807    0000001f     tracks.o (.rodata.str1.9710118712721529488.1)
+                  00015826    0000001f     tracks.o (.rodata.str1.9943044404063813947.1)
+                  00015845    0000001f     tracks.o (.rodata.str1.9967056185344239850.1)
+                  00015864    0000001e     racer.o (.rodata.str1.11029526826371349129.1)
+                  00015882    0000001d     levels.o (.rodata.str1.10604484623290194872.1)
+                  0001589f    0000001d     levels.o (.rodata.str1.1175161289990770703.1)
+                  000158bc    0000001d     levels.o (.rodata.str1.12202189813504821417.1)
+                  000158d9    0000001d     levels.o (.rodata.str1.1419930779902402285.1)
+                  000158f6    0000001d     levels.o (.rodata.str1.14662016086268024800.1)
+                  00015913    0000001d     levels.o (.rodata.str1.14871524410110650408.1)
+                  00015930    0000001d     levels.o (.rodata.str1.16162739868806863256.1)
+                  0001594d    0000001d     levels.o (.rodata.str1.16431493352254012083.1)
+                  0001596a    0000001d     levels.o (.rodata.str1.16708244880601207758.1)
+                  00015987    0000001d     levels.o (.rodata.str1.16998015986064845945.1)
+                  000159a4    0000001d     levels.o (.rodata.str1.239173396506721840.1)
+                  000159c1    0000001d     racer.o (.rodata.str1.3525386840087111517.1)
+                  000159de    0000001d     levels.o (.rodata.str1.4046827030315279055.1)
+                  000159fb    0000001d     levels.o (.rodata.str1.4537464711058444090.1)
+                  00015a18    0000001d     levels.o (.rodata.str1.484314852113227934.1)
+                  00015a35    0000001d     levels.o (.rodata.str1.5131571660656235249.1)
+                  00015a52    0000001d     levels.o (.rodata.str1.5498263520270211450.1)
+                  00015a6f    0000001d     levels.o (.rodata.str1.5894463292884205171.1)
+                  00015a8c    0000001d     levels.o (.rodata.str1.6399217383795980919.1)
+                  00015aa9    0000001d     levels.o (.rodata.str1.7627911365222935730.1)
+                  00015ac6    0000001d     levels.o (.rodata.str1.8368713730133379581.1)
+                  00015ae3    0000001d     levels.o (.rodata.str1.8601684476259820737.1)
+                  00015b00    0000001d     levels.o (.rodata.str1.9674200720115766460.1)
+                  00015b1d    0000001c     racer.o (.rodata.str1.2654063800373993521.1)
+                  00015b39    0000001c     render.o (.rodata.str1.5995783875008428810.1)
+                  00015b55    0000001b     levels.o (.rodata.str1.12654474281936356104.1)
+                  00015b70    0000001b     levels.o (.rodata.str1.13031152384383253945.1)
+                  00015b8b    0000001b     levels.o (.rodata.str1.13701238370223258948.1)
+                  00015ba6    0000001b     levels.o (.rodata.str1.14851584669611152928.1)
+                  00015bc1    0000001b     levels.o (.rodata.str1.17754773869934486447.1)
+                  00015bdc    0000001b     levels.o (.rodata.str1.17870128986264451237.1)
+                  00015bf7    0000001b     levels.o (.rodata.str1.1829295069495029913.1)
+                  00015c12    0000001b     levels.o (.rodata.str1.18330057762991989331.1)
+                  00015c2d    0000001b     levels.o (.rodata.str1.1948265090671064283.1)
+                  00015c48    0000001b     levels.o (.rodata.str1.2649332507534193892.1)
+                  00015c63    0000001b     levels.o (.rodata.str1.3147908602137736248.1)
+                  00015c7e    0000001b     levels.o (.rodata.str1.4020889552741878949.1)
+                  00015c99    0000001b     levels.o (.rodata.str1.5137506187597147772.1)
+                  00015cb4    0000001b     levels.o (.rodata.str1.5597136319002972887.1)
+                  00015ccf    0000001b     levels.o (.rodata.str1.85296796916492400.1)
+                  00015cea    0000001b     levels.o (.rodata.str1.9068239948380878069.1)
+                  00015d05    0000001b     levels.o (.rodata.str1.9134684889126689317.1)
+                  00015d20    0000001b     levels.o (.rodata.str1.9187866774261655010.1)
+                  00015d3b    0000001b     levels.o (.rodata.str1.9605224233567836355.1)
+                  00015d56    00000019     levels.o (.rodata.str1.10293169787739102432.1)
+                  00015d6f    00000019     levels.o (.rodata.str1.11736940691948704051.1)
+                  00015d88    00000019     levels.o (.rodata.str1.12363050067753601863.1)
+                  00015da1    00000019     levels.o (.rodata.str1.14234644092365925172.1)
+                  00015dba    00000019     levels.o (.rodata.str1.14821074500617083832.1)
+                  00015dd3    00000019     levels.o (.rodata.str1.14863421770748446830.1)
+                  00015dec    00000019     levels.o (.rodata.str1.15217880779010399760.1)
+                  00015e05    00000019     levels.o (.rodata.str1.2327047384475326002.1)
+                  00015e1e    00000019     levels.o (.rodata.str1.3168458043569186216.1)
+                  00015e37    00000019     levels.o (.rodata.str1.5320853058876876465.1)
+                  00015e50    00000019     levels.o (.rodata.str1.5851244317967930933.1)
+                  00015e69    00000019     levels.o (.rodata.str1.7923162447771782711.1)
+                  00015e82    00000019     levels.o (.rodata.str1.9416775243485329309.1)
+                  00015e9b    00000019     levels.o (.rodata.str1.9508749201755337296.1)
+                  00015eb4    00000019     levels.o (.rodata.str1.9630063444287061794.1)
+                  00015ecd    00000017     pong.o (.rodata.str1.10913387901490094861.1)
+                  00015ee4    00000017     levels.o (.rodata.str1.11773202568254897190.1)
+                  00015efb    00000017     levels.o (.rodata.str1.12228857199078608737.1)
+                  00015f12    00000017     levels.o (.rodata.str1.15652969237778017972.1)
+                  00015f29    00000017     levels.o (.rodata.str1.17197538252852056428.1)
+                  00015f40    00000017     levels.o (.rodata.str1.17756188644495667496.1)
+                  00015f57    00000017     levels.o (.rodata.str1.18428350215410644718.1)
+                  00015f6e    00000017     levels.o (.rodata.str1.2667285231581919272.1)
+                  00015f85    00000017     levels.o (.rodata.str1.3563590615339732182.1)
+                  00015f9c    00000017     levels.o (.rodata.str1.3687619755311680045.1)
+                  00015fb3    00000017     levels.o (.rodata.str1.5958834923564946969.1)
+                  00015fca    00000017     levels.o (.rodata.str1.7160231187757795503.1)
+                  00015fe1    00000017     levels.o (.rodata.str1.7644211149326510982.1)
+                  00015ff8    00000017     levels.o (.rodata.str1.88684354913347427.1)
+                  0001600f    00000016     racer.o (.rodata.str1.8648302702409355739.1)
+                  00016025    00000015     racer.o (.rodata.str1.6553696759293881155.1)
+                  0001603a    00000002     racer.o (.rodata.str1.10485026240331170525.1)
+                  0001603c    00000014     ctest.o (.rodata.names)
+                  00016050    00000013     pong.o (.rodata.str1.9943124818177206704.1)
+                  00016063    00000012     racer.o (.rodata.str1.15197150592911557029.1)
+                  00016075    00000012     racer.o (.rodata.str1.16917202052993676687.1)
+                  00016087    00000012     racer.o (.rodata.str1.9475072778717867455.1)
+                  00016099    00000011     levels.o (.rodata.str1.13427782974065834888.1)
+                  000160aa    00000011     render.o (.rodata.str1.16012626073977489778.1)
+                  000160bb    00000011     racer.o (.rodata.str1.16379665301625826989.1)
+                  000160cc    00000010     console.o (.rodata.APPS)
+                  000160dc    00000010     levels.o (.rodata.DM_ARENA)
+                  000160ec    00000010     ctest.o (.rodata.str1.15586336017447242965.1)
+                  000160fc    00000010     ctest.o (.rodata.str1.3801690295649805702.1)
+                  0001610c    0000000f     racer.o (.rodata.str1.12368691313394642256.1)
+                  0001611b    0000000f     racer.o (.rodata.str1.15509253086229384129.1)
+                  0001612a    0000000f     render.o (.rodata.str1.9927238599811524714.1)
+                  00016139    00000001     --HOLE-- [fill = 0]
+                  0001613a    0000000e     racer.o (.rodata.minimap.col)
+                  00016148    0000000e     pong.o (.rodata.str1.10206493155024965404.1)
+                  00016156    0000000e     render.o (.rodata.str1.10907787851560534626.1)
+                  00016164    0000000e     render.o (.rodata.str1.15005658431302790405.1)
+                  00016172    0000000e     racer.o (.rodata.str1.15490006087479387330.1)
+                  00016180    0000000e     render.o (.rodata.str1.17877522844448608389.1)
+                  0001618e    0000000e     pong.o (.rodata.str1.6584712985706952582.1)
+                  0001619c    0000000d     tracks.o (.rodata.str1.11600557299940040525.1)
+                  000161a9    0000000d     tracks.o (.rodata.str1.12401475021079008174.1)
+                  000161b6    0000000d     pong.o (.rodata.str1.14774931319970933370.1)
+                  000161c3    0000000d     ctest.o (.rodata.str1.3912413937393075267.1)
+                  000161d0    0000000d     racer.o (.rodata.str1.9980214582693910482.1)
+                  000161dd    00000003     pong.o (.rodata.str1.11448177998962058782.1)
+                  000161e0    0000000c     racer.o (.rodata.racer_render.num)
+                  000161ec    0000000c     render.o (.rodata.render_menu.sky)
+                  000161f8    0000000c     racer.o (.rodata.str1.11324215011125494719.1)
+                  00016204    0000000c     game.o (.rodata.str1.3989973381034227510.1)
+                  00016210    0000000c     levels.o (.rodata.str1.6947885437743649581.1)
+                  0001621c    0000000b     render.o (.rodata.str1.12783044210214699113.1)
+                  00016227    0000000b     racer.o (.rodata.str1.16555476043863005625.1)
+                  00016232    0000000b     render.o (.rodata.str1.5891834381740957183.1)
+                  0001623d    00000001     --HOLE-- [fill = 0]
+                  0001623e    0000000a     render.o (.rodata.draw_floor_ceiling.frac)
+                  00016248    0000000a     render.o (.rodata.dt_icon.bands)
+                  00016252    0000000a     racer.o (.rodata.str1.11145132755271363410.1)
+                  0001625c    0000000a     racer.o (.rodata.str1.18378233516349613113.1)
+                  00016266    0000000a     render.o (.rodata.str1.204587160203249275.1)
+                  00016270    0000000a     render.o (.rodata.str1.331088044861075980.1)
+                  0001627a    0000000a     racer.o (.rodata.str1.3799891489524958394.1)
+                  00016284    0000000a     render.o (.rodata.str1.444151970139779497.1)
+                  0001628e    0000000a     levels.o (.rodata.str1.5786372028640023595.1)
+                  00016298    00000009     racer.o (.rodata.str1.10338438732814514426.1)
+                  000162a1    00000009     ctest.o (.rodata.str1.10388240619052025143.1)
+                  000162aa    00000009     tracks.o (.rodata.str1.1736871073963338426.1)
+                  000162b3    00000009     render.o (.rodata.str1.2611392843143613318.1)
+                  000162bc    00000009     racer.o (.rodata.str1.4098277022649149226.1)
+                  000162c5    00000009     racer.o (.rodata.str1.4885960581838379861.1)
+                  000162ce    00000009     ctest.o (.rodata.str1.5661367536008048489.1)
+                  000162d7    00000009     render.o (.rodata.str1.8583159737347915345.1)
+                  000162e0    00000008     hal_ra8875.o (.rodata.hal_ra8875_reads_ok.pat)
+                  000162e8    00000008     render.o (.rodata.render_menu.opts)
+                  000162f0    00000008     render.o (.rodata.str1.14855273149561772205.1)
+                  000162f8    00000008     render.o (.rodata.str1.15783997857866772378.1)
+                  00016300    00000008     ctest.o (.rodata.str1.1715863778752875106.1)
+                  00016308    00000007     render.o (.rodata.str1.10028373158979328733.1)
+                  0001630f    00000007     render.o (.rodata.str1.11761403012828204994.1)
+                  00016316    00000007     render.o (.rodata.str1.15763418205317411917.1)
+                  0001631d    00000007     render.o (.rodata.str1.18004150832467281220.1)
+                  00016324    00000007     racer.o (.rodata.str1.2350893077965085704.1)
+                  0001632b    00000006     render.o (.rodata.str1.1058474060039533580.1)
+                  00016331    00000006     render.o (.rodata.str1.12209586401665200290.1)
+                  00016337    00000006     racer.o (.rodata.str1.13086900842116306483.1)
+                  0001633d    00000006     ctest.o (.rodata.str1.13702818405897918450.1)
+                  00016343    00000006     render.o (.rodata.str1.14674797267780687928.1)
+                  00016349    00000006     render.o (.rodata.str1.15267226976198734821.1)
+                  0001634f    00000006     racer.o (.rodata.str1.17381300128234910113.1)
+                  00016355    00000006     racer.o (.rodata.str1.3974400389572722385.1)
+                  0001635b    00000006     levels.o (.rodata.str1.3983024538542241436.1)
+                  00016361    00000006     render.o (.rodata.str1.4892438156617401366.1)
+                  00016367    00000006     render.o (.rodata.str1.5120892198242969851.1)
+                  0001636d    00000006     render.o (.rodata.str1.8401286920852589205.1)
+                  00016373    00000005     ctest.o (.rodata.bits)
+                  00016378    00000005     ctest.o (.rodata.str1.10135817220559995056.1)
+                  0001637d    00000005     pong.o (.rodata.str1.14685454030200446809.1)
+                  00016382    00000005     racer.o (.rodata.str1.1863689580117032733.1)
+                  00016387    00000005     pong.o (.rodata.str1.5837596134939957505.1)
+                  0001638c    00000005     racer.o (.rodata.str1.7160854207457939640.1)
+                  00016391    00000005     render.o (.rodata.str1.8792980106850053025.1)
+                  00016396    00000004     render.o (.rodata.draw_floor_ceiling.ceil_shade)
+                  0001639a    00000004     render.o (.rodata.draw_floor_ceiling.floor_shade)
+                  0001639e    00000004     console.o (.rodata.str1.12825972154331145229.1)
+                  000163a2    00000004     pong.o (.rodata.str1.15212919127012190115.1)
+                  000163a6    00000004     ctest.o (.rodata.str1.15519988932897325794.1)
+                  000163aa    00000004     ctest.o (.rodata.str1.16414495949936357686.1)
+                  000163ae    00000004     racer.o (.rodata.str1.17254830877953312536.1)
+                  000163b2    00000004     ctest.o (.rodata.str1.4173447992639377733.1)
+                  000163b6    00000004     render.o (.rodata.str1.4664016016735675906.1)
+                  000163ba    00000004     render.o (.rodata.str1.483712450015560305.1)
+                  000163be    00000004     racer.o (.rodata.str1.4945802675321351840.1)
+                  000163c2    00000004     racer.o (.rodata.str1.4951993066973156646.1)
+                  000163c6    00000003     racer.o (.rodata.str1.11540633471832464653.1)
+                  000163c9    00000003     ctest.o (.rodata.str1.12784663645961946650.1)
+                  000163cc    00000003     ctest.o (.rodata.str1.6952663590222350256.1)
+                  000163cf    00000003     pong.o (.rodata.str1.8448434690733358784.1)
+                  000163d2    00000002     racer.o (.rodata.str1.10609091280781477718.1)
+                  000163d4    00000002     ctest.o (.rodata.str1.14118901535252977827.1)
+                  000163d6    00000002     racer.o (.rodata.str1.16840841458125293331.1)
+                  000163d8    00000002     racer.o (.rodata.str1.4347364436068492983.1)
+                  000163da    00000002     racer.o (.rodata.str1.4750673100388981490.1)
+                  000163dc    00000002     racer.o (.rodata.str1.6151708530595772120.1)
+                  000163de    00000002     racer.o (.rodata.str1.6173593866572448587.1)
+                  000163e0    00000002     ctest.o (.rodata.str1.7399082227608176106.1)
+                  000163e2    00000002     render.o (.rodata.str1.7601411060460013733.1)
+                  000163e4    00000002     render.o (.rodata.str1.7816285420772854331.1)
+                  000163e6    00000002     render.o (.rodata.str1.9094327028926904140.1)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
@@ -721,8 +704,8 @@ MODULE SUMMARY
 
        Module                         code    ro data   rw data
        ------                         ----    -------   -------
-    .\
-       main.o                         240     31083     0      
+    ./
+       main.o                         220     22791     0      
        ConsoleBoard.o                 1338    336       20     
        ScreenDriver.o                 1360    0         1      
        ControllerReceiver.o           1078    0         96     
@@ -733,21 +716,21 @@ MODULE SUMMARY
        SPI.o                          248     0         0      
        DAC.o                          224     0         0      
     +--+------------------------------+-------+---------+---------+
-       Total:                         5844    31995     190    
+       Total:                         5824    23703     190    
                                                                
-    .\Console\apps\ctest\
+    ./Console/apps/ctest/
        ctest.o                        2232    262       19     
     +--+------------------------------+-------+---------+---------+
        Total:                         2232    262       19     
                                                                
-    .\Console\core\
+    ./Console/core/
        gfx.o                          1940    625       12     
        sintab.o                       0       2050      0      
        fixmath.o                      292     0         0      
     +--+------------------------------+-------+---------+---------+
        Total:                         2232    2675      12     
                                                                
-    .\Console\games\demontower\
+    ./Console/games/demontower/
        render.o                       10662   325       4342   
        game.o                         9586    76        1824   
        art.o                          172     5084      0      
@@ -755,34 +738,34 @@ MODULE SUMMARY
     +--+------------------------------+-------+---------+---------+
        Total:                         20420   7728      6166   
                                                                
-    .\Console\games\pong\
+    ./Console/games/pong/
        pong.o                         7600    195       81     
     +--+------------------------------+-------+---------+---------+
        Total:                         7600    195       81     
                                                                
-    .\Console\games\racer\
+    ./Console/games/racer/
        racer.o                        11460   839       332    
        tracks.o                       0       1720      0      
     +--+------------------------------+-------+---------+---------+
        Total:                         11460   2559      332    
                                                                
-    .\Console\mspm0\
+    ./Console/mspm0/
        hal_ra8875.o                   1072    8         19     
        console_main.o                 132     0         0      
     +--+------------------------------+-------+---------+---------+
        Total:                         1204    8         19     
                                                                
-    .\Console\shell\
-       console.o                      3576    102       24     
+    ./Console/shell/
+       console.o                      2184    20        24     
     +--+------------------------------+-------+---------+---------+
-       Total:                         3576    102       24     
+       Total:                         2184    20        24     
                                                                
-    .\ticlang\
+    ./ticlang/
        startup_mspm0g3507_ticlang.o   60      192       0      
     +--+------------------------------+-------+---------+---------+
        Total:                         60      192       0      
                                                                
-    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/c/libc.a
        copy_decompress_lzss.c.obj     124     0         0      
        autoinit.c.obj                 60      0         0      
        boot_cortex_m.c.obj            40      0         0      
@@ -795,12 +778,12 @@ MODULE SUMMARY
     +--+------------------------------+-------+---------+---------+
        Total:                         300     0         0      
                                                                
-    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/c/libsysbm.a
        hostexit.c.obj                 4       0         0      
     +--+------------------------------+-------+---------+---------+
        Total:                         4       0         0      
                                                                
-    C:\ti\ccs2100\ccs\tools\compiler\ti-cgt-armllvm_5.1.1.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+    /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/armv6m-ti-none-eabi/libclang_rt.builtins.a
        aeabi_idivmod.S.obj            86      0         0      
        aeabi_uidivmod.S.obj           64      0         0      
        aeabi_memset.S.obj             26      0         0      
@@ -812,19 +795,19 @@ MODULE SUMMARY
        Stack:                         0       0         2048   
        Linker Generated:              0       50        0      
     +--+------------------------------+-------+---------+---------+
-       Grand Total:                   55118   45766     8891   
+       Grand Total:                   53706   37392     8891   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00018a44 records: 2, size/record: 8, table size: 16
-	.data: load addr=00018a20, load size=0000000e bytes, run addr=20201ab4, run size=00000009 bytes, compression=lzss
-	.bss: load addr=00018a3c, load size=00000008 bytes, run addr=20200000, run size=00001ab2 bytes, compression=zero_init
+__TI_cinit_table @ 0001640c records: 2, size/record: 8, table size: 16
+	.data: load addr=000163e8, load size=0000000e bytes, run addr=20201ab4, run size=00000009 bytes, compression=lzss
+	.bss: load addr=00016404, load size=00000008 bytes, run addr=20200000, run size=00001ab2 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00018a30 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 000163f8 records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 	index: 2, handler: __TI_zero_init
@@ -834,85 +817,85 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                          
 -------   ----                          
-0000d5c1  ADC0_IRQHandler               
-0000d5c1  ADC1_IRQHandler               
-0000d5c1  AES_IRQHandler                
-00009ad5  Active_Window                 
+0000d03d  ADC0_IRQHandler               
+0000d03d  ADC1_IRQHandler               
+0000d03d  AES_IRQHandler                
+000095c1  Active_Window                 
 20201ab4  BusFreq                       
-0000d83a  C$$EXIT                       
-0000d5c1  CANFD0_IRQHandler             
-0000c835  Chk_Busy                      
-0000d77f  Clock_Delay                   
-0000d065  Clock_Delay1ms                
-0000d7cd  Clock_Freq                    
-0000a33d  Clock_Init                    
-0000a3f5  ConsoleBoard_Init             
-0000d7d9  ConsoleBoard_Millis           
-00009f81  ControllerReceiver_Init       
-00008a51  ControllerReceiver_Poll       
-0000d235  ControllerReceiver_State      
-0000d5c1  DAC0_IRQHandler               
-0000b091  DAC_Init                      
-0000cc7d  DAC_Out                       
-0000d5c1  DMA_IRQHandler                
-000186c0  DM_ARENA                      
-0000d5c1  Default_Handler               
-00008b49  Draw_RLEImage                 
+0000d2b6  C$$EXIT                       
+0000d03d  CANFD0_IRQHandler             
+0000c301  Chk_Busy                      
+0000d1fb  Clock_Delay                   
+0000cae1  Clock_Delay1ms                
+0000d249  Clock_Freq                    
+00009ca5  Clock_Init                    
+00009d5d  ConsoleBoard_Init             
+0000d255  ConsoleBoard_Millis           
+000099a5  ControllerReceiver_Init       
+0000853d  ControllerReceiver_Poll       
+0000ccb1  ControllerReceiver_State      
+0000d03d  DAC0_IRQHandler               
+0000ab45  DAC_Init                      
+0000c6f9  DAC_Out                       
+0000d03d  DMA_IRQHandler                
+000160dc  DM_ARENA                      
+0000d03d  Default_Handler               
+00008635  Draw_RLEImage                 
 20200000  G                             
-0000d5c1  GROUP0_IRQHandler             
-0000d5c1  GROUP1_IRQHandler             
-0000d83b  HOSTexit                      
-0000d5dd  HardFault_Handler             
-0000d5c1  I2C0_IRQHandler               
-0000d5c1  I2C1_IRQHandler               
-0000d64d  LCD_CmdWrite                  
-0000d7e5  LCD_DataRead                  
-0000d6e3  LCD_DataWrite                 
-00008e15  LCD_Initial                   
-0000d7f1  LCD_StatusRead                
-0000d4df  LCD_readReg                   
-0001784c  LEVELS                        
-0000c10d  MemoryWrite_Position          
-0000d5c1  NMI_Handler                   
-0001500f  NUM_LEVELS                    
-00017473  NUM_TRACKS                    
-0000d2f5  PLL_ini                       
-0000d5c1  PendSV_Handler                
-0000d5c1  RTC_IRQHandler                
-0000d83f  Reset_Handler                 
-00015010  SIN_Q14                       
-0000d501  SPI0_Flush                    
-0000d5c1  SPI0_IRQHandler               
-0000ba01  SPI0_Init                     
-0000d6f7  SPI0_Out                      
-0000ccc1  SPI0_OutIn                    
-0000d099  SPI0_SetFast                  
-0000d5c1  SPI1_IRQHandler               
-00017550  SPRITES                       
-0000d5c1  SVC_Handler                   
-0000d325  Sound_Init                    
+0000d03d  GROUP0_IRQHandler             
+0000d03d  GROUP1_IRQHandler             
+0000d2b7  HOSTexit                      
+0000d059  HardFault_Handler             
+0000d03d  I2C0_IRQHandler               
+0000d03d  I2C1_IRQHandler               
+0000d0c9  LCD_CmdWrite                  
+0000d261  LCD_DataRead                  
+0000d15f  LCD_DataWrite                 
+00008901  LCD_Initial                   
+0000d26d  LCD_StatusRead                
+0000cf5b  LCD_readReg                   
+00015268  LEVELS                        
+0000bc3d  MemoryWrite_Position          
+0000d03d  NMI_Handler                   
+00012a2b  NUM_LEVELS                    
+00014e8f  NUM_TRACKS                    
+0000cd71  PLL_ini                       
+0000d03d  PendSV_Handler                
+0000d03d  RTC_IRQHandler                
+0000d2bb  Reset_Handler                 
+00012a2c  SIN_Q14                       
+0000cf7d  SPI0_Flush                    
+0000d03d  SPI0_IRQHandler               
+0000b4b5  SPI0_Init                     
+0000d173  SPI0_Out                      
+0000c73d  SPI0_OutIn                    
+0000cb15  SPI0_SetFast                  
+0000d03d  SPI1_IRQHandler               
+00014f6c  SPRITES                       
+0000d03d  SVC_Handler                   
+0000cda1  Sound_Init                    
 20201abc  Sound_SfxGain                 
 20201a94  Sound_SfxStep                 
-0000a61d  SysTick_Handler               
-0000d5c1  TIMA0_IRQHandler              
-0000d5c1  TIMA1_IRQHandler              
-00009799  TIMG0_IRQHandler              
-0000d70d  TIMG12_IRQHandler             
-0000d5c1  TIMG6_IRQHandler              
-00008f01  TIMG7_IRQHandler              
-0000d5c1  TIMG8_IRQHandler              
-0000d75b  TI_memcpy_small               
-0000d7bf  TI_memset_small               
-00017598  TRACKS                        
-0000cec9  Text_Background_Color1        
-0000ac25  TimerG0_IntArm                
-0000a985  TimerG7_IntArm                
-0000d5c1  UART0_IRQHandler              
-0000bcf1  UART1_IRQHandler              
-0000865d  UART1_Init                    
-0000d5c1  UART2_IRQHandler              
-0000d5c1  UART3_IRQHandler              
-0000d4bd  Write_Dir                     
+00009f85  SysTick_Handler               
+0000d03d  TIMA0_IRQHandler              
+0000d03d  TIMA1_IRQHandler              
+00009285  TIMG0_IRQHandler              
+0000d189  TIMG12_IRQHandler             
+0000d03d  TIMG6_IRQHandler              
+000089ed  TIMG7_IRQHandler              
+0000d03d  TIMG8_IRQHandler              
+0000d1d7  TI_memcpy_small               
+0000d23b  TI_memset_small               
+00014fb4  TRACKS                        
+0000c945  Text_Background_Color1        
+0000a635  TimerG0_IntArm                
+0000a2ed  TimerG7_IntArm                
+0000d03d  UART0_IRQHandler              
+0000b821  UART1_IRQHandler              
+00008149  UART1_Init                    
+0000d03d  UART2_IRQHandler              
+0000d03d  UART3_IRQHandler              
+0000cf39  Write_Dir                     
 20208000  __STACK_END                   
 00000800  __STACK_SIZE                  
 00000000  __TI_ATRegion0_region_sz      
@@ -924,33 +907,33 @@ address   name
 00000000  __TI_ATRegion2_region_sz      
 00000000  __TI_ATRegion2_src_addr       
 00000000  __TI_ATRegion2_trg_addr       
-00018a44  __TI_CINIT_Base               
-00018a54  __TI_CINIT_Limit              
-00018a54  __TI_CINIT_Warm               
-00018a30  __TI_Handler_Table_Base       
-00018a3c  __TI_Handler_Table_Limit      
-0000cf41  __TI_auto_init_nobinit_nopinit
-0000bc75  __TI_decompress_lzss          
-0000d76d  __TI_decompress_none          
+0001640c  __TI_CINIT_Base               
+0001641c  __TI_CINIT_Limit              
+0001641c  __TI_CINIT_Warm               
+000163f8  __TI_Handler_Table_Base       
+00016404  __TI_Handler_Table_Limit      
+0000c9bd  __TI_auto_init_nobinit_nopinit
+0000b7a5  __TI_decompress_lzss          
+0000d1e9  __TI_decompress_none          
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
 00000000  __TI_static_base__            
-0000d7a1  __TI_zero_init                
-0000c7dd  __aeabi_idiv                  
-000048af  __aeabi_idiv0                 
-0000c7dd  __aeabi_idivmod               
-0000d677  __aeabi_memclr                
-0000d677  __aeabi_memclr4               
-0000d677  __aeabi_memclr8               
-0000d82d  __aeabi_memcpy                
-0000d82d  __aeabi_memcpy4               
-0000d82d  __aeabi_memcpy8               
-0000d669  __aeabi_memset                
-0000d669  __aeabi_memset4               
-0000d669  __aeabi_memset8               
-0000ce0d  __aeabi_uidiv                 
-0000ce0d  __aeabi_uidivmod              
+0000d21d  __TI_zero_init                
+0000c2a9  __aeabi_idiv                  
+00004663  __aeabi_idiv0                 
+0000c2a9  __aeabi_idivmod               
+0000d0f3  __aeabi_memclr                
+0000d0f3  __aeabi_memclr4               
+0000d0f3  __aeabi_memclr8               
+0000d2a9  __aeabi_memcpy                
+0000d2a9  __aeabi_memcpy4               
+0000d2a9  __aeabi_memcpy8               
+0000d0e5  __aeabi_memset                
+0000d0e5  __aeabi_memset4               
+0000d0e5  __aeabi_memset8               
+0000c889  __aeabi_uidiv                 
+0000c889  __aeabi_uidivmod              
 ffffffff  __binit__                     
 UNDEFED   __mpu_init                    
 20207800  __stack                       
@@ -958,69 +941,68 @@ UNDEFED   __mpu_init
 20200000  __start___llvm_prf_cnts       
 20200000  __stop___llvm_prf_bits        
 20200000  __stop___llvm_prf_cnts        
-0000d3fd  _c_int00_noargs               
+0000ce79  _c_int00_noargs               
 UNDEFED   _system_post_cinit            
-0000d843  _system_pre_init              
-0000d835  abort                         
-000178d0  app_ctest                     
-000178f0  app_demontower                
-00017910  app_pong                      
-00017930  app_racer                     
+0000d2bf  _system_pre_init              
+0000d2b1  abort                         
+000152ec  app_ctest                     
+0001530c  app_demontower                
+0001532c  app_pong                      
+0001534c  app_racer                     
 ffffffff  binit                         
 00003ad9  cast_ray                      
-0000d848  companylogoRLE                
-0000c889  console_init                  
-0000aa2d  console_render                
+0000d2c8  companylogoRLE                
+0000c355  console_init                  
+0000a6d9  console_render                
 00002969  console_tick                  
-0000d7fd  console_volume                
-0000bd69  door_at                       
-000065cd  dt_icon                       
-0000c249  dt_render                     
-0000bde1  font_glyph                    
-0000d6cd  fx_cos                        
-0000b879  fx_dist                       
-0000b65d  fx_sin                        
+0000d279  console_volume                
+0000b899  door_at                       
+00006381  dt_icon                       
+0000bd79  dt_render                     
+0000b911  font_glyph                    
+0000d149  fx_cos                        
+0000b32d  fx_dist                       
+0000b111  fx_sin                        
 20201a98  g_ticks30                     
-0000a1c1  gfx_circle                    
-0000b421  gfx_emit                      
-0000d02d  gfx_flush                     
-0000bfbb  gfx_frame                     
-0000ad6d  gfx_put_int                   
-0000d295  gfx_put_str                   
-0000b265  gfx_rect                      
-0000820d  gfx_round_rect                
-0000bb7d  gfx_shade                     
-000079d9  gfx_text                      
-0000ce4d  gfx_text_center               
-0000ce8b  gfx_text_shadow               
-0000cc35  gfx_text_w                    
-00007261  hal_fill_rect                 
-0000d5f9  hal_frame_begin               
-0000d541  hal_frame_end                 
-00009a09  hal_ra8875_init               
-0000c09d  hal_ra8875_reads_ok           
-0000d0cd  hal_set_volume                
-0000d351  hal_sound                     
+00009be5  gfx_circle                    
+0000aed5  gfx_emit                      
+0000caa9  gfx_flush                     
+0000baeb  gfx_frame                     
+0000a821  gfx_put_int                   
+0000cd11  gfx_put_str                   
+0000ad19  gfx_rect                      
+00007be5  gfx_round_rect                
+0000b6ad  gfx_shade                     
+000074e1  gfx_text                      
+0000c8c9  gfx_text_center               
+0000c907  gfx_text_shadow               
+0000c6b1  gfx_text_w                    
+00006d69  hal_fill_rect                 
+0000d075  hal_frame_begin               
+0000cfbd  hal_frame_end                 
+000094f5  hal_ra8875_init               
+0000bbcd  hal_ra8875_reads_ok           
+0000cb49  hal_set_volume                
+0000cdcd  hal_sound                     
 00000000  interruptVectors              
 20201ab1  lastStatus                    
-0000d101  main                          
-00011892  mainscreenRLE                 
-000062d1  map_tile                      
-0000a781  pal_color                     
-0000c1e1  project_point                 
-0000bf45  read_controllers              
-0000d821  read_system_buttons           
-0000d2c5  rnd                           
-00009d31  screenDriverInit              
-00017768  sineLookupTable               
+0000cb7d  main                          
+00006085  map_tile                      
+0000a0e9  pal_color                     
+0000bd11  project_point                 
+0000ba75  read_controllers              
+0000d29d  read_system_buttons           
+0000cd41  rnd                           
+00009755  screenDriverInit              
+00015184  sineLookupTable               
 20201968  sounds                        
-0000a281  startUpSequence               
-00015a34  stepTable                     
-0000b7f5  utendo_run                    
-000138f6  utendoswitchRLE               
-000171b4  voice0                        
-00017240  voice1                        
-000172cc  voice2                        
+0000a58d  startUpSequence               
+00013450  stepTable                     
+0000b2a9  utendo_run                    
+00011312  utendoswitchRLE               
+00014bd0  voice0                        
+00014c5c  voice1                        
+00014ce8  voice2                        
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -1041,159 +1023,158 @@ address   name
 00000800  __STACK_SIZE                  
 00002969  console_tick                  
 00003ad9  cast_ray                      
-000048af  __aeabi_idiv0                 
-000062d1  map_tile                      
-000065cd  dt_icon                       
-00007261  hal_fill_rect                 
-000079d9  gfx_text                      
-0000820d  gfx_round_rect                
-0000865d  UART1_Init                    
-00008a51  ControllerReceiver_Poll       
-00008b49  Draw_RLEImage                 
-00008e15  LCD_Initial                   
-00008f01  TIMG7_IRQHandler              
-00009799  TIMG0_IRQHandler              
-00009a09  hal_ra8875_init               
-00009ad5  Active_Window                 
-00009d31  screenDriverInit              
-00009f81  ControllerReceiver_Init       
-0000a1c1  gfx_circle                    
-0000a281  startUpSequence               
-0000a33d  Clock_Init                    
-0000a3f5  ConsoleBoard_Init             
-0000a61d  SysTick_Handler               
-0000a781  pal_color                     
-0000a985  TimerG7_IntArm                
-0000aa2d  console_render                
-0000ac25  TimerG0_IntArm                
-0000ad6d  gfx_put_int                   
-0000b091  DAC_Init                      
-0000b265  gfx_rect                      
-0000b421  gfx_emit                      
-0000b65d  fx_sin                        
-0000b7f5  utendo_run                    
-0000b879  fx_dist                       
-0000ba01  SPI0_Init                     
-0000bb7d  gfx_shade                     
-0000bc75  __TI_decompress_lzss          
-0000bcf1  UART1_IRQHandler              
-0000bd69  door_at                       
-0000bde1  font_glyph                    
-0000bf45  read_controllers              
-0000bfbb  gfx_frame                     
-0000c09d  hal_ra8875_reads_ok           
-0000c10d  MemoryWrite_Position          
-0000c1e1  project_point                 
-0000c249  dt_render                     
-0000c7dd  __aeabi_idiv                  
-0000c7dd  __aeabi_idivmod               
-0000c835  Chk_Busy                      
-0000c889  console_init                  
-0000cc35  gfx_text_w                    
-0000cc7d  DAC_Out                       
-0000ccc1  SPI0_OutIn                    
-0000ce0d  __aeabi_uidiv                 
-0000ce0d  __aeabi_uidivmod              
-0000ce4d  gfx_text_center               
-0000ce8b  gfx_text_shadow               
-0000cec9  Text_Background_Color1        
-0000cf41  __TI_auto_init_nobinit_nopinit
-0000d02d  gfx_flush                     
-0000d065  Clock_Delay1ms                
-0000d099  SPI0_SetFast                  
-0000d0cd  hal_set_volume                
-0000d101  main                          
-0000d235  ControllerReceiver_State      
-0000d295  gfx_put_str                   
-0000d2c5  rnd                           
-0000d2f5  PLL_ini                       
-0000d325  Sound_Init                    
-0000d351  hal_sound                     
-0000d3fd  _c_int00_noargs               
-0000d4bd  Write_Dir                     
-0000d4df  LCD_readReg                   
-0000d501  SPI0_Flush                    
-0000d541  hal_frame_end                 
-0000d5c1  ADC0_IRQHandler               
-0000d5c1  ADC1_IRQHandler               
-0000d5c1  AES_IRQHandler                
-0000d5c1  CANFD0_IRQHandler             
-0000d5c1  DAC0_IRQHandler               
-0000d5c1  DMA_IRQHandler                
-0000d5c1  Default_Handler               
-0000d5c1  GROUP0_IRQHandler             
-0000d5c1  GROUP1_IRQHandler             
-0000d5c1  I2C0_IRQHandler               
-0000d5c1  I2C1_IRQHandler               
-0000d5c1  NMI_Handler                   
-0000d5c1  PendSV_Handler                
-0000d5c1  RTC_IRQHandler                
-0000d5c1  SPI0_IRQHandler               
-0000d5c1  SPI1_IRQHandler               
-0000d5c1  SVC_Handler                   
-0000d5c1  TIMA0_IRQHandler              
-0000d5c1  TIMA1_IRQHandler              
-0000d5c1  TIMG6_IRQHandler              
-0000d5c1  TIMG8_IRQHandler              
-0000d5c1  UART0_IRQHandler              
-0000d5c1  UART2_IRQHandler              
-0000d5c1  UART3_IRQHandler              
-0000d5dd  HardFault_Handler             
-0000d5f9  hal_frame_begin               
-0000d64d  LCD_CmdWrite                  
-0000d669  __aeabi_memset                
-0000d669  __aeabi_memset4               
-0000d669  __aeabi_memset8               
-0000d677  __aeabi_memclr                
-0000d677  __aeabi_memclr4               
-0000d677  __aeabi_memclr8               
-0000d6cd  fx_cos                        
-0000d6e3  LCD_DataWrite                 
-0000d6f7  SPI0_Out                      
-0000d70d  TIMG12_IRQHandler             
-0000d75b  TI_memcpy_small               
-0000d76d  __TI_decompress_none          
-0000d77f  Clock_Delay                   
-0000d7a1  __TI_zero_init                
-0000d7bf  TI_memset_small               
-0000d7cd  Clock_Freq                    
-0000d7d9  ConsoleBoard_Millis           
-0000d7e5  LCD_DataRead                  
-0000d7f1  LCD_StatusRead                
-0000d7fd  console_volume                
-0000d821  read_system_buttons           
-0000d82d  __aeabi_memcpy                
-0000d82d  __aeabi_memcpy4               
-0000d82d  __aeabi_memcpy8               
-0000d835  abort                         
-0000d83a  C$$EXIT                       
-0000d83b  HOSTexit                      
-0000d83f  Reset_Handler                 
-0000d843  _system_pre_init              
-0000d848  companylogoRLE                
-00011892  mainscreenRLE                 
-000138f6  utendoswitchRLE               
-0001500f  NUM_LEVELS                    
-00015010  SIN_Q14                       
-00015a34  stepTable                     
-000171b4  voice0                        
-00017240  voice1                        
-000172cc  voice2                        
-00017473  NUM_TRACKS                    
-00017550  SPRITES                       
-00017598  TRACKS                        
-00017768  sineLookupTable               
-0001784c  LEVELS                        
-000178d0  app_ctest                     
-000178f0  app_demontower                
-00017910  app_pong                      
-00017930  app_racer                     
-000186c0  DM_ARENA                      
-00018a30  __TI_Handler_Table_Base       
-00018a3c  __TI_Handler_Table_Limit      
-00018a44  __TI_CINIT_Base               
-00018a54  __TI_CINIT_Limit              
-00018a54  __TI_CINIT_Warm               
+00004663  __aeabi_idiv0                 
+00006085  map_tile                      
+00006381  dt_icon                       
+00006d69  hal_fill_rect                 
+000074e1  gfx_text                      
+00007be5  gfx_round_rect                
+00008149  UART1_Init                    
+0000853d  ControllerReceiver_Poll       
+00008635  Draw_RLEImage                 
+00008901  LCD_Initial                   
+000089ed  TIMG7_IRQHandler              
+00009285  TIMG0_IRQHandler              
+000094f5  hal_ra8875_init               
+000095c1  Active_Window                 
+00009755  screenDriverInit              
+000099a5  ControllerReceiver_Init       
+00009be5  gfx_circle                    
+00009ca5  Clock_Init                    
+00009d5d  ConsoleBoard_Init             
+00009f85  SysTick_Handler               
+0000a0e9  pal_color                     
+0000a2ed  TimerG7_IntArm                
+0000a58d  startUpSequence               
+0000a635  TimerG0_IntArm                
+0000a6d9  console_render                
+0000a821  gfx_put_int                   
+0000ab45  DAC_Init                      
+0000ad19  gfx_rect                      
+0000aed5  gfx_emit                      
+0000b111  fx_sin                        
+0000b2a9  utendo_run                    
+0000b32d  fx_dist                       
+0000b4b5  SPI0_Init                     
+0000b6ad  gfx_shade                     
+0000b7a5  __TI_decompress_lzss          
+0000b821  UART1_IRQHandler              
+0000b899  door_at                       
+0000b911  font_glyph                    
+0000ba75  read_controllers              
+0000baeb  gfx_frame                     
+0000bbcd  hal_ra8875_reads_ok           
+0000bc3d  MemoryWrite_Position          
+0000bd11  project_point                 
+0000bd79  dt_render                     
+0000c2a9  __aeabi_idiv                  
+0000c2a9  __aeabi_idivmod               
+0000c301  Chk_Busy                      
+0000c355  console_init                  
+0000c6b1  gfx_text_w                    
+0000c6f9  DAC_Out                       
+0000c73d  SPI0_OutIn                    
+0000c889  __aeabi_uidiv                 
+0000c889  __aeabi_uidivmod              
+0000c8c9  gfx_text_center               
+0000c907  gfx_text_shadow               
+0000c945  Text_Background_Color1        
+0000c9bd  __TI_auto_init_nobinit_nopinit
+0000caa9  gfx_flush                     
+0000cae1  Clock_Delay1ms                
+0000cb15  SPI0_SetFast                  
+0000cb49  hal_set_volume                
+0000cb7d  main                          
+0000ccb1  ControllerReceiver_State      
+0000cd11  gfx_put_str                   
+0000cd41  rnd                           
+0000cd71  PLL_ini                       
+0000cda1  Sound_Init                    
+0000cdcd  hal_sound                     
+0000ce79  _c_int00_noargs               
+0000cf39  Write_Dir                     
+0000cf5b  LCD_readReg                   
+0000cf7d  SPI0_Flush                    
+0000cfbd  hal_frame_end                 
+0000d03d  ADC0_IRQHandler               
+0000d03d  ADC1_IRQHandler               
+0000d03d  AES_IRQHandler                
+0000d03d  CANFD0_IRQHandler             
+0000d03d  DAC0_IRQHandler               
+0000d03d  DMA_IRQHandler                
+0000d03d  Default_Handler               
+0000d03d  GROUP0_IRQHandler             
+0000d03d  GROUP1_IRQHandler             
+0000d03d  I2C0_IRQHandler               
+0000d03d  I2C1_IRQHandler               
+0000d03d  NMI_Handler                   
+0000d03d  PendSV_Handler                
+0000d03d  RTC_IRQHandler                
+0000d03d  SPI0_IRQHandler               
+0000d03d  SPI1_IRQHandler               
+0000d03d  SVC_Handler                   
+0000d03d  TIMA0_IRQHandler              
+0000d03d  TIMA1_IRQHandler              
+0000d03d  TIMG6_IRQHandler              
+0000d03d  TIMG8_IRQHandler              
+0000d03d  UART0_IRQHandler              
+0000d03d  UART2_IRQHandler              
+0000d03d  UART3_IRQHandler              
+0000d059  HardFault_Handler             
+0000d075  hal_frame_begin               
+0000d0c9  LCD_CmdWrite                  
+0000d0e5  __aeabi_memset                
+0000d0e5  __aeabi_memset4               
+0000d0e5  __aeabi_memset8               
+0000d0f3  __aeabi_memclr                
+0000d0f3  __aeabi_memclr4               
+0000d0f3  __aeabi_memclr8               
+0000d149  fx_cos                        
+0000d15f  LCD_DataWrite                 
+0000d173  SPI0_Out                      
+0000d189  TIMG12_IRQHandler             
+0000d1d7  TI_memcpy_small               
+0000d1e9  __TI_decompress_none          
+0000d1fb  Clock_Delay                   
+0000d21d  __TI_zero_init                
+0000d23b  TI_memset_small               
+0000d249  Clock_Freq                    
+0000d255  ConsoleBoard_Millis           
+0000d261  LCD_DataRead                  
+0000d26d  LCD_StatusRead                
+0000d279  console_volume                
+0000d29d  read_system_buttons           
+0000d2a9  __aeabi_memcpy                
+0000d2a9  __aeabi_memcpy4               
+0000d2a9  __aeabi_memcpy8               
+0000d2b1  abort                         
+0000d2b6  C$$EXIT                       
+0000d2b7  HOSTexit                      
+0000d2bb  Reset_Handler                 
+0000d2bf  _system_pre_init              
+0000d2c8  companylogoRLE                
+00011312  utendoswitchRLE               
+00012a2b  NUM_LEVELS                    
+00012a2c  SIN_Q14                       
+00013450  stepTable                     
+00014bd0  voice0                        
+00014c5c  voice1                        
+00014ce8  voice2                        
+00014e8f  NUM_TRACKS                    
+00014f6c  SPRITES                       
+00014fb4  TRACKS                        
+00015184  sineLookupTable               
+00015268  LEVELS                        
+000152ec  app_ctest                     
+0001530c  app_demontower                
+0001532c  app_pong                      
+0001534c  app_racer                     
+000160dc  DM_ARENA                      
+000163f8  __TI_Handler_Table_Base       
+00016404  __TI_Handler_Table_Limit      
+0001640c  __TI_CINIT_Base               
+0001641c  __TI_CINIT_Limit              
+0001641c  __TI_CINIT_Warm               
 20200000  G                             
 20200000  __start___llvm_prf_bits       
 20200000  __start___llvm_prf_cnts       
@@ -1215,4 +1196,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                    
 UNDEFED   _system_post_cinit            
 
-[187 symbols]
+[186 symbols]

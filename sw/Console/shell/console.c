@@ -139,25 +139,7 @@ void console_tick(const Pad *p1, const Pad *p2) {
 
 /* the console itself, as a small picture: orange and blue Joy-Cons around a screen */
 static void draw_console_icon(int32_t x, int32_t y, int32_t h, int32_t lit) {
-  int32_t jw = h * 36 / 100, bw = h * 120 / 100, r = h / 5;
-  gfx_round_rect(x, y, jw + r, h, r, C_ORANGE);
-  gfx_round_rect(x + jw + bw - r, y, jw + r, h, r, C_BLUE);
-  gfx_rect(x + jw, y, bw, h, C_BODY);
-  int32_t m = h / 12 + 1;
-  gfx_rect(x + jw + m, y + m, bw - 2 * m, h - 2 * m, 0x0000);
-  if (lit > 0) {                                     /* boot: the screen fills with light */
-    int32_t sw = bw - 4 * m, sh = h - 4 * m;
-    gfx_rect(x + jw + 2 * m, y + 2 * m + sh - sh * lit / 256, sw, sh * lit / 256, 0x6A00);
-  }
-  int32_t sr = h * 11 / 100 + 1, br = h * 4 / 100 + 1, d = h * 9 / 100 + 1;
-  int32_t lx = x + jw / 2, rx = x + jw + bw + jw / 2;
-  gfx_circle(lx, y + h * 28 / 100, sr, 0x18C3);          /* sticks */
-  gfx_circle(rx, y + h * 72 / 100, sr, 0x18C3);
-  for (int i = 0; i < 2; i++) {                          /* button diamonds */
-    int32_t cx = i ? rx : lx, cy = y + (i ? h * 30 / 100 : h * 70 / 100);
-    gfx_circle(cx, cy - d, br, 0x18C3); gfx_circle(cx, cy + d, br, 0x18C3);
-    gfx_circle(cx - d, cy, br, 0x18C3); gfx_circle(cx + d, cy, br, 0x18C3);
-  }
+  
 }
 
 static void draw_boot(void) {
@@ -203,7 +185,7 @@ static void draw_volume_bars(int32_t x, int32_t y, uint16_t on, uint16_t off) {
  * in the background colour, which also wipes out an old selection on either layer */
 static void draw_frames(void) {
   int32_t ph = (int32_t)(C.ticks % 30);
-  uint16_t on = gfx_shade(C_ORANGE, 230 + (ph < 15 ? ph : 30 - ph) * 6);
+  uint16_t on = gfx_shade(C_ORANGE, 230);
   for (int i = 0; i < NAPPS; i++) {
     int32_t x = ROW_X + i * (TILE + GAP) - C.scroll;
     if (x + TILE + 7 <= 0 || x - 7 >= SCREEN_W) continue;
@@ -214,9 +196,7 @@ static void draw_frames(void) {
 /* everything that doesn't depend on which tile is selected */
 static void draw_home_static(void) {
   gfx_rect(0, 0, SCREEN_W, SCREEN_H, C_BG);
-  draw_console_icon(16, 10, 24, 0);                   /* top bar */
-  gfx_text(80, 18, "UTendo", 1, C_ORANGE);
-  gfx_text(80 + 7 * 6, 18, "Switch", 1, C_TEXT);
+
   gfx_round_rect(398, 9, 66, 24, 12, C_TEXT);          /* status pill with the volume */
   draw_volume_bars(408, 13, 0x0000, 0xBDF7);
   for (int i = 0; i < NAPPS; i++) {                    /* tiles */
@@ -241,11 +221,6 @@ static void draw_home_text(int clear) {
     gfx_rect(0, 244, SCREEN_W, SCREEN_H - 244, C_BG);
   }
   gfx_text(ROW_X, 46, sel->name, 3, C_TEXT);
-  gfx_text(ROW_X, 222, C.suspended == C.sel ? "Paused" : sel->info, 1, C_DIM);
-  int32_t x = 16;
-  x = hint(x, 248, "FIRE", C.suspended == C.sel ? "Resume" : "Start");
-  x = hint(x, 248, "< >", "Choose");
-  if (C.suspended >= 0) hint(x, 248, "HOME", "Back to game");
 }
 
 static void draw_volume_overlay(void) {
@@ -257,7 +232,7 @@ static void draw_volume_overlay(void) {
 
 void console_render(void) {
   switch (C.state) {
-    case CS_BOOT: draw_boot(); break;
+    case CS_BOOT: break;
     case CS_HOME:
       /* The home screen is still most of the time. Repaint it fully only when something
        * changed (twice: once per display layer), just the words when the selection moves,

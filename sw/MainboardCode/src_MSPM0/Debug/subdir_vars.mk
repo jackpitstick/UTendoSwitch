@@ -2,24 +2,22 @@
 # Automatically-generated file. Do not edit!
 ################################################################################
 
-SHELL = cmd.exe
-
 # Add inputs and outputs from these tool invocations to the build variables 
 CMD_SRCS += \
 ../mspm0g3507.cmd 
 
 C_SRCS += \
-C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
+/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
 ../ConsoleBoard.c \
 ../ControllerReceiver.c \
 ../DAC.c \
-C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
+/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
 ../SPI.c \
 ../ScreenDriver.c \
 ../Sound.c \
-C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
-C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UART.c \
-C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
+/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
+/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c \
+/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
 ../main.c 
 
 C_DEPS += \
@@ -79,17 +77,17 @@ C_DEPS__QUOTED += \
 "main.d" 
 
 C_SRCS__QUOTED += \
-"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
+"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
 "../ConsoleBoard.c" \
 "../ControllerReceiver.c" \
 "../DAC.c" \
-"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
+"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
 "../SPI.c" \
 "../ScreenDriver.c" \
 "../Sound.c" \
-"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
-"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
-"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
+"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
+"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
+"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
 "../main.c" 
 
 
