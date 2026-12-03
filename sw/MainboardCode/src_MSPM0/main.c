@@ -63,7 +63,8 @@ void startUpSequence(){
   Draw_RLEImage(0,0,480,272,companylogoRLE);
   Clock_Delay1ms(2000);
   Draw_RLEImage(0,0,480,272,utendoswitchRLE);
-  
+  Clock_Delay1ms(2000);
+	
   sounds[0].enable = 0;
   sounds[1].enable = 0;
   sounds[2].enable = 0;
