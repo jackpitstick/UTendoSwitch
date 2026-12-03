@@ -1,0 +1,6 @@
+Console/mspm0/console_main.o: \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\console_main.c \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\shell\console.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\shell\..\core\pad.h
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\shell\console.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\shell\..\core\pad.h:

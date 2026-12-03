@@ -2,25 +2,29 @@
 # Automatically-generated file. Do not edit!
 ################################################################################
 
+SHELL = cmd.exe
+
 # Add inputs and outputs from these tool invocations to the build variables 
 CMD_SRCS += \
 ../mspm0g3507.cmd 
 
 C_SRCS += \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
+C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Clock.c \
+../ConsoleBoard.c \
 ../ControllerReceiver.c \
 ../DAC.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
+C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c \
 ../SPI.c \
 ../ScreenDriver.c \
 ../Sound.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c \
-/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
+C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Timer.c \
+C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UART.c \
+C:/Users/eliot/OneDrive/Documents/Homework/ECE\ 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c \
 ../main.c 
 
 C_DEPS += \
 ./Clock.d \
+./ConsoleBoard.d \
 ./ControllerReceiver.d \
 ./DAC.d \
 ./LaunchPad.d \
@@ -34,6 +38,7 @@ C_DEPS += \
 
 OBJS += \
 ./Clock.o \
+./ConsoleBoard.o \
 ./ControllerReceiver.o \
 ./DAC.o \
 ./LaunchPad.o \
@@ -47,6 +52,7 @@ OBJS += \
 
 OBJS__QUOTED += \
 "Clock.o" \
+"ConsoleBoard.o" \
 "ControllerReceiver.o" \
 "DAC.o" \
 "LaunchPad.o" \
@@ -60,6 +66,7 @@ OBJS__QUOTED += \
 
 C_DEPS__QUOTED += \
 "Clock.d" \
+"ConsoleBoard.d" \
 "ControllerReceiver.d" \
 "DAC.d" \
 "LaunchPad.d" \
@@ -72,16 +79,17 @@ C_DEPS__QUOTED += \
 "main.d" 
 
 C_SRCS__QUOTED += \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
+"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Clock.c" \
+"../ConsoleBoard.c" \
 "../ControllerReceiver.c" \
 "../DAC.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
+"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/LaunchPad.c" \
 "../SPI.c" \
 "../ScreenDriver.c" \
 "../Sound.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
-"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
+"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/Timer.c" \
+"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UART.c" \
+"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/inc/UARTbusywait.c" \
 "../main.c" 
 
 

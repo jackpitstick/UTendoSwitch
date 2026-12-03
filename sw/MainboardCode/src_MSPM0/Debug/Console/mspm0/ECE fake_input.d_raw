@@ -1,0 +1,10 @@
+Console/mspm0/fake_input.o: \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\fake_input.c \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\fake_input.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\pad.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\sfx.h
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\fake_input.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\pad.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\sfx.h:

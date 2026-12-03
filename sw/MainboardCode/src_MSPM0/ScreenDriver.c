@@ -236,9 +236,14 @@ void screenDriverInit(){
     }
 
     LCD_Initial();
+    SPI0_SetFast();          // RA8875 PLL is running now: 8 MHz is within its limits
     Active_Window(0, 479, 0, 271);
     Write_Dir(0x01, 0x80);   // display ON
     
     Text_Background_Color1(color_white);
     Write_Dir(0x8E, 0x80);           // clear to white (optional)    
-}
+    // Memory writes during the clear get lost, so wait for it (bit 7 reads 0 when done).
+    for(uint32_t ms = 0; ms < 50 && (LCD_readReg(0x8E) & 0x80); ms++){
+        Clock_Delay1ms(1);
+    }
+}

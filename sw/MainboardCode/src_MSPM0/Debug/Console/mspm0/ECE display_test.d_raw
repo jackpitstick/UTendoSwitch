@@ -1,0 +1,6 @@
+Console/mspm0/display_test.o: \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\display_test.c \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\gfx.h
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\gfx.h:

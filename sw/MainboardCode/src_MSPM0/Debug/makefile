@@ -2,13 +2,16 @@
 # Automatically-generated file. Do not edit!
 ################################################################################
 
-CG_TOOL_ROOT := /home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS
+SHELL = cmd.exe
+
+CG_TOOL_ROOT := C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS
 
 GEN_OPTS__FLAG := 
 GEN_CMDS__FLAG := 
 
 ORDERED_OBJS += \
 "./Clock.o" \
+"./ConsoleBoard.o" \
 "./ControllerReceiver.o" \
 "./DAC.o" \
 "./LaunchPad.o" \
@@ -19,22 +22,53 @@ ORDERED_OBJS += \
 "./UART.o" \
 "./UARTbusywait.o" \
 "./main.o" \
+"./Console/apps/ctest/ctest.o" \
+"./Console/core/fixmath.o" \
+"./Console/core/gfx.o" \
+"./Console/core/sintab.o" \
+"./Console/games/demontower/art.o" \
+"./Console/games/demontower/game.o" \
+"./Console/games/demontower/levels.o" \
+"./Console/games/demontower/render.o" \
+"./Console/games/pong/pong.o" \
+"./Console/games/racer/racer.o" \
+"./Console/games/racer/tracks.o" \
+"./Console/mspm0/console_main.o" \
+"./Console/mspm0/display_test.o" \
+"./Console/mspm0/hal_ra8875.o" \
+"./Console/mspm0/pong_main.o" \
+"./Console/mspm0/racer_main.o" \
+"./Console/shell/console.o" \
 "./ticlang/startup_mspm0g3507_ticlang.o" \
 "../mspm0g3507.cmd" \
 $(GEN_CMDS__FLAG) \
--Wl,-l"/home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a" \
+-Wl,-l"C:/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a" \
 -Wl,-llibc.a \
 
 -include ../makefile.init
 
-RM := rm -rf
-RMDIR := rm -rf
+RM := DEL /F
+RMDIR := RMDIR /S/Q
 
 # All of the sources participating in the build are defined here
 -include sources.mk
 -include subdir_vars.mk
+-include Console/apps/ctest/subdir_vars.mk
+-include Console/core/subdir_vars.mk
+-include Console/games/demontower/subdir_vars.mk
+-include Console/games/pong/subdir_vars.mk
+-include Console/games/racer/subdir_vars.mk
+-include Console/mspm0/subdir_vars.mk
+-include Console/shell/subdir_vars.mk
 -include ticlang/subdir_vars.mk
 -include subdir_rules.mk
+-include Console/apps/ctest/subdir_rules.mk
+-include Console/core/subdir_rules.mk
+-include Console/games/demontower/subdir_rules.mk
+-include Console/games/pong/subdir_rules.mk
+-include Console/games/racer/subdir_rules.mk
+-include Console/mspm0/subdir_rules.mk
+-include Console/shell/subdir_rules.mk
 -include ticlang/subdir_rules.mk
 -include objects.mk
 
@@ -139,15 +173,15 @@ all: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 # Tool invocations
 MainboardCode.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 	@echo 'Arm Linker - building target: "$@"'
-	"/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O0 -D__MSPM0G3507__ -gdwarf-3 -Wl,-m"MainboardCode.map" -Wl,--stack_size=512 -Wl,-i"/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/syscfg" -Wl,-i"/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="MainboardCode_linkInfo.xml" -Wl,--rom_model -o "MainboardCode.out" $(ORDERED_OBJS)
+	"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang.exe" -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O0 -D__MSPM0G3507__ -gdwarf-3 -Wl,-m"MainboardCode.map" -Wl,--stack_size=2048 -Wl,-i"C:/Users/eliot/OneDrive/Documents/Homework/ECE 445L/Labs/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/syscfg" -Wl,-i"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="MainboardCode_linkInfo.xml" -Wl,--rom_model -o "MainboardCode.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "Clock.o" "ControllerReceiver.o" "DAC.o" "LaunchPad.o" "SPI.o" "ScreenDriver.o" "Sound.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "ticlang/startup_mspm0g3507_ticlang.o" 
-	-$(RM) "Clock.d" "ControllerReceiver.d" "DAC.d" "LaunchPad.d" "SPI.d" "ScreenDriver.d" "Sound.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "ticlang/startup_mspm0g3507_ticlang.d" 
+	-$(RM) "Clock.o" "ConsoleBoard.o" "ControllerReceiver.o" "DAC.o" "LaunchPad.o" "SPI.o" "ScreenDriver.o" "Sound.o" "Timer.o" "UART.o" "UARTbusywait.o" "main.o" "Console\apps\ctest\ctest.o" "Console\core\fixmath.o" "Console\core\gfx.o" "Console\core\sintab.o" "Console\games\demontower\art.o" "Console\games\demontower\game.o" "Console\games\demontower\levels.o" "Console\games\demontower\render.o" "Console\games\pong\pong.o" "Console\games\racer\racer.o" "Console\games\racer\tracks.o" "Console\mspm0\console_main.o" "Console\mspm0\display_test.o" "Console\mspm0\hal_ra8875.o" "Console\mspm0\pong_main.o" "Console\mspm0\racer_main.o" "Console\shell\console.o" "ticlang\startup_mspm0g3507_ticlang.o" 
+	-$(RM) "Clock.d" "ConsoleBoard.d" "ControllerReceiver.d" "DAC.d" "LaunchPad.d" "SPI.d" "ScreenDriver.d" "Sound.d" "Timer.d" "UART.d" "UARTbusywait.d" "main.d" "Console\apps\ctest\ctest.d" "Console\core\fixmath.d" "Console\core\gfx.d" "Console\core\sintab.d" "Console\games\demontower\art.d" "Console\games\demontower\game.d" "Console\games\demontower\levels.d" "Console\games\demontower\render.d" "Console\games\pong\pong.d" "Console\games\racer\racer.d" "Console\games\racer\tracks.d" "Console\mspm0\console_main.d" "Console\mspm0\display_test.d" "Console\mspm0\hal_ra8875.d" "Console\mspm0\pong_main.d" "Console\mspm0\racer_main.d" "Console\shell\console.d" "ticlang\startup_mspm0g3507_ticlang.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents

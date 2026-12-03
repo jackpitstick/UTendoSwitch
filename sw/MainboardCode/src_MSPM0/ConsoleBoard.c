@@ -23,6 +23,7 @@
 #define STICK_INVERT_X 0    // 1 if pushing the stick right gives a smaller ADC value
 #define STICK_INVERT_Y 0    // 1 if pushing the stick up gives a smaller ADC value
 #define STICK_DEAD     12   // raw counts around the centre (128) that read as 0
+#define BUTTON_SETTLE_MS 20 // MODE/VOL must read the same for this long before a change counts
 
 // Main board buttons: external 10k pull-downs, so they read high while pressed.
 #define PIN_MODE    (1u << 24)   // PA24
@@ -37,6 +38,8 @@ extern uint32_t volatile BusFreq;          // inc/Clock.c
 volatile uint32_t g_ticks30;               // read by console_main.c
 static volatile uint32_t ms;
 static uint32_t acc30;
+static volatile uint8_t sys_stable;        // MODE/VOL after debouncing (BTN_* bits)
+static uint8_t sys_raw, sys_count;
 
 // ---------------------------------------------------------------- sound effects
 // Each effect is up to four (MIDI note, milliseconds) steps; note 0 is a rest.
@@ -88,9 +91,31 @@ void hal_set_volume(uint8_t level){
   Sound_SfxGain = (uint8_t)(level * 24u / 10u);              // 10 = three times one voice
 }
 
+// ---------------------------------------------------------------- main board buttons
+// MODE = HOME, VOL+, VOL-: external 10k pull-downs, so they read high while pressed.
+static uint8_t raw_system_buttons(void){
+  uint32_t in = GPIOA->DIN31_0;
+  uint8_t b = 0;
+  if(in & PIN_MODE)   b |= BTN_HOME;
+  if(in & PIN_VOL_UP) b |= BTN_VOL_UP;
+  if(in & PIN_VOL_DN) b |= BTN_VOL_DN;
+  return b;
+}
+
+// Called every millisecond. A button's contacts bounce for a few ms when pressed or let go;
+// read only 30 times a second, one press could show up as press-release-press, which on
+// MODE would pause a game and resume it straight away. So a change only counts once the
+// buttons have read the same for BUTTON_SETTLE_MS.
+static void debounce_system_buttons(void){
+  uint8_t raw = raw_system_buttons();
+  if(raw != sys_raw){ sys_raw = raw; sys_count = 0; }
+  else if(sys_count < BUTTON_SETTLE_MS && ++sys_count == BUTTON_SETTLE_MS) sys_stable = raw;
+}
+
 // ---------------------------------------------------------------- 1 kHz clock
 void SysTick_Handler(void){
   ms++;
+  debounce_system_buttons();
   acc30 += 30;                               // 30 game ticks per 1000 ms, evenly spaced
   if(acc30 >= 1000u){ acc30 -= 1000u; g_ticks30++; }
   ControllerReceiver_Poll(ms);               // empty the UART ring every millisecond
@@ -145,12 +170,7 @@ void read_controllers(Pad *p1, Pad *p2){
 }
 
 uint8_t read_system_buttons(void){
-  uint32_t in = GPIOA->DIN31_0;
-  uint8_t b = 0;
-  if(in & PIN_MODE)   b |= BTN_HOME;
-  if(in & PIN_VOL_UP) b |= BTN_VOL_UP;
-  if(in & PIN_VOL_DN) b |= BTN_VOL_DN;
-  return b;
+  return sys_stable;                         // debounced in SysTick, see above
 }
 
 // ---------------------------------------------------------------- setup
@@ -161,6 +181,7 @@ void ConsoleBoard_Init(void){
   IOMUX->SECCFG.PINCM[PA27_PINCM] = 0x00040081;
 
   ms = 0; acc30 = 0; g_ticks30 = 0;
+  sys_stable = 0; sys_raw = 0; sys_count = 0;
   sfx_request = 0; sfx_left = 0; Sound_SfxStep = 0;
   hal_set_volume(6);
 

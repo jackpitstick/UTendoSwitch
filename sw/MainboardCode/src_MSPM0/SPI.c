@@ -23,7 +23,10 @@ void SPI0_Init(){
   SPI0->CLKSEL = 8; // SYSCLK
   SPI0->CLKDIV = 0; // divide by 1
 // SCR is in bits 2-0 (0 to 7), divide by SCR+1
-  SPI0->CLKCTL = 1; // 8 MHz = 80MHz/((4 + 1) * 2)
+  SPI0->CLKCTL = 15; // 1 MHz = 32MHz/((15 + 1) * 2), slow until the RA8875 PLL is set
+// Before LCD_Initial() sets its PLL the RA8875 runs at 20 MHz, so it only takes writes up to
+// 20/3 = 6.7 MHz and reads up to 20/6 = 3.3 MHz. screenDriverInit() calls SPI0_SetFast()
+// once the PLL is running (55 MHz: writes up to 18 MHz, reads up to 9 MHz).
   SPI0->CTL0 = 0x002F;
 // bit 14 CSCLR=0 not cleared
 // bits 13-12 CSSEL=0 CS0
@@ -53,3 +56,10 @@ uint16_t SPI0_OutIn(uint16_t data){
   return SPI0->RXDATA & 0xFF;
 }
 
+// 8 MHz = 32MHz/((1 + 1) * 2). Only after LCD_Initial() has set the RA8875's PLL.
+void SPI0_SetFast(void){
+  while(SPI0->STAT & 0x10){};   // let the last frame finish (bit 4 = busy)
+  SPI0->CTL1 &= ~0x01u;         // disable while changing the bit rate
+  SPI0->CLKCTL = 1;
+  SPI0->CTL1 |= 0x01u;          // enable
+}

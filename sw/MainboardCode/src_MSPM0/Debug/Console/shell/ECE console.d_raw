@@ -1,0 +1,14 @@
+Console/shell/console.o: \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\console.c \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\console.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\pad.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\app.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\gfx.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\hal.h \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\sfx.h
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\console.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\pad.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\app.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\gfx.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\hal.h:
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\shell\..\core\sfx.h:

@@ -119,5 +119,12 @@ GEN_OPTS__QUOTED :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 . \
+Console/apps/ctest \
+Console/core \
+Console/games/demontower \
+Console/games/pong \
+Console/games/racer \
+Console/mspm0 \
+Console/shell \
 ticlang \
 

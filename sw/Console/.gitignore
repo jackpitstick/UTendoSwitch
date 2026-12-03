@@ -2,3 +2,4 @@ platform/web/build/game.wasm
 tests/sim
 art_preview.png
 *.o
+tests/pong_draw_test

@@ -1,0 +1,4 @@
+Console/mspm0/hal_ra8875.o: \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\hal_ra8875.c \
+  C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h
+C:\Users\eliot\OneDrive\Documents\Homework\ECE\ 445L\Labs\UTendoSwitch\sw\Console\platform\mspm0\..\..\core\hal.h:
