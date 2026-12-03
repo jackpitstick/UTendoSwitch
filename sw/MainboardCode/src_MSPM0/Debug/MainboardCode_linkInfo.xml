@@ -3,7 +3,7 @@
    <banner>TI ARM Clang Linker Unix v5.1.1.LTS</banner>
    <copyright>Copyright (c) 1996-2018 Texas Instruments Incorporated</copyright>
    <command_line>/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmlnk -I/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib -o MainboardCode.out --cg_opt_level=0 -mMainboardCode.map --stack_size=512 -i/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/syscfg -i/home/summerpear/ti/ccs2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib --diag_wrap=off --display_error_number --warn_sections --xml_link_info=MainboardCode_linkInfo.xml --rom_model ./Clock.o ./ControllerReceiver.o ./DAC.o ./LaunchPad.o ./SPI.o ./ScreenDriver.o ./Sound.o ./Timer.o ./UART.o ./UARTbusywait.o ./main.o ./ticlang/startup_mspm0g3507_ticlang.o ../mspm0g3507.cmd -l/home/summerpear/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a -llibc.a --start-group -llibc++.a -llibc++abi.a -llibc.a -llibsys.a -llibsysbm.a -llibclang_rt.builtins.a -llibclang_rt.profile.a --end-group</command_line>
-   <link_time>0x6b0df17a</link_time>
+   <link_time>0x6b0e2466</link_time>
    <link_errors>0x0</link_errors>
    <output_file>/home/summerpear/Documents/UT/Fall2026/ECE445L/UTendoSwitch/sw/MainboardCode/src_MSPM0/Debug/MainboardCode.out</output_file>
    <entry_point>

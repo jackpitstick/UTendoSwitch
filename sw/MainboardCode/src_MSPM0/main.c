@@ -70,6 +70,10 @@ void startUpSequence(){
   sounds[2].enable = 0;
 }
 
+void uiSequence(void){
+  
+}
+
 int main(void){
   uint32_t elapsed_ms = 0;
   __disable_irq(); 
@@ -86,7 +90,7 @@ int main(void){
     GPIOA->DOUTTGL31_0 = (1u<<26)|(1u<<18)|(1u<<17);
     Clock_Delay1ms(1);
     */
-    DAC_Out(0xAAAA);
+    uiSequence();
     /*
     ControllerReceiver_Poll(elapsed_ms);
     Game logic can read ControllerReceiver_State(0/1) here.

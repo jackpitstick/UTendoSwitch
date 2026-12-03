@@ -53,3 +53,5 @@ uint16_t SPI0_OutIn(uint16_t data){
   return SPI0->RXDATA & 0xFF;
 }
 
+uint16_t
+
